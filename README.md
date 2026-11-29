@@ -60,7 +60,7 @@ This inventory describes the shipped TU3 enhancement. Implemented features are n
 
 ### Display and rendering
 
-- Recomp 2.2 integration; Xenos D3D12/Vulkan, experimental D3D11, optional Native Vulkan.
+- Recomp 2.2 integration; Xenos D3D12/Vulkan, experimental D3D11, optional Native Vulkan. **Native Vulkan, its upscaling support and frame-generation controls come from [nikolaygorb / PerfectDarkZeroRecomp](https://github.com/nikolaygorb/PerfectDarkZeroRecomp). Reinstated integrates that upstream work into its TU3 build.**
 - Native FSR, XeSS, DLSS and frame-generation controls where supported by hardware; frame generation defaults off.
 - Output resolution choices from 240p to 4K, window/fullscreen controls, aspect-ratio choice, VSync, render-target mode, internal resolution scaling, anti-aliasing and filtering controls.
 - Live supported Xenos display changes; Native resolution scale and renderer changes still require restart. Borderless output follows the desktop.
@@ -182,7 +182,7 @@ Please distinguish published releases from local test builds. Do not attach game
 
 ## Credits
 
-- [nikolaygorb / PerfectDarkZeroRecomp](https://github.com/nikolaygorb/PerfectDarkZeroRecomp) — the original recompilation and foundation for this enhancement.
+- [nikolaygorb / PerfectDarkZeroRecomp](https://github.com/nikolaygorb/PerfectDarkZeroRecomp) — the original recompilation and foundation for this enhancement, including Native Vulkan, upscaling support and frame-generation controls integrated into Reinstated.
 - [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) and [Xenia](https://github.com/xenia-project/xenia) — recompilation tooling and runtime foundations.
 - [xenia-canary/game-patches](https://github.com/xenia-canary/game-patches) — the original 60 FPS and widescreen patches.
 - [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) — controller mappings, distributed under its zlib license.
