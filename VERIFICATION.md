@@ -18,22 +18,29 @@ User confirmation is distinct from compilation, automated tests and an agent obs
 2. Check Nightclub walls/corners, stairs, upper floors and parking for embedded added dancers/guards. Finish the mission to catch progression regressions.
 3. Trigger the alarm by the three stair guards: all should leave their posts and navigate normally. Check slower recognition amid fleeing dancers.
 4. Fight in the identified upstairs room: reduced added guards should ease the push down the stairs. Reload fresh; existing actors do not demonstrate the reduction.
-5. Modern Perfect Agent and Dark Agent: reach a checkpoint, die/retry repeatedly, and verify objectives/checkpoint retention. Compare Original/Classic.
-6. Backpack Reload: spend ammunition, unequip/re-equip, verify magazine/reserve accounting and saved toggle behavior.
-7. Headshots Only: test body hits, headshots, explosives and special enemies. Body bullets should do no damage; allowed attacks keep native damage.
-8. Automatic climbing: check the final minimum, low obstacles, chest-high obstacles, ceiling clearance and different missions.
-9. Weather: check Mission 1 ending cinematic, snow cutscenes in 4/6/7, Mission 7 marked indoor/elevator boundaries, third-person breath and Mission 6 cave coverage.
-10. Surface: repeatedly pick up, reload, switch and drop the Klobb; verify scenery/barrels and mission stability.
-11. Multiplayer: restart after customizing bots, remove/re-add bots, change roster order and test split-screen. Check head-only/body-only choices and varied combinations. Seven models were agent-verified; owner approved the menu appearance.
-12. Achievement audio: confirm the Xbox-style regular sound is audible; verify rare artwork/sound if triggered. Dance sway and mission-end Invincibility reward/sound are already owner-confirmed.
-13. Rev 1: try every bundled DLC map and campaign progression. Owner confirmed one DLC map, not every map.
-14. Rendering: FSR/XeSS/DLSS modes and frame generation on supported GPUs, fractional scales, shader-cache choices and extended mission sessions. Native DLSS frame generation reached gameplay in an agent test.
-15. Stability: longer sessions with headshots, shotgun switching, gun pickups, death/retry and mission transitions. Owner said shotgun switching seemed fixed; this is not an exhaustive crash guarantee.
-16. Focus: extended play with other windows open. Initial owner report was no desktop flashes; longer confirmation remains useful.
-17. Frame pacing: repeat the reported 120 Hz, 2x/3x resolution and 8x filtering comparison with VSync on/off. The original reporter's comparison remains open.
-18. Change display language and check already-loaded menus; verify immediate refresh separately from loading a new screen.
-19. Bonus DVD: test a physical controller, pause-preserving seek and video/audio playback.
+5. Third-person cold breath: explicit confirmation of this view remains separate from the confirmed weather/cutscene boundaries.
+6. Multiplayer: restart after customizing bots, remove/re-add bots, change roster order and test split-screen. Check head-only/body-only choices and varied combinations. Seven models were agent-verified; owner approved the menu appearance.
+7. Rare achievement variant: artwork and sound still need an explicit check. The regular Xbox-style achievement sound, dance sway and mission-end reward/sound are owner-confirmed.
+8. Rev 1: try every bundled DLC map and campaign progression. Owner confirmed one DLC map, not every map.
+9. Rendering: FSR/XeSS/DLSS modes and frame generation on supported GPUs, fractional scales, shader-cache choices and extended mission sessions. Native DLSS frame generation reached gameplay in an agent test.
+10. Stability: longer sessions with headshots, shotgun switching, gun pickups, death/retry and mission transitions. Owner said shotgun switching seemed fixed; this is not an exhaustive crash guarantee.
+11. Focus: extended play with other windows open. Initial owner report was no desktop flashes; longer confirmation remains useful.
+12. Frame pacing: repeat the reported 120 Hz, 2x/3x resolution and 8x filtering comparison with VSync on/off. The original reporter's comparison remains open.
+13. Change display language and check already-loaded menus; verify immediate refresh separately from loading a new screen.
+14. Bonus DVD: test a physical controller, pause-preserving seek and video/audio playback.
+
 
 ## Already confirmed by the owner
+
+### Additional owner confirmations — November 28, 2026
+
+- Modern checkpoint retention after repeated deaths on Perfect Agent/Dark Agent.
+- Backpack Reload and Headshots Only working in the owner's tests.
+- Final automatic-climbing minimum and overhead clearance.
+- Weather/cutscene boundaries.
+- Repeated Klobb pickup, switching and reloading.
+- Xbox-style achievement sound. Mission-end unlock sound was already confirmed.
+
+These confirm the reported checks; they do not establish every special-enemy case, renderer, mission combination, third-person breath view or rare achievement variant.
 
 KSI-74 bayonet reuse; final Manual Reload and third-person/cover blinking fixes; single-row player-list highlighting; clickable dialogs with restored mouse input; general menu/live-display work; native snow size/density; restored muzzle flash/smoke after disabling cave splashes; AudioScope droplets; Modern full regeneration and suppressed-shot crowd behavior; stationary dance sway; mission-end Invincibility reward/sound. These confirmations apply to the tested behavior, not every later hardware or mission combination.
