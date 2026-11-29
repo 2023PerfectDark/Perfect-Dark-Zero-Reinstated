@@ -97,7 +97,7 @@ This inventory describes the shipped TU3 enhancement. Implemented features are n
 
 - Combat Arena and native multiplayer game content from the supplied disc/DLC.
 - Expanded character selection, separate head/body customization, Joanna Short Dress and matching first-person hand assets.
-- Per-bot random male/female/all heads and bodies, independent part choices and saved settings keyed by stable native configuration slots, supporting 64 configuration slots (not a promise of 64 simultaneous players).
+- Per-bot random male/female/all heads and bodies, independent part choices and saved settings keyed by stable native configuration slots.
 - Randomizer action text fits native button frames and restores after selection feedback; seven customized bots were checked in a live match.
 - Multiplayer XP/level progress display on results screens.
 
