@@ -1,3 +1,4 @@
+#include "render/engine/scene_probe.h"
 #include "generated/default/pdzstocktu3_init.h"
 #include "game_cvars.h"
 #include "mousehook.h"
@@ -69,6 +70,7 @@ REX_HOOK_RAW(sub_825E0EF0) {
 
 REX_EXTERN(__imp__sub_829C5F30);
 REX_HOOK_RAW(sub_829C5F30) {
+  pdz::engine::scene::NoteFrameTime(float(ctx.f1.f64));
   // TU0 hkpWorld step entry, used by both the main and Havok worker paths.
   // f1 = elapsed game time, f2 = solver step. The original virtual simulation
   // handles integration, collision, interpolation and return/error status.

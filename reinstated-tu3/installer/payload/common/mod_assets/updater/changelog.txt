@@ -1,14 +1,54 @@
-Perfect Dark Zero: Reinstated 1.8 - v135
-October 28, 2026
+Perfect Dark Zero Reinstated 2.2 - v142 (November 28, 2026)
 
-PD menu: sliding tabs, smooth size/width sliders, and responsive right-hand hover help. Removed empty preview space. Output resolution offers 240p through 4K and applies without a restart. VSync, render target mode, native 2x anti-aliasing and resolution scale support live changes. The menu/live-setting changes were user-confirmed working; immediate refresh of already loaded localized text remains unverified.
+Updated to the recomp 2.2 runtime. Native Vulkan now offers FSR, XeSS, DLSS and frame-generation controls. Xenos remains the default renderer; the optional completed-playthrough shader cache is for Xenos. Native builds a separate cache. Upscaling and frame generation depend on your GPU and selected renderer; frame generation is off by default.
 
-New installs default to VSync off, aspect-ratio preservation off, menu/scripted-camera cap off and Play while shaders compile on. Existing settings are preserved.
+Multiplayer: fixed bot head/body randomization reaching the actual bot models, independent head/body selection, and bot appearance saving. Settings now follow the original bot configuration index and support all 64 native bot configuration slots. Random-action labels fit their native PDZ button frames and restore after showing the chosen character.
 
-Mouse/keyboard defaults now match the creator's saved layout, including Reset to defaults. Binding editor reports successful saves or the exact file error, offers Save bindings now, and protects the previous file if writing fails. Reports of other users' bindings not applying/saving are not yet reproduced; this is not a confirmed fix for every report.
+Nightclub: unarmed Joanna gently rocks in a figure eight on the dance floor before the alarm, including while standing still. Remain still there for ten seconds to earn 'She too surrendered to the music' and unlock Invincibility. The cheat remains off until selected. The achievement uses the requested Xbox-style notification; completing Nightclub shows the Invincibility cheat reward with the existing mission-end unlock sound.
 
-Backpack reload: unlocked toggle in Cheats / Gameplay assists, off by default. Stowed weapons reload from reserves. Ammo policy tests passed; weapon switching still needs an in-game check.
+Includes the recent visible-holster model-buffer safeguard, focus/input corrections, Nightclub placement and reinforcement adjustments, suppressed-shot crowd reaction correction, and Modern-style health/checkpoint changes.
 
-US Rev 1 support remains included: separate DLC setup is skipped and external TU3 is blocked. Original US ISO support, Surface, optional completed-playthrough shader cache, mouse dialog controls and single-row lobby highlights remain included.
+Installer: original US and US Rev 1 game sources remain supported. Rev 1 skips separate DLC installation and rejects external Title Update 3. The completed-playthrough cache remains an optional installer choice. Existing players can use Check for Updates; this release includes the compatibility path for older updater versions. Settings, saves and earned progress are preserved by the update.
 
-Known limits: random bot head/body remains unresolved. Rev 1 and runtime changes have not been exhaustively tested. No guarantee of zero crashes or shader stutter.
+
+Perfect Dark Zero Reinstated 2.1 - v141 (November 23, 2026)
+
+Input focus: held movement resumes after brief focus handoffs, confirmed in gameplay. Mouse capture changes no longer clear held keyboard input. Recovered keys do not replay fire, reload, pause, menu, camera or inspection actions; normal Alt-Tab still releases input. Input-driver and mousehook regression tests passed.
+
+Window responsiveness: unchanged mouse-capture requests no longer flood the UI queue. Queued UI work runs in bounded batches, with Windows messages processed between batches. Window settings and UI state now use one shared runtime instead of duplicate EXE state. These changes address the unresponsive-window replacement observed during desktop flashes. The build and targeted tests passed. Initial gameplay comparison showed no desktop flashes; longer-session testing remains. Focus handoffs and slow UI events are logged for diagnosis.
+
+Updated to the recomp 2.1 SDK, including renderer, audio, input and runtime fixes. Extended Options > Graphics > Renderer now offers Native Vulkan alongside the existing Xenos renderers. Native supports fractional resolution scaling in quarter steps and background shader compilation. Save settings and restart to change renderer or native resolution scale. Existing Xenos settings and live Xenos resolution controls are preserved.
+
+Native uses its own shader cache. The optional completed-playthrough cache continues to seed Xenos; Native builds a separate cache as you play. Native shader loading uses the renderer's background/synchronous option rather than Reinstated's Xenos loading-screen wait. The v139 startup mapping fix and v140 Direct3D 12 VSync correction are retained.
+
+Gameplay: ported the recomp 2.1 distant-window-light, Bridge turret, idle-fidget, screen-flicker, low-edge movement, and AI trigger/taunt timing corrections to verified TU3 addresses. Reinstated's existing door, menu, mouse, lockpicking and intro-skip implementations remain in place.
+
+Native Vulkan is optional and experimental. An initial GPU device-loss occurred during testing; later 1x and 1.25x launches, including a fresh-cache launch, succeeded. Long-session and mission-specific validation remain necessary. Xenos remains the default.
+
+Perfect Dark Zero Reinstated 2.0 - v140 (November 7, 2026)
+
+Display: VSync now controls Direct3D 12 presentation as well as game pacing. With VSync enabled, queued frames are presented in order at the display refresh interval. The startup setting from earlier installs is carried forward. Logs report the active D3D12 sync interval and tearing flag for troubleshooting. Frame pacing on the reporting player's 120 Hz monitor still needs a comparison.
+
+Perfect Dark Zero Reinstated 2.0 - v139 (November 7, 2026)
+
+Fixed the startup black window caused by the TU3 code using a 4 KB physical-memory offset with the new Windows runtime.
+
+Perfect Dark Zero: Reinstated 2.0 - v138
+November 6, 2026
+
+Updated to recomp 2.0 SDK dba1a70bc19b829ed83a5cdf146c29a863578291.
+Includes upstream GPU/CPU optimizations and rendering fixes for z-fighting,
+glare and smoke. Native memory copy/fill/move hooks are mapped to TU3 with
+fallbacks for overlapping copies, special memory ranges and fill values.
+Reinstated retains its generated-code register settings for hook compatibility.
+
+Reinstated gameplay, controls, animated PD menu, live graphics settings,
+shader loading choices and Rev 1 support are preserved. Fresh installs enable
+upstream's unchanged-upload optimization. Existing settings and saves are kept.
+The completed-playthrough shader cache remains an optional installer choice.
+
+Includes Headshots only, Backpack reload and Manual Reload challenges/assists.
+SDK/game builds and targeted regression checks passed; in-game verification of
+this upgrade remains pending. Direct3D 11 remains experimental. Random bot
+head/body selection remains unresolved.
+

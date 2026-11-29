@@ -1,4 +1,5 @@
 #include "pd_menu_state.h"
+#include <rex/ui/physical_keyboard.h>
 #include "wheel_bindings.h"
 #include <imgui.h>
 #include <rex/ui/keybinds.h>
@@ -179,6 +180,7 @@ class MouseListener final : public rex::ui::WindowInputListener,
   float dx = 0, dy = 0;
   std::atomic<bool> focused{false};
   bool keys[256]{};
+  bool recovered_keys[256]{};
   uint16_t side_buttons = 0;
   bool right_mouse = false;
   bool pointer_held = false;
@@ -205,6 +207,7 @@ class MouseListener final : public rex::ui::WindowInputListener,
   void Clear() {
     std::lock_guard lock(mutex); dx = dy = 0;
     std::fill(std::begin(keys), std::end(keys), false);
+    std::fill(std::begin(recovered_keys), std::end(recovered_keys), false);
     pdz_weapons::ClearInspection();
     side_buttons = 0; right_mouse = false; menu_x = menu_y = 0; pulses.Clear(); menu_keys.clear();
     accepted_click = pointer_click; pointer_x = pointer_y = -1;
@@ -219,6 +222,9 @@ class MouseListener final : public rex::ui::WindowInputListener,
     if (!Active()) return;
     std::lock_guard lock(mutex);
     auto key = uint32_t(e.virtual_key());
+    // OS repeat after refocusing is still the old held press. Keep movement
+    // levels, but don't turn it into a menu/camera/inspection command.
+    if (key < 256 && recovered_keys[key]) { e.set_handled(true); return; }
     // Handle the gameplay camera key here, before lower-priority UI listeners.
     // Track its edge explicitly so keyboard auto-repeat cannot toggle it twice.
     const auto cameraKey=uint32_t(rex::ui::ParseVirtualKey(rex::cvar::GetFlagByName("bind_third_person")));
@@ -262,10 +268,10 @@ class MouseListener final : public rex::ui::WindowInputListener,
     if (menu_active && (key == uint32_t(rex::ui::VirtualKey::kReturn))) title_start_pending = false;
   }
   void OnKeyUp(rex::ui::KeyEvent& e) override {
-    if (pdz_menu::Overlay()) { e.set_handled(true); return; }
     std::lock_guard lock(mutex);
     auto key = uint32_t(e.virtual_key());
-    if (key < 256) keys[key] = false;
+    if (key < 256) keys[key] = recovered_keys[key] = false;
+    if (pdz_menu::Overlay()) e.set_handled(true);
   }
   void OnMouseDown(rex::ui::MouseEvent& e) override {
     if(pdz_menu::Overlay() && e.button()==rex::ui::MouseEvent::Button::kMiddle && ImGui::GetCurrentContext())ImGui::GetIO().AddMouseButtonEvent(2,true);
@@ -338,16 +344,33 @@ class MouseListener final : public rex::ui::WindowInputListener,
     e.set_handled(true);
   }
   void OnLostFocus(rex::ui::UISetupEvent&) override { focused = false; Clear(); }
-  void OnGotFocus(rex::ui::UISetupEvent&) override { Clear(); focused = true; }
+  void OnGotFocus(rex::ui::UISetupEvent&) override {
+    focused = false;
+    Clear();
+    bool held[256]{};
+    // SDL releases every key during a foreground handoff. Restore physical
+    // keyboard levels without replaying inspection, camera or menu actions.
+    const bool actual_focus = window && rex::ui::QueryFocusedPhysicalKeyboard(*window, held);
+    if (actual_focus) {
+      std::lock_guard lock(mutex);
+      std::copy(std::begin(held), std::end(held), std::begin(keys));
+      std::copy(std::begin(held), std::end(held), std::begin(recovered_keys));
+    }
+    focused = actual_focus;
+  }
   void OnClosing(rex::ui::UIEvent&) override { Detach(); }
   void OnMouseMove(rex::ui::MouseEvent& e) override {
     if (pdz_menu::Overlay()) { e.set_handled(true); return; }
     if (!Supported() || !gameplay_active || !REXCVAR_GET(pdz_mousehook) || !focused ||
-        (!menu_active && !rex::input::mnk::IsMouseLookActive())) { Clear(); return; }
+        (!menu_active && !rex::input::mnk::IsMouseLookActive())) {
+      std::lock_guard lock(mutex); dx = dy = 0; return;
+    }
     // Keep SDK capture and button handling, but consume motion ahead of its
     // stick emulation. ImGui (z=64) still receives the event first.
     if (rex::cvar::GetFlagByName("mnk_mode") != "true" ||
-        rex::cvar::GetFlagByName("mnk_mouse") != "true") { Clear(); return; }
+        rex::cvar::GetFlagByName("mnk_mouse") != "true") {
+      std::lock_guard lock(mutex); dx = dy = 0; return;
+    }
     std::lock_guard lock(mutex);
     if (menu_active) {
       Position(e);

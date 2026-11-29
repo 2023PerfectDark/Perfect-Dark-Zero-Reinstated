@@ -1,4 +1,5 @@
 // Included beside the common native XUI helpers in native_campaign.cpp.
+#include "native_mp_button_layout.inl"
 struct MpMenu {
  uint32_t scene=0,armor=0,character=0,assignment=0,returnFocus=0;
  std::array<uint32_t,4> team{};
@@ -12,6 +13,8 @@ struct MpMenu {
  bool open=false;
  int displayedArmor=-1,displayedChoice=-1;
  std::array<unsigned,2> displayedTeam{99,99};
+ int selectedBot=-1,feedbackButton=-1;
+ int64_t feedbackUntil=0;
  int64_t lastUpdate=0;
 };
 MpMenu mpMenu;
@@ -38,6 +41,9 @@ uint32_t MpButton(PPCContext& c,uint8_t* base,uint32_t parent,std::u16string_vie
 void MpShow(PPCContext& c,uint8_t* base,uint32_t h,bool visible){if(!h)return;c.r3.u64=h;c.r4.u64=visible;sub_8279A958(c,base);c.r3.u64=h;c.r4.u64=visible;sub_8278A318(c,base);}
 std::u16string MpNumber(unsigned n){auto s=std::to_string(n);return {s.begin(),s.end()};}
 std::u16string MpRowId(unsigned n){return u"MpCharacterRow"+MpNumber(n);}
+constexpr std::array<std::u16string_view,7> MpBotLabels{
+ u"RANDOM MALE BODY",u"RANDOM FEMALE BODY",u"RANDOM ALL BODIES",
+ u"RANDOM MALE HEAD",u"RANDOM FEMALE HEAD",u"RANDOM ALL HEADS",u"CUSTOMIZE"};
 unsigned MpDisplayChoice(unsigned item){
  // Display Joanna's new outfit beside her other outfits without renumbering
  // the persistent character IDs used by player and bot selections.
@@ -119,7 +125,7 @@ bool MpPress(PPCContext& c,uint8_t* base,uint32_t h,std::u16string_view id){
 
  if(mpMenu.open){
   if(id==u"buttonBack"||id==u"buttonBack1"){if(mpMenu.part){mpMenu.part=0;mpMenu.page=0;MpListLabels(c,base);}else MpClose(c,base);return true;}
-  for(unsigned i=0;i<mpMenu.list.size();++i)if(h==mpMenu.list[i]){
+  for(unsigned i=0;i<mpMenu.list.size();++i)if(id==MpRowId(i)){
    if(i==0)return true;
    else if(i<=10){
     if(!mpMenu.part){if(i<=2){mpMenu.part=i;mpMenu.page=0;}}
@@ -133,14 +139,19 @@ bool MpPress(PPCContext& c,uint8_t* base,uint32_t h,std::u16string_view id){
   return true; // Do not activate an obscured Create/Players shortcut.
  }
  for(unsigned i=0;i<mpMenu.bot.size();++i)if(id==u"MpBot"+MpNumber(i)){
-  const auto selected=REX_LOAD_U32(0x82D27C28);if(selected>=31)return true;
+  const auto selected=REX_LOAD_U32(0x82D27C28);if(selected>=pdz_mp::BotCount)return true;
   if(i==6)MpOpenList(c,base,-1,selected+1);
   else {
    const bool head=i>=3;
    pdz_mp::RandomPart(selected+1,head,(i%3==2)?0:(i%3+1));
    const auto choice=head?pdz_mp::HeadChoice(selected+1):pdz_mp::Choice(selected+1);
    if(choice&&choice<=pdz_mp::Characters().size()){
-    SetText(c,h,(head?u"HEAD: ":u"BODY: ")+std::u16string(pdz_mp::Characters()[choice-1].name),base);
+    SetText(c,h,pdz_mp::SettingsError().empty()?
+      (head?u"HEAD: ":u"BODY: ")+std::u16string(pdz_mp::Characters()[choice-1].name):
+      u"CHANGE NOT SAVED - CHECK PROFILE ACCESS",base);
+    if(mpMenu.feedbackButton>=0&&mpMenu.feedbackButton!=int(i))
+      SetText(c,mpMenu.bot[mpMenu.feedbackButton],MpBotLabels[mpMenu.feedbackButton],base);
+    mpMenu.feedbackButton=int(i);mpMenu.feedbackUntil=MpNow()+3000;
     REXLOG_INFO("MP bot {} randomized {} to choice {}",selected+1,head?"head":"body",choice);
    }
   }
@@ -170,25 +181,35 @@ void MpTick(PPCContext& ctx,uint8_t* base,uint32_t rendered){
  if(!root||!matched)return;
  auto id=ReadText(REX_LOAD_U32(e+4),base);
  c.r3.u64=REX_LOAD_U32(root);sub_8277BE58(c,base);auto parent=c.r3.u32;
- if(mpMenu.scene!=parent){mpMenu=MpMenu{};mpMenu.scene=parent;mpIsOpen=false;mpCanChoose=false;mpBack=false;mpOpen=false;}
+ if(mpMenu.scene!=parent){MpResetButtonVisualLayouts();mpMenu=MpMenu{};mpMenu.scene=parent;mpIsOpen=false;mpCanChoose=false;mpBack=false;mpOpen=false;}
  mpLastSeen=MpNow();busy=true;
  if(mpMenu.open)for(const auto& item:mpMenu.hidden)MpShow(c,base,item.first,false);
  if(mpMenu.lastUpdate+16>MpNow()){busy=false;return;}
  mpMenu.lastUpdate=MpNow();
+ for(auto h:mpMenu.bot)if(h)MpFitButtonVisual(c,base,h);
+ for(auto h:mpMenu.team)if(h)MpFitButtonVisual(c,base,h);
+ for(unsigned i:{11u,12u,13u})if(mpMenu.list[i])MpFitButtonVisual(c,base,mpMenu.list[i]);
+ if(mpMenu.armor)MpFitButtonVisual(c,base,mpMenu.armor);
  // Keep TU3's authored DarkOps bot controls.
  const bool teams=sceneId.ends_with(u"teamchooser");
  const bool bots=sceneId.ends_with(u"lobby_menu_main");
  if(bots){
   const auto kick=Child(c,parent,u"botKick",base);const auto ke=Element(c,kick,base);
-  const bool available=Valid(ke,240)&&MpVisible(ke,base)&&REX_LOAD_U32(0x82D27C28)<31;
+  const bool available=Valid(ke,240)&&MpVisible(ke,base)&&REX_LOAD_U32(0x82D27C28)<pdz_mp::BotCount;
   if(!mpMenu.open&&available&&!mpMenu.bot[0]){
    const float x=std::bit_cast<float>(REX_LOAD_U32(ke+44)),y=std::bit_cast<float>(REX_LOAD_U32(ke+48));
-   constexpr std::u16string_view labels[]{u"RANDOM MALE BODY",u"RANDOM FEMALE BODY",u"RANDOM ALL BODIES",u"RANDOM MALE HEAD",u"RANDOM FEMALE HEAD",u"RANDOM ALL HEADS",u"CUSTOMIZE"};
-   for(unsigned i=0;i<7;++i){mpMenu.bot[i]=MpButton(c,base,parent,u"MpBot"+MpNumber(i),labels[i],x,y+40.f+32.f*i,565,30,u"DarkButton");
+   for(unsigned i=0;i<7;++i){mpMenu.bot[i]=MpButton(c,base,parent,u"MpBot"+MpNumber(i),MpBotLabels[i],x,y+40.f+36.f*i,565,32,u"DarkButton");
     UpdateNavigation(c,base,mpMenu.bot[i],28,i?u"MpBot"+MpNumber(i-1):u"botKick");
     UpdateNavigation(c,base,mpMenu.bot[i],32,i<6?u"MpBot"+MpNumber(i+1):u"botSkill");}
    UpdateNavigation(c,base,kick,32,u"MpBot0");
    const auto skill=Child(c,parent,u"botSkill",base);if(skill)UpdateNavigation(c,base,skill,28,u"MpBot6");
+  }
+  const int selected=available?int(REX_LOAD_U32(0x82D27C28)):-1;
+  if(mpMenu.selectedBot!=selected||
+      (mpMenu.feedbackButton>=0&&MpNow()>=mpMenu.feedbackUntil)){
+   for(unsigned i=0;i<mpMenu.bot.size();++i)if(mpMenu.bot[i])
+    SetText(c,mpMenu.bot[i],MpBotLabels[i],base);
+   mpMenu.selectedBot=selected;mpMenu.feedbackButton=-1;
   }
   if(!mpMenu.open)for(auto h:mpMenu.bot)MpShow(c,base,h,available);
   mpCanChoose=false;

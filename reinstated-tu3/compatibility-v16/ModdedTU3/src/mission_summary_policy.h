@@ -11,7 +11,14 @@ struct Summary {
   uint32_t time_cs{}, best_cs{}, target_seconds{};
   uint32_t kills{}, shots{}, head_hits{}, body_hits{}, limb_hits{};
   bool newly_unlocked{};
+  uint64_t dance_reward_time{};
 };
+inline bool CanAnnounceDanceReward(const Summary& s) {
+  return s.completed && s.mode == 0 && s.mission == 1;
+}
+inline bool HasNewCheat(const Summary& s) {
+  return s.newly_unlocked || s.dance_reward_time != 0;
+}
 inline bool EarnedAlertedGuards(const Summary& s) {
   return s.completed && s.mode == 0 && s.mission == 1 &&
       s.campaign_style == 1 && s.difficulty == 0 && s.time_cs > 0 &&

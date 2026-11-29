@@ -21,8 +21,8 @@ REXCVAR_DEFINE_DOUBLE(pdz_fov, 58.0, "Gameplay", "FOV scale: original 58, Xenia 
     .range(40.0, 120.0);
 
 REXCVAR_DEFINE_STRING(graphics_backend, "any", "GPU",
-                      "Graphics API backend: any, d3d12, vulkan")
-    .allowed({"any", "d3d12", "vulkan"});
+                      "Graphics API backend: any, d3d12, vulkan, d3d11 (experimental)")
+    .allowed({"any", "d3d12", "vulkan", "d3d11"});
 
 REXCVAR_DEFINE_BOOL(pdz_fps60_unlock, false, "Gameplay",
                     "Legacy native presentation patch; retained for compatibility with saved settings");
@@ -92,6 +92,7 @@ REXCVAR_DEFINE_BOOL(pdz_invincibility, false, "Cheats", "Prevent local player he
 
 REXCVAR_DEFINE_BOOL(pdz_custom_mode, false, "Challenges", "Perfect Dark Zero custom mission mode");
 REXCVAR_DEFINE_BOOL(pdz_manual_reload, false, "Challenges", "Require the reload button when the magazine is empty");
+REXCVAR_DEFINE_BOOL(pdz_headshots_only, false, "Challenges", "Enemy body hits deal no damage in solo missions; headshots and explosions retain native damage");
 REXCVAR_DEFINE_BOOL(pdz_backpack_reload, false, "Cheats", "Reload stowed weapons from reserve ammunition");
 REXCVAR_DEFINE_DOUBLE(pdz_enemy_health, 100.0, "Challenges", "Enemy health percentage").range(10.0, 1000.0);
 REXCVAR_DEFINE_DOUBLE(pdz_enemy_damage, 100.0, "Challenges", "Enemy damage percentage").range(10.0, 1000.0);

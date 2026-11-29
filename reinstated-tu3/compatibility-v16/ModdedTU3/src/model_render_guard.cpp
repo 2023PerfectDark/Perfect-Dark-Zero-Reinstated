@@ -1,3 +1,4 @@
+#include "render/engine/scene_probe.h"
 #include "generated/default/pdzstocktu3_init.h"
 #include <rex/hook.h>
 #include <rex/logging.h>
@@ -88,7 +89,8 @@ REX_HOOK_RAW(sub_82543C18) {
 }
 REX_HOOK_RAW(sub_8270B238) {
   // Dump 29320: the initial model-state memcpy (return 8270B264) wrote
-  // through a null destination. Reject the incomplete sync as a whole.
+  // through a null destination. Preflight the secondary direct copies too:
+  // a valid primary block does not make the later +12/+16/+20/+24 blocks safe.
   // Do not redirect it into another frame's storage or swallow memcpy faults.
   if(!pdz_model_sync::Ready(ctx.r3.u32,ctx.r4.u32,ctx.r5.u32,
       [&](uint32_t p){return REX_LOAD_U32(p);},ModelMemory)) {
@@ -248,5 +250,6 @@ REX_HOOK_RAW(sub_826EA128) {
     return;
   }
   __imp__sub_826EA128(ctx, base);
+  if(pdz::engine::scene::Streaming())pdz::engine::scene::AfterDraw(device);
 }
 

@@ -4,9 +4,12 @@ namespace pdz_menu {
 inline std::string_view HelpFor(std::string_view label){
   struct Entry{std::string_view label,text;};
   static constexpr Entry entries[]={
-    {"Renderer","Choose Direct3D 12 or Vulkan. Save settings and restart to switch."},
+    {"Temporal upscaler","Native Vulkan: choose FSR, XeSS or DLSS. Applies immediately; unsupported hardware keeps the original image. Save to keep your choice."},
+    {"Frame generation (next launch)","Native Vulkan: generate intermediate frames on supported hardware. Save and restart to rebuild the presentation path. Off preserves normal rendering."},
+    {"Renderer","Choose Xenos with Direct3D 12, Vulkan or experimental Direct3D 11, or the new Native Vulkan renderer. Save and restart to switch. The options below belong to the currently running renderer."},
     {"Render target mode","Choose Automatic, ROV or RTV for Direct3D 12. Unsupported ROV falls back to RTV. Applies after pending GPU work finishes. Save settings to keep your choice."},
     {"Play while shaders compile","On: keep playing during compilation; objects may pop in or briefly appear purple. Off: wait at loading and pause for new shaders. Applies now; save to keep it."},
+    {"Background shader compilation","Native Vulkan: compile shaders and pipelines in the background. Some objects may appear late. Off: compile missing shaders before drawing, which can stall. Native builds its own cache; the supplied playthrough cache is for Xenos. Save to keep your choice."},
     {"Walking speed (%)","Hold Left Shift with movement keys to walk at this percentage of normal speed."},
     {"Mouse and keyboard bindings","Assign keys and mouse buttons. Right mouse plus wheel remains aim zoom. Delete clears a binding; reset asks for confirmation."},
     {"Output resolution","Choose 240p to 4K output for windowed or exclusive mode. Borderless uses the desktop size. Applies immediately; save settings to keep your choice."},
@@ -35,6 +38,7 @@ inline std::string_view HelpFor(std::string_view label){
     {"Preserve aspect ratio","Keep the picture's proportions, adding borders where needed instead of stretching."},
     {"Native 2x anti-aliasing","Smooth supported polygon edges using native 2x MSAA. Applies after pending GPU work finishes. Save settings to keep your choice."},
     {"Resolution scale","Increase internal rendering resolution. Applies after pending GPU work finishes. Higher values use more GPU power and memory. Save settings to keep your choice."},
+    {"Native resolution scale","Native Vulkan internal resolution from 1x to 4x in quarter steps. For example, 1.5x renders a 720p scene at 1080p. Save and restart to apply; the native renderer reads this setting at startup."},
     {"Shadow lift","Brighten dark tones while preserving black and white endpoints. Zero restores the original. Save and restart to apply."},
     {"VSync","Synchronize presentation to the display to reduce tearing. Applies immediately. Save settings to keep your choice."},
     {"Voice language","Choose the dialogue language. Requires the matching installed audio."},
@@ -59,8 +63,10 @@ inline std::string_view HelpFor(std::string_view label){
 namespace pdz_menu {
 inline std::string_view ImpactFor(std::string_view label){
   if(label=="Play while shaders compile")return "Other loading or GPU hitches can still occur in either mode.";
+  if(label=="Renderer")return "Save and restart required. Switch back to Xenos if the new native renderer shows graphical problems.";
+  if(label=="Background shader compilation")return "Background work can still cause CPU or GPU hitches. This option does not use Reinstated's Xenos loading-screen wait.";
   if(label=="Output resolution")return "Higher output sizes can increase GPU work. Internal resolution scale is a separate setting.";
-  if(label=="Resolution scale")return "High GPU / VRAM cost. 2x draws four times as many pixels; 4x draws sixteen times as many. Higher values can substantially lower FPS.";
+  if(label=="Resolution scale"||label=="Native resolution scale")return "High GPU / VRAM cost. 2x draws four times as many pixels; 4x draws sixteen times as many. Higher values can substantially lower FPS.";
   if(label=="Graphics preset")return "High and Ultra increase GPU and VRAM demand. Expect lower FPS than Low or Medium when GPU-limited.";
   if(label=="Native 2x anti-aliasing")return "Moderate GPU and memory cost. May lower FPS.";
   if(label=="Texture filtering")return "Low to moderate GPU cost. Higher filtering may lower FPS.";

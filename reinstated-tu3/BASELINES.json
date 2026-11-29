@@ -7,5 +7,12 @@
     "commit": null,
     "origin": null
   },
-  "libmspack_commit": "305907723a4e7ab2018e58040059ffb5e77db837"
+  "libmspack_commit": "305907723a4e7ab2018e58040059ffb5e77db837",
+  "release": {
+    "reinstated": "2.2",
+    "installer": "v142",
+    "date": "2026-11-28",
+    "upstream_game_release": "https://github.com/nikolaygorb/PerfectDarkZeroRecomp/releases/tag/2.2",
+    "merged_sdk_revision": "0e59f9332a59b0fcfb72446db8d56518c349c2fe"
+  }
 }

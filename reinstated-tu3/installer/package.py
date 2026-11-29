@@ -26,6 +26,18 @@ for name in ('source.json', 'update.ps1'):
     if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != rows[0]['sha256']:
         parser.error('Invalid updater payload: ' + name)
 source = json.loads((src / 'payload/common/mod_assets/updater/source.json').read_text())
+# Every 2.2 TU3 install needs both renderer plugins and pinned vendor runtimes.
+for name in ('PDZReinstatedTU3.exe', 'rexruntime.dll', 'rexgpu-xenos.dll', 'rexgpu-native.dll',
+             'amd_fidelityfx_loader_vk.dll', 'amd_fidelityfx_upscaler_vk.dll',
+             'amd_fidelityfx_framegeneration_vk.dll', 'nvngx_dlss.dll', 'nvngx_dlssg.dll', 'libxess.dll'):
+    rows = [r for r in manifest['files'] if r['group'] == 'tu3' and r['destination'] == name]
+    if len(rows) != 1:
+        parser.error('Missing or duplicated TU3 runtime component: ' + name)
+    if name not in ('PDZReinstatedTU3.exe', 'rexruntime.dll', 'rexgpu-xenos.dll'):
+        bridge = [r for r in manifest['files'] if r['group'] == 'tu3' and
+                  r['destination'] == 'mod_assets/updater/runtime-2.2/' + name]
+        if len(bridge) != 1 or bridge[0]['sha256'] != rows[0]['sha256']:
+            parser.error('Missing or mismatched legacy-updater compatibility copy: ' + name)
 if (source.get('repository') != '2023PerfectDark/Perfect-Dark-Zero-Reinstated' or
         source.get('asset') != 'PDZ-Reinstated-TU3-Update.zip'):
     parser.error('Updater must target the Reinstated TU3 release channel')

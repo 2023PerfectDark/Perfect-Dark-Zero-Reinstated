@@ -1,140 +1,54 @@
-Perfect Dark Zero: Reinstated 1.8 - v135
-October 28, 2026
+Perfect Dark Zero Reinstated 2.2 - v142
+Validation record - November 28, 2026
 
-PD menu: sliding tabs, smooth size/width sliders, and responsive right-hand hover help. Removed empty preview space. Output resolution offers 240p through 4K and applies without a restart. VSync, render target mode, native 2x anti-aliasing and resolution scale support live changes. The menu/live-setting changes were user-confirmed working; immediate refresh of already loaded localized text remains unverified.
+VERIFIED BEFORE RELEASE
+- Recomp 2.2 SDK/game compiled. Prior SDK suite passed 39,176 assertions across
+  44 tests. Targeted game tests cover bot parts/settings/native hooks, dance
+  motion and unlock persistence, and the mission-end cheat reward.
+- Multiplayer: seven configured bots in a live match matched their saved
+  head/body choices. The player's appearance was unchanged. All seven added
+  action labels fitted the PDZ frames, including the highlighted state. The
+  user confirmed that the updated menu looks good.
+- Bot settings support 64 native configuration slots; tests cover legacy
+  settings import, independent parts, fallback resources and roster gaps.
+- The user confirmed stationary dance sway and the mission-end Invincibility
+  reward/sound. The Xbox-style popup was visually checked. Rare notification
+  sound and all sound-device configurations have not been verified.
+- Native Vulkan reached gameplay with DLSS frame generation; the measured run
+  reported about 58.5 rendered / 116.2 displayed FPS on a 120 Hz display.
+- The user reported the shotgun-switch holster crash fixed, and no desktop
+  flashes in the initial focus comparison. These are not exhaustive guarantees.
+- Runtime update bridge tests cover the seven new DLLs, exact checksums,
+  idempotence, corrupt staging, unexpected filenames, rollback after a later
+  file fails, and loading the native plugin with matching runtime files.
 
-New installs default to VSync off, aspect-ratio preservation off, menu/scripted-camera cap off and Play while shaders compile on. Existing settings are preserved.
+RELEASE PACKAGE CHECKS
+The release process validates manifest hashes, ZIP integrity, all ten matching
+runtime components, legacy-updater compatibility copies, Rev 1 conversion tools,
+Surface terrain/Klobb/barrel assets and the in-game changelog version. Personal
+saves/settings are excluded. Only the four optional shareable Xenos shader
+cache files may be included under user/. Release SHA256SUMS-v142.txt identifies
+the installer download and in-game update ZIP.
 
-Mouse/keyboard defaults now match the creator's saved layout, including Reset to defaults. Binding editor reports successful saves or the exact file error, offers Save bindings now, and protects the previous file if writing fails. Reports of other users' bindings not applying/saving are not yet reproduced; this is not a confirmed fix for every report.
+LIMITS
+Other GPUs, FSR/XeSS/frame-generation combinations, all bot part combinations,
+split-screen behavior, extended sessions and every mission have not been tested.
+Native Vulkan remains optional; Xenos stays the default. Shader compilation can
+still cause pauses or temporary missing effects. Prior desktop-flash and holster
+checks do not prove all crashes are eliminated. Physical controller operation
+of the optional bonus viewer still needs testing.
 
-Backpack reload: unlocked toggle in Cheats / Gameplay assists, off by default. Stowed weapons reload from reserves. Ammo policy tests passed; weapon switching still needs an in-game check.
+Rev 1 support means verified US Rev 1 disc data is converted to the supported
+TU3-compatible executable. It does not imply every disc region/revision works.
+The original US disc without TU3 installs the earlier build, not these features.
 
-US Rev 1 support remains included: separate DLC setup is skipped and external TU3 is blocked. Original US ISO support, Surface, optional completed-playthrough shader cache, mouse dialog controls and single-row lobby highlights remain included.
-
-Known limits: random bot head/body remains unresolved. Rev 1 and runtime changes have not been exhaustively tested. No guarantee of zero crashes or shader stutter.
-
-Previous release documentation:
-
-PERFECT DARK ZERO: REINSTATED - RELEASE VALIDATION
-Release v124 - 27 October 2026
-TU3 base 1.8; game build v124
-
-DIALOG MOUSE CONTROLS v124
-OK and Cancel use the native controller-button path. Dismissed dialogs are
-validated against live UI handles so they cannot block later mouse input.
-The user confirmed both dialog actions and subsequent menu hovering/clicking.
-
-REV 1 INSTALLER SUPPORT v124
-The US Rev 1 ISO is recognized independently of the original US disc.
-Original-disc acceptance and regional language validation still pass.
-A complete separate installation from the clean Rev 1 extraction passed
-file validation and reached the in-game main menu / local mode selection.
-Rev 1 has added files for both map packs (six maps). The user reported a DLC map reaching gameplay in the separate test install.
-This is not an exhaustive test of all six maps.
-The Rev 1 image reader never executes guest game code. A small binary delta
-converts its verified loaded image into the supported TU3 executable image.
-The resulting XEX was independently loaded and its entire image matched TU3.
-Exact source/output hashes, helper integrity, payload selection and corrupt
-or truncated delta rejection have been tested. These checks do not prove
-that every mission, map or gameplay action is compatible with Rev 1 assets.
-The original ISO/extracted source and existing installs are not changed.
-
-PLAYER-LIST HIGHLIGHTS v123
-Fixes stale gamertag highlights in the multiplayer lobby and Connected
-Players screen. The user confirmed both screens highlight one name at a
-time in the installed build. Targeted host tests cover visual reset,
-selection changes, scrolling/recycled rows, and disabled rows; these
-tests do not replace broader in-game keyboard/click testing.
-Random bot head/body buttons remain a separate unresolved issue.
-
-UPDATER AND PACKAGING v121
-The installer now includes its update source configuration and targets
-2023PerfectDark/Perfect-Dark-Zero-Reinstated. Only compatible TU3 update
-packages are accepted. Older retail packages cannot replace this build.
-Updated assets on the installer release are identified by their SHA256
-digest and upload time, even when the release tag stays the same.
-The gameplay limitations documented below remain.
-
-CURRENT AUTOMATED CHECKS
-All six regression runners passed during this release preparation:
-- 15 host behavior tests: reload timing, physics timing, input logic,
-  breathing motion, NPC placement, Nightclub suspicion, MP progression,
-  mission summary, debug position, cheat progress, campaign logic,
-  Perfect Dark Zero mode, co-op ally logic, co-op synchronization,
-  and Surface mission policy.
-- Native animation sampler and holster stability, including 10,000 cache
-  selections with no live-graph eviction. Owner/model changes and cache
-  exhaustion are covered; native teardown makes slots reusable.
-- Model palette lifetime and material-table guards. Harnesses reproduce
-  the old stale-memory overwrite and verify the corrected scope.
-- Manual Reload's automatic-reload and Fire-button gates.
-- Blink timing at 30/60/120/240/360 FPS, including native cover handling.
-Host tests do not prove all native resource lifetimes or gameplay behavior.
-
-RUNTIME EVIDENCE
-The user confirmed Surface boxes and the three native red barrels.
-The v117 Klobb crash was captured at the native CMP150 record initializer
-with a missing model. The corrected loader preloads the donor package,
-checks availability, and holds its package lease through weapon cleanup.
-The later v119 trace records Klobb weapon ID 39 and reload playback.
-The v119 monitored process exited with code 0.
-The v120 monitored run reached multiplayer gameplay and exited normally
-with code 0. It does not establish solo holster stress-test coverage.
-Manual Reload and third-person/cover blinking were user-confirmed working.
-
-HOLSTER LIMITATIONS
-Resident cosmetic copies are hidden on equip/drop or when the feature is
-turned off. Native parent teardown owns destruction. The 13-entry cache
-omits new cosmetic copies when full instead of evicting a live graph.
-The DEF-12 shotgun cosmetic holster remains excluded. Earlier material
-corruption and GPU device-hung incidents are not all proven resolved by
-this change. Solo pickup/switching and mission-transition tests remain.
-
-PAYLOAD AND DEFAULTS
-The TU3 payload matches the compiled v123 executable. Packaging verifies
-all manifest sizes/hashes, artwork paths, destination uniqueness and ZIP CRC.
-Surface v4 terrain, pickup geometry, music, supporting textures and the
-native red-barrel package are mandatory packaging checks.
-Fresh installations keep unlock-all disabled, walking speed at 20%, and
-runtime debugging off. Existing player installations are not overwritten.
-Only four reviewed optional shareable shader files are bundled under user/;
-no personal settings, saves, logs, crash dumps or debug symbols are included.
-The download folder contains only PDZ Setup.exe, README.txt and VALIDATION.txt.
-
-OPTIONAL COMPLETED-PLAYTHROUGH CACHE
-The creator authorized the completed-playthrough snapshot taken on
-25 October 2026. It contains 1,598 unique shaders, 2,408 D3D12 ROV pipelines,
-1,353 D3D12 RTV pipelines and 578 Vulkan FBO pipelines.
-Earlier cache validation checked record hashes, shader references and
-format/API headers. The installer offers:
-  Use the completed playthrough cache (recommended)
-  Build my own cache
-The supplied Joanna artwork appears on that page. Earlier tests exercised
-both staged cache installation paths, choice persistence, TU3-only inclusion
-and size accounting. This preparation rechecks the packaged file hashes;
-it is not a new full game install or cross-GPU performance benchmark.
-GPU-specific preparation and additional first-use shader work remain possible.
-
-OTHER USER-CONFIRMED RESULTS
-KSI-74 bayonet recovery/reuse; Mission 1 AudioScope droplets and clearing;
-Mission 6 muzzle flashes/smoke after added splash/ripple emitters were removed;
-native snow in Missions 4/6/7 and prior flake size/density adjustments.
-
-EARLIER INSTALLER COVERAGE
-Original US retail ISO and regional language sources,
-TU3 patching, Chinese menus, clean Map Pack Two and Bonus DVD installation
-were checked earlier. A retail-only installation reached the front end.
-Unsafe extraction paths, cancellation and Bonus video playback/seeking were
-checked earlier. These full installations were not repeated for v120.
-
-REMAINING COVERAGE
-Random bot body/head selection was reported unresolved and needs a retest.
-Automatic climbing, weather area boundaries and Mission 1 ending rain need
-broader playthrough coverage. Bonus DVD physical controller use and a clean
-Map Pack One source remain unverified. Some translated installer pages retain
-English explanations. This candidate is not certification of every mission,
-renderer, hardware configuration or of crash-free gameplay.
-
-Installer v125: US Rev 1 ISO support is explicitly shown. Rev 1 automatically includes disc DLC, skips the separate DLC page, and disables external Title Update 3. Previously selected DLC/update inputs are cleared when Rev 1 is detected. The install engine rejects external packages for Rev 1. Original US disc installation remains available.
-
-Installer/update v126: replaced stale in-game v1.6 notes with current release history and known limitations. Game executable remains v124.
+FINAL PACKAGE VERIFICATION
+All 12 installer verification checks passed, including original/Rev 1/regional
+ISO acceptance, Rev 1 rejection of external TU3/DLC, conversion tools, the v142
+changelog and all payload checksums. Fresh-cache Rev 1 and original-disc+TU3
+plans passed; cancellation left no published destination.
+The actual v140 updater installed the final v142 ZIP in an isolated test:
+366 archive files verified, 359 accepted directly, and all seven additional
+runtime DLLs installed by the compatibility bridge. All ten final binaries
+matched their hashes. Native plugin imports loaded, repeat migration made no
+changes, and test saves/settings/profiles/cache contents were preserved.

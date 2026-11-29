@@ -8,6 +8,7 @@
 #include "surface_runtime.h"
 #include "klobb_weapon.h"
 #include "nightclub_population.h"
+#include "nightclub_dance.h"
 #include <rex/hook.h>
 #include <rex/logging.h>
 #include <rex/runtime.h>
@@ -476,7 +477,7 @@ REX_HOOK_RAW(sub_8223B6B0) {
 
 REX_EXTERN(__imp__sub_825A9468);
 REX_HOOK_RAW(sub_825A9468) {
-  if(pdz_input::Supported()&&REXCVAR_GET(pdz_invincibility)&&!ctx.r5.u8&&std::isfinite(ctx.f1.f64)){
+  if(pdz_input::Supported()&&pdz_dance::Unlocked()&&REXCVAR_GET(pdz_invincibility)&&!ctx.r5.u8&&std::isfinite(ctx.f1.f64)){
     const uint32_t camera=REX_LOAD_U32(0x82D69048);
     if(Readable(camera,12)&&REX_LOAD_U32(camera+8)==ctx.r3.u32){
       const float current=Health(ctx,base,ctx.r3.u32);
@@ -521,7 +522,7 @@ REX_HOOK_RAW(sub_8223AC88) {
   if(pdz_klobb::HandleReloadSound(ctx,base))return;
   if(Readable(ctx.r3.u32,32)&&Readable(ctx.r4.u32,6)&&REX_LOAD_U16(ctx.r4.u32+4)==1){
     const auto weapon=REX_LOAD_U32(ctx.r3.u32+28);
-    if(Readable(weapon,96)&&pdz_population::HoldFire(base,REX_LOAD_U32(weapon+92))){ctx.r3.u64=1;return;}
+    if(Readable(weapon,96)&&pdz_population::HoldFire(ctx,base,REX_LOAD_U32(weapon+92))){ctx.r3.u64=1;return;}
   }
   if(ally&&Campaign(base)&&Readable(ctx.r3.u32,32)&&Readable(ctx.r4.u32,6)&&
      REX_LOAD_U16(ctx.r4.u32+4)==1) {
@@ -540,7 +541,7 @@ REX_HOOK_RAW(sub_8223AC88) {
 REX_EXTERN(__imp__sub_82588040);
 REX_HOOK_RAW(sub_82588040) {
   const auto shooter=ctx.r4.u32;
-  if(pdz_population::HoldFire(base,shooter)){ctx.r3.u64=0;return;}
+  if(pdz_population::HoldFire(ctx,base,shooter)){ctx.r3.u64=0;return;}
   if(!ally||!Campaign(base)){pdz_custom::Fire(ctx,base);return;}
   if((shooter==ally&&rescue.IsDown(pdz_coop::Partner::Ally))||
      (shooter==player&&rescue.IsDown(pdz_coop::Partner::Player)))return;

@@ -9,6 +9,7 @@
 #include "mp_xp_overlay.h"
 #include "weapon_challenge.h"
 #include "cheat_progress.h"
+#include "dance_reward_progress.h"
 #include "perfect_dark_zero_mode.h"
 #include "pd_menu_help.h"
 #include "update_service.h"
@@ -91,6 +92,7 @@ class OverlayDialog final : public rex::ui::ImGuiDialog {
     row("Difficulty:",difficulty[std::min(s.difficulty,3u)]);
     ImGui::Separator();
     if(s.newly_unlocked)classic_.Text("New Cheat Available: Alerted Guards",tint);
+    if(s.dance_reward_time)classic_.Text("New Cheat Available: Invincibility",tint);
     row("Kills:",std::to_string(s.kills));
     char accuracy[32];std::snprintf(accuracy,sizeof(accuracy),"%.1f%%",pdz_results::Accuracy(s));
     row("Accuracy:",accuracy);
@@ -221,9 +223,17 @@ class OverlayDialog final : public rex::ui::ImGuiDialog {
       keys.clear();
     }
     if(current==Results) {
-      if(previous_!=Results && pdz_results::Snapshot().newly_unlocked)pdz_cheats::unlock_audio.Play();
+      const bool entering=previous_!=Results;
+      const auto result=pdz_results::Snapshot();
       was_open_=true;previous_=Results;
-      DrawResults(vp,scale);return;
+      DrawResults(vp,scale);
+      if(entering) {
+        if(pdz_results::HasNewCheat(result))pdz_cheats::unlock_audio.Play();
+        if(result.dance_reward_time)REXLOG_INFO("Mission-end Invincibility reward displayed");
+        if(result.dance_reward_time&&!pdz_dance::reward_progress.Acknowledge(result.dance_reward_time))
+          REXLOG_WARN("Could not save dance mission-end notification: {}",pdz_dance::reward_progress.Error());
+      }
+      return;
     }
     if(!ImGui::IsPopupOpen("",ImGuiPopupFlags_AnyPopupId) && (ImGui::IsKeyPressed(ImGuiKey_Escape)||ImGui::IsMouseClicked(1)))back=true;
     bool changed=previous_!=current||(current==Extended&&previous_tab_!=tab_);
@@ -342,8 +352,9 @@ class OverlayDialog final : public rex::ui::ImGuiDialog {
       classic_.Wrapped("Miss three headshots while aiming at maximum zoom.");
       classic_.Section("Invisibility");
       classic_.Wrapped("Complete the campaign once.");
-      classic_.Section("Invincibility");
-      classic_.Wrapped("Complete the campaign once.");
+      classic_.Section("Invincibility / Perfect Rhythm");
+      classic_.Wrapped("Stand unarmed on the Nightclub dance floor for 10 seconds before the alarm. All difficulties and play styles.");
+      classic_.Text(pdz_dance::Unlocked()?"Unlocked: She too surrendered to the music":"Locked");
     }else if(current==Cheats&&cheat_tab_==0){
       classic_.Settings(saved_,3,false);
     }else if(current==Cheats){
@@ -356,6 +367,14 @@ class OverlayDialog final : public rex::ui::ImGuiDialog {
         saved_=true;
       }
       classic_.Wrapped("Empty magazines stay empty until you press Reload. Applies to your weapons only.");
+      classic_.Section("Damage challenge");
+      bool headshots_only=REXCVAR_GET(pdz_headshots_only);
+      if(classic_.Toggle("Headshots only",headshots_only)){
+        REXCVAR_SET(pdz_headshots_only,headshots_only);
+        rex::cvar::SaveConfig(utils::SettingsDir()/"hardware.toml");
+        saved_=true;
+      }
+      classic_.Wrapped("Unlocked. In solo missions, enemy body hits deal no damage. Headshots and explosions retain normal damage. Applies immediately.");
       classic_.Section("Perfect Dark Zero");
       if(pdz_custom::Unlocked()) {
         bool enabled=REXCVAR_GET(pdz_custom_mode);

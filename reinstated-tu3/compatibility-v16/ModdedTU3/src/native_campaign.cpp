@@ -5,6 +5,8 @@
 #include "pd_menu_state.h"
 #include "mission_summary_state.h"
 #include "cheat_progress.h"
+#include "dance_reward_progress.h"
+#include "nightclub_dance.h"
 #include "debug_position.h"
 #include "weapon_challenge.h"
 #include "mp_characters.h"
@@ -22,6 +24,7 @@
 #include <rex/ui/window.h>
 #include <rex/ui/windowed_app_context.h>
 #include <rex/system/xmemory.h>
+#include <rex/system/kernel_state.h>
 #include <array>
 #include <atomic>
 #include <string>
@@ -856,7 +859,7 @@ void Tick(PPCContext& ctx, uint8_t* base, uint32_t rendered_handle) {
   if (fresh) it->second.original = GetText(call, handle, base);
   constexpr std::u16string_view titles[]{u"MODERN", u"ORIGINAL", u"CLASSIC"};
   constexpr std::u16string_view descriptions[]{
-      u"Full health regeneration and checkpoint retries.",
+      u"Full health regeneration. Checkpoint retries on every difficulty.",
       u"Original rules for the selected difficulty.",
       u"Checkpoints heal shock only. Death restarts the mission."};
   const auto text = id == u"level name" ? titles[selected] : descriptions[selected];
@@ -1167,9 +1170,15 @@ REX_HOOK_RAW(sub_82231CE0) {
     s.best_cs=best?std::min(best,s.time_cs):s.time_cs;
   }
   s.newly_unlocked=pdz_cheats::progress.Complete(s);
+  if(pdz_results::CanAnnounceDanceReward(s))
+    if(auto* kernel=rex::system::kernel_state()) {
+      const auto unlocked=kernel->achievements().GetUnlockTime(pdz_dance::Achievement);
+      if(pdz_dance::reward_progress.Pending(unlocked))s.dance_reward_time=unlocked;
+    }
   {std::lock_guard lock(pdz_results::mutex);pdz_results::summary=s;}
   pdz_results::pending=true;
-  REXLOG_INFO("PD summary captured: mission {} time {}cs target {}s",s.mission,s.time_cs,s.target_seconds);
+  REXLOG_INFO("PD summary captured: mission {} time {}cs target {}s, Invincibility reward {}",
+      s.mission,s.time_cs,s.target_seconds,s.dance_reward_time!=0);
 }
 
 REX_HOOK_RAW(sub_82231178) {

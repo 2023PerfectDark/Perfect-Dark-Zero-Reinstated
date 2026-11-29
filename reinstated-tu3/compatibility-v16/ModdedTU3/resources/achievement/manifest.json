@@ -1,0 +1,61 @@
+{
+  "reference": "https://codepen.io/uenify/pen/KxzKVd",
+  "author": "uenify",
+  "code_license": "MIT",
+  "assets": [
+    {
+      "name": "xbox.png",
+      "source": "https://dl.dropboxusercontent.com/s/uopiulb5yeo1twm/xbox.svg?dl=0",
+      "sha256": "466eb55478d8a97631c9760c9bcdbe036d8a37e3245691cec63096941d74b41d",
+      "rgba_sha256": "c6f8cd2a16ce43d119faaae94a11219d8e7c383e841ea2a183af188426097892",
+      "width": 150,
+      "height": 150
+    },
+    {
+      "name": "trophy.png",
+      "source": "https://dl.dropboxusercontent.com/s/k0n14tzcl4q61le/trophy_full.svg",
+      "sha256": "506e2bab520f4bd8d68016e51386274972f5b7c3f3adb8f00c8878172c8f70ca",
+      "rgba_sha256": "1df9af96635b319bddb2eb31ce81eddfb428a6237d3f13775cbe6265c77010fa",
+      "width": 150,
+      "height": 150
+    },
+    {
+      "name": "trophy-no-handles.png",
+      "source": "https://dl.dropboxusercontent.com/s/cd4k1h6w1c8an9j/trophy_no_handles.svg",
+      "sha256": "c735f1ba65072bca755433ca0a1827d50d7b6194dfe09da424e7ea99960117e1",
+      "rgba_sha256": "5482afb8226f97494bbaed17a68a32746435b634f312fd68f5df00f0666ce956",
+      "width": 150,
+      "height": 150
+    },
+    {
+      "name": "gamerscore.png",
+      "source": "https://dl.dropboxusercontent.com/s/gdqf5amvjkx9rfb/G.svg?dl=0",
+      "sha256": "c065aa2d03118e66a1d00baa9d37fe07a54c4b818a498ef2aafbb4ea34cbc7c9",
+      "rgba_sha256": "256ba68c0f948a1a230afdc45c23d930c203760753d560db8b2ecc6a1868aee5",
+      "width": 150,
+      "height": 150
+    },
+    {
+      "name": "rare.png",
+      "source": "https://dl.dropboxusercontent.com/s/ocn6nk0102mtiwq/spritesheet.png",
+      "sha256": "6d2df7de5077de045eae438ea9d50b4404fc5675d4996f17e1926d71c8cc5dad",
+      "rgba_sha256": "e22663c3a3087dd9821c5a21be245c78a26fa0de7582bc0fce1c3e9edd56c4eb",
+      "width": 2250,
+      "height": 1500
+    },
+    {
+      "name": "regular.wav",
+      "source": "https://dl.dropboxusercontent.com/s/8qvrpd69ua7wio8/XboxAchievement.mp3",
+      "source_mp3_sha256": "84e005d69b1f1df3c890dd3e40f82b5917de2ee907d3000656a4edb5660b169b",
+      "sha256": "92c50fc639e75018af9b0d90f11882708a373c3ea9cf4049baf1eaf2102f49e3",
+      "duration_seconds": 0.3657142857142857
+    },
+    {
+      "name": "rare.wav",
+      "source": "https://dl.dropboxusercontent.com/s/po1udpov43am81i/XboxOneRareAchievement.mp3",
+      "source_mp3_sha256": "7e29944ee644fac28cfa4dd2369a2c11af3026b89275ce8972f42cbe0b556c9e",
+      "sha256": "1cec73298b26cfe058539a97c20d889427ced8c0bda0bea4489b8b04dae2f39f",
+      "duration_seconds": 11.67673469387755
+    }
+  ]
+}

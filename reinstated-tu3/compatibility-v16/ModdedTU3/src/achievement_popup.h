@@ -2,8 +2,13 @@
 #include <rex/ui/overlay/achievement_notification.h>
 #include <rex/system/achievement_manager.h>
 #include "utils.h"
+#include "cheat_unlock_audio.h"
+#include "nightclub_dance.h"
+#include "achievement_animation.h"
+#include "achievement_resources.h"
+#include "cutscene_subtitles.h"
 #include <Windows.h>
-#include <mmsystem.h>
+#include <span>
 #include <deque>
 #include <set>
 #include <mutex>
@@ -12,6 +17,7 @@
 #include <fstream>
 #include <cctype>
 #include <rex/ui/immediate_drawer.h>
+#include <rex/ui/image_decode.h>
 
 // Shared queue outlives any in-flight guest callback during shutdown.
 class PdzAchievementPopup final : public rex::ui::AchievementNotificationDialog {
@@ -34,14 +40,43 @@ class PdzAchievementPopup final : public rex::ui::AchievementNotificationDialog 
  rex::ui::ImmediateDrawer* renderer_;
  std::unique_ptr<rex::ui::ImmediateTexture> xbox_,trophy_,trophyBase_,diamond_,gamerscore_;
  bool art_loaded_=false;
- std::unique_ptr<rex::ui::ImmediateTexture> LoadArt(const char* name) {
-  std::ifstream input(utils::SettingsDir()/"achievement-art"/(std::string(name)+".rgba"),std::ios::binary);
-  uint32_t size[2]{};input.read(reinterpret_cast<char*>(size),8);
-  if(!input||!size[0]||!size[1]||size[0]>4096||size[1]>4096)return {};
-  std::vector<uint8_t> pixels(size_t(size[0])*size[1]*4);
-  input.read(reinterpret_cast<char*>(pixels.data()),pixels.size());
-  if(!input)return {};
-  return renderer_->CreateTexture(size[0],size[1],rex::ui::ImmediateTextureFilter::kLinear,false,pixels.data());
+ SDL_AudioStream* audio_=nullptr;
+ bool audio_initialized_=false;
+ static std::span<const uint8_t> Resource(int id) {
+  const auto module=GetModuleHandleW(nullptr);
+  const auto resource=FindResourceW(module,MAKEINTRESOURCEW(id),MAKEINTRESOURCEW(10));
+  if(!resource)return {};
+  const auto loaded=LoadResource(module,resource);
+  const auto size=SizeofResource(module,resource);
+  const auto* data=static_cast<const uint8_t*>(LockResource(loaded));
+  return data?std::span<const uint8_t>(data,size):std::span<const uint8_t>{};
+ }
+ std::unique_ptr<rex::ui::ImmediateTexture> LoadArt(int id) {
+  const auto encoded=Resource(id);
+  if(encoded.empty()){REXLOG_ERROR("Embedded achievement image {} is missing",id);return {};}
+  int width=0,height=0;
+  auto pixels=rex::ui::DecodeImageRGBA(encoded.data(),encoded.size(),width,height);
+  if(pixels.empty()||width<=0||height<=0||width>4096||height>4096) {
+   REXLOG_ERROR("Embedded achievement image {} could not be decoded",id);return {};
+  }
+  return renderer_->CreateTexture(width,height,rex::ui::ImmediateTextureFilter::kLinear,false,pixels.data());
+ }
+ bool PlaySound() {
+  if(!audio_initialized_)audio_initialized_=SDL_InitSubSystem(SDL_INIT_AUDIO);
+  if(!audio_initialized_)return false;
+  if(audio_){SDL_DestroyAudioStream(audio_);audio_=nullptr;}
+  const auto wave=Resource(rare_?PDZ_ACHIEVEMENT_RARE_AUDIO:PDZ_ACHIEVEMENT_REGULAR_AUDIO);
+  if(wave.empty())return false;
+  auto* input=SDL_IOFromConstMem(wave.data(),wave.size());
+  if(!input)return false;
+  SDL_AudioSpec spec{};Uint8* samples=nullptr;Uint32 size=0;
+  if(!SDL_LoadWAV_IO(input,true,&spec,&samples,&size))return false;
+  audio_=SDL_OpenAudioDeviceStream(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK,&spec,nullptr,nullptr);
+  const bool played=audio_&&SDL_PutAudioStreamData(audio_,samples,int(size))&&
+      SDL_FlushAudioStream(audio_)&&SDL_ResumeAudioStreamDevice(audio_);
+  SDL_free(samples);
+  if(!played&&audio_){SDL_DestroyAudioStream(audio_);audio_=nullptr;}
+  return played;
  }
  std::chrono::steady_clock::time_point replay_checked_{};
  public:
@@ -50,7 +85,11 @@ class PdzAchievementPopup final : public rex::ui::AchievementNotificationDialog 
   std::weak_ptr<State> weak=state_;
   listener_=manager_.RegisterUnlockCallback([weak](const auto& event){if(auto state=weak.lock())state->Push(event);});
  }
- ~PdzAchievementPopup() override {manager_.UnregisterCallback(listener_);mciSendStringW(L"close pdzAchievement",nullptr,0,nullptr);}
+ ~PdzAchievementPopup() override {
+  manager_.UnregisterCallback(listener_);
+  if(audio_)SDL_DestroyAudioStream(audio_);
+  if(audio_initialized_)SDL_QuitSubSystem(SDL_INIT_AUDIO);
+ }
  void Push(const rex::system::AchievementEvent& event) override {state_->Push(event);}
  private:
  void OnDraw(ImGuiIO&) override {
@@ -104,7 +143,7 @@ class PdzAchievementPopup final : public rex::ui::AchievementNotificationDialog 
    std::lock_guard lock(state_->mutex);
    if(showing_) {
     age=std::chrono::duration<float>(now-started_).count();
-    if(age>=7.5f){state_->queue.pop_front();showing_=false;}
+    if(age>=pdz_achievement::CycleSeconds){state_->queue.pop_front();showing_=false;}
    }
    if(state_->queue.empty())return;
    if(!showing_) {
@@ -114,80 +153,78 @@ class PdzAchievementPopup final : public rex::ui::AchievementNotificationDialog 
     std::ifstream rarity(utils::SettingsDir()/"achievement-rare-ids.txt");
     uint32_t rareId;
     while(rarity>>rareId)if(rareId==state_->queue.front().event.achievement.id)rare_=true;
-    const auto sound=utils::SettingsDir()/(rare_?"achievement-rare.mp3":"achievement-regular.mp3");
-    mciSendStringW(L"close pdzAchievement",nullptr,0,nullptr);
-    const auto command=L"open \""+sound.wstring()+L"\" type mpegvideo alias pdzAchievement";
-    if(mciSendStringW(command.c_str(),nullptr,0,nullptr)==0)
-     mciSendStringW(L"play pdzAchievement from 0",nullptr,0,nullptr);
-    else REXLOG_WARN("Achievement popup: could not open {}",sound.string());
+    if(!PlaySound()) {
+     REXLOG_WARN("Embedded achievement sound failed: {}; using unlock sound",SDL_GetError());
+     pdz_cheats::unlock_audio.Play();
+    }
    }
    event=state_->queue.front().event;
   }
   if(!art_loaded_) {
    art_loaded_=true;
-   xbox_=LoadArt("xbox");trophy_=LoadArt("trophy");trophyBase_=LoadArt("trophy-no-handles");
-   diamond_=LoadArt("rare");gamerscore_=LoadArt("gamerscore");
+   xbox_=LoadArt(PDZ_ACHIEVEMENT_XBOX);trophy_=LoadArt(PDZ_ACHIEVEMENT_TROPHY);
+   trophyBase_=LoadArt(PDZ_ACHIEVEMENT_TROPHY_BASE);
+   diamond_=LoadArt(PDZ_ACHIEVEMENT_RARE_ATLAS);gamerscore_=LoadArt(PDZ_ACHIEVEMENT_GAMERSCORE);
   }
-  // Sample the accelerated presentation at 60 Hz, independent of game simulation rate.
-  age=std::floor(age*60.f)/60.f*1.4f;
+  if(age>=pdz_achievement::AnimationSeconds)return;
+  const auto frame=pdz_achievement::Sample(age);
   const auto* vp=ImGui::GetMainViewport();
-  const float scale=vp->Size.y/720.f;
-  auto smooth=[](float v){v=std::clamp(v,0.f,1.f);return v*v*(3.f-2.f*v);};
-  const float t=age/10.5f;
-  const float open=smooth((t-.11f)/.13f)*(1.f-smooth((t-.85f)/.04f));
-  const float visible=smooth(t/.04f)*(1.f-smooth((t-.96f)/.03f));
-  const float h=75*scale,w=(75+280*open)*scale;
-  const float x=vp->Pos.x+(vp->Size.x-w)*.5f,y=vp->Pos.y+vp->Size.y-100*scale;
+  const float scale=std::min(vp->Size.y/720.f,vp->Size.x/380.f);
+  const float h=75*scale,w=frame.width*scale;
+  const float center=vp->Pos.x+vp->Size.x*.5f;
+  const float x=center-w*.5f,y=vp->Pos.y+vp->Size.y-100*scale;
   auto* d=ImGui::GetForegroundDrawList();
-  const int alpha=int(255*visible);
-  const ImU32 white=IM_COL32(255,255,255,alpha);
-  d->AddRectFilled({x,y},{x+w,y+h},IM_COL32(57,150,12,alpha),h/2);
-  const ImVec2 c{x+h/2,y+h/2};
-  d->AddCircleFilled(c,h*.5f*visible,IM_COL32(66,174,14,alpha),64);
-  // Original CodePen SVGs and 147-frame diamond animation, rasterized for the native renderer.
-  auto icon=[&](rex::ui::ImmediateTexture* texture,float width,float height,float opacity=1.f){
-   if(texture)d->AddImage(reinterpret_cast<ImTextureID>(texture),
-    {c.x-width*scale/2,c.y-height*scale/2},{c.x+width*scale/2,c.y+height*scale/2},
-    {0,0},{1,1},IM_COL32(255,255,255,int(alpha*opacity)));
-  };
-  const float xboxOpacity=(1-smooth((t-.19f)/.04f))+smooth((t-.90f)/.05f);
-  if(rare_&&age>=2.f&&age<9.5f&&diamond_) {
-   const float position=std::clamp((age-2.f)/7.4f*147,0.f,146.f);
-   const int frame=int(position);
-   const float blend=position-frame;
-   auto diamondFrame=[&](int index,float opacity){
-    const float u=(index%15)/15.f,v=(index/15)/10.f;
-    d->AddImage(reinterpret_cast<ImTextureID>(diamond_.get()),{c.x-h/2,c.y-h/2},{c.x+h/2,c.y+h/2},
-     {u,v},{u+1.f/15,v+.1f},IM_COL32(255,255,255,int(alpha*opacity*(1-smooth((age-9.f)/.5f)))));
-   };
-   diamondFrame(frame,1.f);
-   if(frame<146)diamondFrame(frame+1,blend);
-  }
-  if(!rare_) {
-   const float trophyOpacity=smooth((t-.20f)/.04f)*(1-smooth((t-.90f)/.05f));
-   icon(trophyBase_.get(),37.5f,37.5f,trophyOpacity);
-   icon(trophy_.get(),37.5f*std::abs(std::cos(age*6.2831853f/3.f)),37.5f,trophyOpacity);
-  }
-  icon(xbox_.get(),37.5f*visible,37.5f*visible,std::clamp(xboxOpacity,0.f,1.f));
-  const float textFade=smooth((t-.20f)/.05f)*(1-smooth((t-.79f)/.05f));
-  if(textFade>0&&open>.1f) {
-   const float slide=(1-smooth((t-.20f)/.05f))*60-smooth((t-.79f)/.05f)*80;
+  // Reuse Segoe UI prepared during font setup; never mutate a locked atlas.
+  auto* font=pdz_subtitles::Font();
+  if(!font)font=ImGui::GetFont();
+  auto alpha=[](float value){return int(std::clamp(value,0.f,1.f)*255.f+.5f);};
+  d->AddRectFilled({x,y},{x+w,y+h},IM_COL32(57,150,12,alpha(frame.bannerAlpha)),h/2);
+  if(frame.textAlpha>0&&frame.bannerAlpha>0) {
+   const float slide=frame.textY;
    d->PushClipRect({x+80*scale,y},{x+w-12*scale,y+h},true);
    auto text=[&](const std::string& value,float py,float size){
-    float extent=ImGui::GetFont()->CalcTextSizeA(size*scale,10000,0,value.c_str()).x;
-    float font=size*scale*std::min(1.f,255*scale/std::max(1.f,extent));
-    d->AddText(ImGui::GetFont(),font,{x+87*scale,y+(py+slide)*scale},IM_COL32(255,255,255,int(alpha*textFade)),value.c_str());
+    float extent=font->CalcTextSizeA(size*scale,10000,0,value.c_str()).x;
+    float sizePx=size*scale*std::min(1.f,248*scale/std::max(1.f,extent));
+    d->AddText(font,sizePx,{x+95*scale,y+(py+slide)*scale},IM_COL32(255,255,255,alpha(frame.textAlpha)),value.c_str());
    };
+   const bool danceReward=event.achievement.id==pdz_dance::Achievement;
    text(rare_?"Rare achievement unlocked":"Achievement unlocked",18,16);
-   if(gamerscore_)d->AddImage(reinterpret_cast<ImTextureID>(gamerscore_.get()),
-    {x+87*scale,y+(42+slide)*scale},{x+104*scale,y+(59+slide)*scale},{0,0},{1,1},
-    IM_COL32(255,255,255,int(alpha*textFade)));
-   const std::string detail=std::to_string(event.achievement.gamerscore)+" - "+event.achievement.label;
-   const float extent=ImGui::GetFont()->CalcTextSizeA(17*scale,10000,0,detail.c_str()).x;
-   const float font=17*scale*std::min(1.f,230*scale/std::max(1.f,extent));
-   d->AddText(ImGui::GetFont(),font,{x+110*scale,y+(42+slide)*scale},
-    IM_COL32(255,255,255,int(alpha*textFade)),detail.c_str());
+   if(!danceReward&&gamerscore_)d->AddImage(reinterpret_cast<ImTextureID>(gamerscore_.get()),
+    {x+95*scale,y+(40+slide)*scale},{x+115*scale,y+(60+slide)*scale},{0,0},{1,1},
+    IM_COL32(255,255,255,alpha(frame.textAlpha)));
+   const std::string detail=danceReward?event.achievement.label:std::to_string(event.achievement.gamerscore)+" - "+event.achievement.label;
+   const float extent=font->CalcTextSizeA(17*scale,10000,0,detail.c_str()).x;
+   const float sizePx=17*scale*std::min(1.f,(danceReward?248:223)*scale/std::max(1.f,extent));
+   d->AddText(font,sizePx,{x+(danceReward?95:120)*scale,y+(42+slide)*scale},
+    IM_COL32(255,255,255,alpha(frame.textAlpha)),detail.c_str());
    d->PopClipRect();
   }
+  // The circle is a separate layer above the expanding banner. Its pulse
+  // rings, bounce and icon fades follow the original independent keyframes.
+  const ImVec2 c{center+frame.circleX*scale,y+h*.5f};
+  const float radius=h*.5f*frame.circleScale;
+  const int red=int(57+9*frame.circleColor),green=int(150+24*frame.circleColor),blue=int(12+2*frame.circleColor);
+  d->AddCircleFilled(c,radius,IM_COL32(red,green,blue,alpha(frame.circleAlpha)),64);
+  d->AddCircleFilled(c,radius*frame.pulseScale,IM_COL32(64,169,14,alpha(frame.circleAlpha*frame.pulseAlpha)),64);
+  d->AddCircleFilled(c,radius*frame.delayedPulseScale,IM_COL32(50,131,10,alpha(frame.circleAlpha*frame.delayedPulseAlpha)),64);
+  auto icon=[&](rex::ui::ImmediateTexture* texture,float width,float height,float opacity=1.f){
+   if(texture&&opacity>0) {
+    const float iw=std::abs(width)*scale*frame.circleScale,ih=height*scale*frame.circleScale;
+    d->AddImage(reinterpret_cast<ImTextureID>(texture),
+     {c.x-iw*.5f,c.y-ih*.5f},{c.x+iw*.5f,c.y+ih*.5f},
+     {width<0?1.f:0.f,0},{width<0?0.f:1.f,1},IM_COL32(255,255,255,alpha(frame.circleAlpha*opacity)));
+   }
+  };
+  if(rare_&&frame.rareAlpha>0&&diamond_) {
+   // Atlas preserves all 147 original frames at 150x150 each (15 columns).
+   const float u=(frame.rareFrame%15)/15.f,v=(frame.rareFrame/15)/10.f;
+   d->AddImageRounded(reinterpret_cast<ImTextureID>(diamond_.get()),{c.x-radius,c.y-radius},{c.x+radius,c.y+radius},
+    {u,v},{u+1.f/15,v+.1f},IM_COL32(255,255,255,alpha(frame.circleAlpha*frame.rareAlpha)),radius);
+  }
+  if(!rare_) {
+   icon(trophyBase_.get(),37.5f,37.5f,frame.trophyAlpha);
+   icon(trophy_.get(),37.5f*frame.trophyCos,37.5f,frame.trophyAlpha);
+  }
+  icon(xbox_.get(),37.5f,37.5f,frame.xboxAlpha);
  }
 };

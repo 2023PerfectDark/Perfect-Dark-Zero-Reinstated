@@ -1,12 +1,12 @@
 # Perfect Dark Zero Reinstated
 
-## [Download the latest installer — 2.0 / v140](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller)
+## [Download the latest installer — 2.2 / v142](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller)
 
-**[Download installer ZIP](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/Perfect.Dark.Zero.Reinstated.v140.zip)** · [Release notes and verification](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) · [Current TU3 source backup](reinstated-tu3)
+**[Download installer ZIP](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/Perfect.Dark.Zero.Reinstated.v142.zip)** · [Release notes and verification](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) · [Current TU3 source backup](reinstated-tu3)
 
-v140 updates Direct3D 12 VSync so the Display toggle also synchronizes presentation with the monitor. Existing installations can get the update through **Check for Updates** in the game. If your copy cannot reach the menu, use the installer above.
+v142 brings the Recomp 2.2 runtime, optional Native Vulkan upscaling and frame generation, the Nightclub dance-floor Easter egg and Invincibility reward, and corrected multiplayer bot head/body randomization with fitted button frames and reliable saving. It also includes the recent focus, holstered-weapon, health-recovery, checkpoint and Nightclub fixes. Existing installations can use **Check for Updates** in the game. If your copy cannot reach the menu, use the installer above.
 
-Supports the original US ISO and **US Rev 1 ISO** as the main game source. Verified Rev 1 discs automatically include their disc DLC, skip the separate DLC page, and cannot use external Title Update 3. Detection checks disc contents rather than box branding. Includes Surface, optional completed-playthrough shaders, corrected player-list highlighting, and clickable OK/Cancel dialogs that restore mouse navigation afterward. See VALIDATION.txt for coverage and known limitations, including unresolved random bot head/body buttons.
+Supports the original US ISO and **US Rev 1 ISO** as the main game source. Verified Rev 1 discs automatically include their disc DLC, skip the separate DLC page, and cannot use external Title Update 3. Detection checks disc contents rather than box branding. Includes Surface, optional completed-playthrough shaders, corrected player-list highlighting, and clickable OK/Cancel dialogs that restore mouse navigation afterward. See the release's VALIDATION.txt for test coverage and remaining limitations. Native Vulkan uses its own shader cache; the optional completed-playthrough cache seeds Xenos.
 
 ---
 
@@ -43,7 +43,7 @@ The enhancement explores that earlier style through optional gameplay rules, imp
 
 - Expanded character selection using characters from across the game.
 - Reenable **Head Customize** and **Body Customize** choices.
-- Individual bot customization through bot options.
+- Individual bot customization through bot options, including random male/female/all head and body choices that preserve the other selected part.
 - New outfit for Jo called **Joanna — Short Dress**, and matching first-person hand models for the dress characters.
 
 Head/body combinations are still being refined. Some models need individual adjustments to attachments, textures, or animations.
@@ -57,22 +57,22 @@ Head/body combinations are still being refined. Some models need individual adju
 
 ## Current release and ongoing work
 
-The published enhancement update is [**modded-v1.5.1**, based on Recomp 1.5](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/modded-v1.5.1). Read its release notes before installing.
+The current release is [**Reinstated 2.2 / v142**](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller). The release page contains the installer, an in-game update package, checksums, and validation notes.
 
 The underlying recompilation supplies the Windows game runtime, including gameplay, video, audio, saves, and achievements. This enhancement builds on that work.
 
 Shader-cache warmup, compilation scheduling, and temporary texture/pop-in problems are under active investigation. Newer local experiments are **not automatically included in the published release**, and a completely hitch-free first run is not promised.
 
-**Challenges** and **Progression** are currently locked menu entries. Their names describe planned features; playable challenges, prestige, and combat-rating systems are not available yet.
+Extended Options includes optional challenges such as **Manual Reload** and **Headshots Only**, plus cheats including **Backpack Reload**. The dance-floor achievement unlocks Invincibility without enabling it automatically. Character combinations and the broader head/body chooser presentation are still being refined; not every model combination or renderer configuration has been tested.
 
 ## Installing the modded update
 
-The current archive updates an **existing modded PDZ installation**. It is not a complete first-time installation and does not supply the required base-game data.
+For a first installation, use **PDZ Setup.exe** from the installer ZIP and supply your own supported disc image. For an existing Reinstated installation, use the game's **Check for Updates** option or the runtime update archive. Neither download supplies the original base-game disc.
 
 1. Close the game and back up your installation and saves.
-2. Download `PDZ-Recomp-Modded-Update.zip` from this fork's [Releases](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases).
+2. Download `PDZ-Reinstated-TU3-Update.zip` from this fork's [Releases](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases).
 3. Extract it and copy the contents of its `PDZ-Recomp` folder into your existing modded installation.
-4. Start `perfectdarkzerorecomp.exe`.
+4. Start `PDZReinstatedTU3.exe`.
 
 The in-game updater targets this fork's releases and preserves settings, profiles, saves, and base-game files. Existing settings can therefore differ from the defaults supplied for a fresh modded configuration.
 
@@ -99,7 +99,7 @@ PerfectDarkZeroRecomp uses the [ReXGlue SDK](https://github.com/rexglue/rexglue-
 
 ## Building the source
 
-**Source availability:** this repository currently retains the upstream source baseline, while the release download contains additional enhancement work. Building this checkout does not yet reproduce every feature in the modded release. These instructions build the source currently present here.
+**Source availability:** the current enhancement sources, generated TU3 translation, SDK patch, tests, installer sources and packaging tools are backed up under [`reinstated-tu3`](reinstated-tu3). Read its README and BASELINES.json for the matching dependencies and build layout. It is a source backup, not a verified one-command clean-machine build. The root tree below preserves the older upstream build layout.
 
 The Windows build requires **CMake 3.25+**, **Ninja**, and **Clang/LLVM**, along with the required Windows development toolchain. MSVC alone is insufficient. Windows is the tested target; Linux and macOS presets do not imply enhancement support on those platforms.
 

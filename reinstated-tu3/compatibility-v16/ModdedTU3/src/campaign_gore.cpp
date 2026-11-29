@@ -1,4 +1,5 @@
 #include "campaign_damage.h"
+#include "headshots_only_policy.h"
 #include "generated/default/pdzstocktu3_init.h"
 #include "campaign_gore.h"
 #include "gore_policy.h"
@@ -222,6 +223,28 @@ REX_EXTERN(__imp__sub_82549040);
 REX_EXTERN(__imp__sub_82559AA0);
 static void WeaponGoreHit(PPCContext& ctx,uint8_t* base,bool corpse){
   const auto owner=ctx.r3.u32,weapon=ctx.r4.u32,shooter=ctx.r5.u32,record=ctx.r6.u32;
+  // Filter before voice, knockout, gore and career side effects. Never modify
+  // shared weapon definitions or health after native death processing.
+  if(!corpse && REXCVAR_GET(pdz_headshots_only) && pdz_gore::Campaign(base) &&
+     Readable(owner,16) && Readable(weapon,16) && Readable(record,56)) {
+    const auto type=REX_LOAD_U32(owner+12);
+    const auto local=REX_LOAD_U32(0x82E36228);
+    if((type==33||type==42) && Readable(local,968)) {
+      const auto player=REX_LOAD_U32(local+964);
+      if(player && owner!=player && Readable(player,16) && ctx.r1.u32>=1024 &&
+         Readable(ctx.r1.u32-1024,1024)) {
+        auto relation=ctx;relation.r1.u32-=1024;
+        relation.r3.u64=owner;relation.r4.u64=player;
+        sub_8251EBD0(relation,base);
+        if(pdz_challenge::BlockBodyImpact(true,true,!relation.r3.u8,
+             REX_LOAD_U32(weapon+12)==4,REX_LOAD_U32(record+52))) {
+          // Native routine returns 1 even when it rejects damage.
+          ctx.r3.u64=1;
+          return;
+        }
+      }
+    }
+  }
   // Complete after dismemberment, including early returns from its optional path.
   struct DeathSound {
     PPCContext context;uint8_t* base;pdz_death_voice::Shot shot{};uint32_t partsBefore=0;

@@ -1,4 +1,6 @@
 #include "mp_characters.h"
+#include "mp_character_parts.h"
+#include "mp_character_settings.h"
 #include "klobb_weapon.h"
 #include "generated/default/pdzstocktu3_init.h"
 #include "mousehook.h"
@@ -30,22 +32,18 @@ bool NightclubCampaign(uint8_t* base){
  return Valid(session,44)&&REX_LOAD_U32(session+40)<=1&&REX_LOAD_U8(session+25)==1;
 }
 std::mutex settingsMutex;
-struct Settings { bool armor=true;std::array<unsigned,2> teams{};std::array<unsigned,32> choices{},heads{},independent{};std::array<std::array<unsigned,32>,2> teamChoices{}; } settings;
-std::once_flag loaded;
-void Load(){std::call_once(loaded,[]{std::ifstream f("mp-characters.cfg");unsigned version=0;f>>version;
- if(version<1||version>4)return;Settings s;unsigned armor=1;f>>armor>>s.teams[0]>>s.teams[1];
- for(auto& c:s.choices)f>>c;
- if(version>=2)for(auto& team:s.teamChoices)for(auto& c:team)f>>c;
- if(version>=3)for(auto& c:s.heads)f>>c;
- if(version>=4)for(auto& c:s.independent)f>>c;
- if(!f||armor>1||s.teams[0]>2||s.teams[1]>2)return;
- for(auto c:s.choices)if(c>pdz_mp::Characters().size())return;
- for(auto c:s.heads)if(c>pdz_mp::Characters().size())return;
- for(auto c:s.independent)if(c>1)return;
- for(auto& team:s.teamChoices)for(auto c:team)if(c>pdz_mp::Characters().size())return;
- s.armor=armor!=0;settings=s;});}
-void Save(){std::ofstream f("mp-characters.cfg",std::ios::trunc);f<<4<<' '<<settings.armor<<' '<<settings.teams[0]<<' '<<settings.teams[1];
- for(auto c:settings.choices)f<<' '<<c;for(auto& team:settings.teamChoices)for(auto c:team)f<<' '<<c;for(auto c:settings.heads)f<<' '<<c;for(auto c:settings.independent)f<<' '<<c;f<<'\n';}
+pdz_mp::config::Settings settings;
+pdz_mp::config::Store settingsStore;
+bool loaded=false;
+void Load(){std::lock_guard lock(settingsMutex);if(loaded)return;loaded=true;
+ if(!settingsStore.Load(settings,unsigned(pdz_mp::Characters().size())))
+  REXLOG_WARN("Multiplayer character settings could not load: {}",settingsStore.Error());
+ else if(!settingsStore.Source().empty())
+  REXLOG_INFO("Multiplayer character settings loaded from {}",settingsStore.Source().string());
+}
+void Save(){if(!settingsStore.Save(settings))
+ REXLOG_WARN("Multiplayer character settings could not save to {}: {}",settingsStore.Path().string(),settingsStore.Error());
+}
 uint32_t Definition(uint8_t* base,unsigned id,bool head=false){auto m=REX_LOAD_U32(0x82D6BFE0);
  if(!Valid(m,16))return 0;auto v=REX_LOAD_U32(m+(head?12:0));if(!Valid(v,12))return 0;
  auto count=REX_LOAD_U32(v+8),items=REX_LOAD_U32(v);if(count>256||!Valid(items,count*4))return 0;
@@ -54,7 +52,7 @@ std::vector<uint32_t> Owners(uint8_t* base){std::vector<uint32_t> out;
  // The session roster starts with Player 1. The controller-list head at
  // 82E35468 instead points at the most recently created bot.
  std::set<uint32_t> seen;
- for(auto p=REX_LOAD_U32(0x82E34224);p&&seen.size()<32&&Valid(p,968)&&seen.insert(p).second;p=REX_LOAD_U32(p+4))
+ for(auto p=REX_LOAD_U32(0x82E34224);p&&seen.size()<pdz_mp::BotCount+4&&Valid(p,968)&&seen.insert(p).second;p=REX_LOAD_U32(p+4))
   out.push_back(p);
  return out;}
 unsigned Team(PPCContext& original,uint8_t* base,uint32_t owner){if(!Valid(owner,204))return 0;
@@ -65,8 +63,30 @@ unsigned Team(PPCContext& original,uint8_t* base,uint32_t owner){if(!Valid(owner
  REX_CALL_INDIRECT_FUNC(fn);return ctx.r3.u32;}
 bool NativeFreeChoice(PPCContext original,uint8_t* base){original.r1.u32-=512;
  if(!Valid(original.r1.u32,512))return false;sub_824430A0(original,base);return original.r3.u8==0;}
+unsigned BotSlot(PPCContext original,uint8_t* base,uint32_t owner){
+ // The roster ordinal changes when bots are removed or extra humans join.
+ // Retail stores the original lobby config index in this encoded wrapper.
+ if(!Valid(owner,5420)||REX_LOAD_U32(owner+5416)!=1)return pdz_mp::SlotCount;
+ const auto wrapper=owner+5208,vtable=REX_LOAD_U32(wrapper);
+ if(!Valid(vtable,28))return pdz_mp::SlotCount;
+ const auto function=REX_LOAD_U32(vtable+24);
+ if(function<0x82000000||function>=0x82B00000||original.r1.u32<512)return pdz_mp::SlotCount;
+ original.r1.u32-=512;
+ if(!Valid(original.r1.u32,512))return pdz_mp::SlotCount;
+ original.r3.u64=wrapper;
+ {auto& ctx=original;REX_CALL_INDIRECT_FUNC(function);}
+ return pdz_mp::BotSettingsSlot(original.r3.u32);
+}
 }
 namespace pdz_mp {
+void Configure(const std::filesystem::path& userRoot){
+ std::lock_guard lock(settingsMutex);
+ std::vector<std::filesystem::path> legacy{utils::RepoRoot()/"mp-characters.cfg",utils::SettingsDir()/"mp-characters.cfg"};
+ std::error_code error;const auto cwd=std::filesystem::current_path(error);
+ if(!error)legacy.push_back(cwd/"mp-characters.cfg");
+ settingsStore.Configure(userRoot,std::move(legacy));settings=config::Settings{};loaded=false;
+}
+std::string SettingsError(){Load();std::lock_guard lock(settingsMutex);return settingsStore.Error();}
 bool FreeChoice(PPCContext& ctx,uint8_t* base){return NativeFreeChoice(ctx,base);}
 const std::vector<Character>& Characters(){static const std::vector<Character> list{
  {u"Joanna - Bounty Hunter",110,157,110},{u"Joanna - Adventurer",85,120,85},
@@ -97,14 +117,14 @@ const std::vector<Character>& Characters(){static const std::vector<Character> l
  // A separate definition keeps Joanna's neckline apart from the guest outfit.
  {u"Joanna - Short Dress",109,119,110}
  };return list;}
-unsigned Choice(unsigned slot,int team){Load();std::lock_guard l(settingsMutex);return slot<32?(team>=0&&team<2?settings.teamChoices[team][slot]:settings.choices[slot]):0;}
-void Choose(unsigned slot,unsigned choice,int team){Load();std::lock_guard l(settingsMutex);if(slot>=32||choice>Characters().size())return;(team>=0&&team<2?settings.teamChoices[team][slot]:settings.choices[slot])=choice;
+unsigned Choice(unsigned slot,int team){Load();std::lock_guard l(settingsMutex);return slot<SlotCount?(team>=0&&team<2?settings.teamChoices[team][slot]:settings.choices[slot]):0;}
+void Choose(unsigned slot,unsigned choice,int team){Load();std::lock_guard l(settingsMutex);if(slot>=SlotCount||choice>Characters().size())return;(team>=0&&team<2?settings.teamChoices[team][slot]:settings.choices[slot])=choice;
  if(team<0){settings.teamChoices[0][slot]=0;settings.teamChoices[1][slot]=0;}Save();}
 unsigned TeamMode(unsigned team){Load();std::lock_guard l(settingsMutex);return team<2?settings.teams[team]:0;}
-unsigned HeadChoice(unsigned slot){Load();std::lock_guard l(settingsMutex);return slot<32?settings.heads[slot]:0;}
-bool IndependentParts(unsigned slot){Load();std::lock_guard l(settingsMutex);return slot<32&&settings.independent[slot];}
+unsigned HeadChoice(unsigned slot){Load();std::lock_guard l(settingsMutex);return slot<SlotCount?settings.heads[slot]:0;}
+bool IndependentParts(unsigned slot){Load();std::lock_guard l(settingsMutex);return slot<SlotCount&&settings.independent[slot];}
 void ChoosePart(unsigned slot,unsigned choice,bool head){
- Load();std::lock_guard l(settingsMutex);if(slot>=32||choice>Characters().size())return;
+ Load();std::lock_guard l(settingsMutex);if(slot>=SlotCount||choice>Characters().size())return;
  if(!settings.independent[slot]&&settings.choices[slot]&&!settings.heads[slot])settings.heads[slot]=settings.choices[slot];
  settings.independent[slot]=1;
  (head?settings.heads[slot]:settings.choices[slot])=choice;
@@ -139,8 +159,11 @@ bool ArmorVisible(){Load();std::lock_guard l(settingsMutex);return settings.armo
 void SetArmorVisible(bool visible){Load();std::lock_guard l(settingsMutex);settings.armor=visible;Save();}
 std::vector<Slot> Slots(PPCContext& ctx,uint8_t* base){std::vector<Slot> out;auto owners=Owners(base);
  // Bots are created after leaving the lobby. Expose their future slots too.
- for(unsigned i=0;i<32;++i){auto n=std::to_string(i);std::u16string name=i?u"Bot / additional player ":u"Player 1";if(i)name.append(n.begin(),n.end());
- out.push_back({i,i<owners.size()?Team(ctx,base,owners[i]):0,name});}return out;}
+ for(unsigned i=0;i<SlotCount;++i){auto n=std::to_string(i);std::u16string name=i?u"Bot ":u"Player 1";if(i)name.append(n.begin(),n.end());
+ out.push_back({i,0,name});}
+ if(!owners.empty())out[0].team=Team(ctx,base,owners.front());
+ for(auto owner:owners){const auto slot=BotSlot(ctx,base,owner);if(slot<SlotCount)out[slot].team=Team(ctx,base,owner);}
+ return out;}
 void HideArmor(uint8_t* base,uint32_t object,uint32_t model){
  if(ArmorVisible()||!Multiplayer(base)||!Valid(object,972)||REX_LOAD_U32(object+12)!=25)return;
  auto kind=REX_LOAD_U32(object+968);if(kind!=1&&kind!=2)return;
@@ -185,7 +208,7 @@ void RecoverRingleaderHeadShader(PPCContext& ctx,uint8_t* base,uint32_t graph){
 
 namespace {
 struct Applied {uint32_t owner=0,actor=0;unsigned choice=0;};
-std::array<Applied,32> applied{};
+std::array<Applied,pdz_mp::SlotCount> applied{};
 thread_local const pdz_mp::Character* refreshCharacter=nullptr;
 unsigned Selected(PPCContext& ctx,uint8_t* base,unsigned slot,uint32_t owner,uint32_t actor){
  const auto team=Team(ctx,base,owner),mode=team<2?pdz_mp::TeamMode(team):0;
@@ -277,12 +300,8 @@ bool PrepareJoannaDressHead(uint8_t* base){
  return false;
 }
 const pdz_mp::Character* Prepare(uint8_t* base,unsigned choice,unsigned headChoice=0,unsigned nativeBody=0,bool independent=false,unsigned nativeHead=0){
- if(!choice&&headChoice){const auto& list=pdz_mp::Characters();for(unsigned i=0;i<list.size();++i)if(list[i].body==nativeBody){choice=i+1;break;}}
- if(!choice||choice>pdz_mp::Characters().size())return nullptr;
  thread_local pdz_mp::Character combined;
- combined=pdz_mp::Characters()[choice-1];
- if(headChoice&&headChoice<=pdz_mp::Characters().size())combined.head=pdz_mp::Characters()[headChoice-1].head;
- else if(independent)combined.head=nativeHead;
+ if(!pdz_mp::CombineParts(pdz_mp::Characters(),choice,headChoice,nativeBody,independent,nativeHead,combined))return nullptr;
  const auto& c=combined;
  if(c.head==119&&!PrepareJoannaDressHead(base))return nullptr;
  if(c.body==109&&(!PrepareJoannaDress(base)||!PrepareJoannaDressHead(base)))return nullptr;
@@ -356,18 +375,75 @@ REX_HOOK_RAW(sub_821F5E58){
 }
 REX_EXTERN(__imp__sub_8251C358);
 REX_HOOK_RAW(sub_8251C358){
- const auto owner=ctx.r3.u32;unsigned slot=32,choice=0;
+ const auto owner=ctx.r3.u32;unsigned slot=pdz_mp::SlotCount,choice=0;
  if(owner&&Multiplayer(base)){
-  auto owners=Owners(base);auto it=std::find(owners.begin(),owners.end(),owner);
-  if(it!=owners.end()){
-   slot=unsigned(it-owners.begin());choice=Selected(ctx,base,slot,owner,0);
+  const auto owners=Owners(base);
+  // This is the human constructor. Slot 1 belongs to native bot config 0,
+  // never to the second local human in the compact session roster.
+  if(!owners.empty()&&owners.front()==owner){
+   slot=0;choice=Selected(ctx,base,slot,owner,0);
    if(auto c=Prepare(base,choice,pdz_mp::HeadChoice(slot),ctx.r4.u32,pdz_mp::IndependentParts(slot),ctx.r5.u32)){ctx.r4.u64=c->body;ctx.r5.u64=c->head;}
    else choice=0;
   }
  }
  __imp__sub_8251C358(ctx,base);
- if(slot<32&&ctx.r3.u32){applied[slot]={owner,ctx.r3.u32,choice};
+ if(slot<pdz_mp::SlotCount&&ctx.r3.u32){applied[slot]={owner,ctx.r3.u32,choice};
   if(choice)REXLOG_INFO("MP character spawn slot {} choice {} actor {:08X}",slot,choice,ctx.r3.u32);}
+}
+
+namespace {
+struct BotSpawn {
+ uint32_t owner=0,actor=0,descriptor=0;
+ unsigned slot=pdz_mp::SlotCount,choice=0;
+ pdz_mp::Character character{};
+ bool prepared=false;
+};
+thread_local BotSpawn* currentBotSpawn=nullptr;
+}
+// Bots use a separate native constructor; they never pass through the human
+// sub_8251C358 model override. Let the native constructor select its defaults,
+// then override its completed descriptor just before native model binding.
+REX_EXTERN(__imp__sub_82537AC8);
+REX_HOOK_RAW(sub_82537AC8){
+ BotSpawn spawn;spawn.owner=ctx.r5.u32;spawn.actor=ctx.r3.u32;spawn.descriptor=ctx.r4.u32;
+ if(Multiplayer(base)&&Valid(spawn.actor,14224)&&Valid(spawn.descriptor,204)){
+  const auto owners=Owners(base);
+  if(std::find(owners.begin(),owners.end(),spawn.owner)!=owners.end())spawn.slot=BotSlot(ctx,base,spawn.owner);
+ }
+ struct Scope {
+  BotSpawn* previous;
+  explicit Scope(BotSpawn* active):previous(currentBotSpawn){currentBotSpawn=active;}
+  ~Scope(){currentBotSpawn=previous;}
+ } scope(spawn.slot<pdz_mp::SlotCount?&spawn:nullptr);
+ __imp__sub_82537AC8(ctx,base);
+ if(spawn.prepared){
+  const bool bound=REX_LOAD_U32(spawn.actor+5264)==Definition(base,spawn.character.body)&&
+                   REX_LOAD_U32(spawn.actor+5268)==Definition(base,spawn.character.head,true)&&
+                   REX_LOAD_U32(spawn.actor+5280)==spawn.character.body&&
+                   REX_LOAD_U32(spawn.actor+5284)==spawn.character.head;
+  if(bound){
+   applied[spawn.slot]={spawn.owner,spawn.actor,spawn.choice};
+   REXLOG_INFO("MP bot config {} spawned with body {} head {} actor {:08X}",spawn.slot-1,spawn.character.body,spawn.character.head,spawn.actor);
+  }else REXLOG_WARN("MP bot config {} character binding did not match requested body {} head {}",spawn.slot-1,spawn.character.body,spawn.character.head);
+ }
+}
+REX_EXTERN(__imp__sub_82546218);
+REX_HOOK_RAW(sub_82546218){
+ if(auto* spawn=currentBotSpawn;spawn&&ctx.lr==0x82537E64&&ctx.r3.u32==spawn->actor&&Valid(spawn->descriptor,204)){
+  spawn->choice=Selected(ctx,base,spawn->slot,spawn->owner,spawn->actor);
+  const auto nativeHead=REX_LOAD_U32(spawn->descriptor+196);
+  if(auto character=Prepare(base,spawn->choice,pdz_mp::HeadChoice(spawn->slot),ctx.r4.u32,
+                            pdz_mp::IndependentParts(spawn->slot),nativeHead==1?120:nativeHead)){
+   spawn->character=*character;spawn->prepared=true;
+   if(ctx.r4.u32!=character->body)ctx.r5.u64=0; // Native variation belongs to the old body.
+   ctx.r4.u64=character->body;
+   REX_STORE_U32(spawn->descriptor+192,character->body);
+   // The parent reads +196 after this call, stores actor+5284, and invokes the
+   // native head setter. Keeping that path updates both metadata and resources.
+   REX_STORE_U32(spawn->descriptor+196,character->head);
+  }
+ }
+ __imp__sub_82546218(ctx,base);
 }
 
 // Use native resource loading, rig rebinding and cleanup. Override only the
@@ -397,8 +473,8 @@ REX_HOOK_RAW(sub_825B45D0){
   const auto owners=Owners(base);
   // Bot actors keep an AI controller at +6560, not their roster owner.
   auto it=std::find_if(owners.begin(),owners.end(),[&](uint32_t o){return REX_LOAD_U32(o+964)==actor;});
-  if(it!=owners.end()){
-   const unsigned slot=unsigned(it-owners.begin()),choice=Selected(ctx,base,slot,*it,actor);
+  if(it!=owners.end()&&it==owners.begin()){
+   const unsigned slot=0,choice=Selected(ctx,base,slot,*it,actor);
    if(auto c=Prepare(base,choice,pdz_mp::HeadChoice(slot),REX_LOAD_U32(actor+5280),pdz_mp::IndependentParts(slot),REX_LOAD_U32(actor+5284))){
     if(REX_LOAD_U32(actor+5280)!=c->body||REX_LOAD_U32(actor+5284)!=c->head){
      const auto previousBody=REX_LOAD_U32(actor+5280),previousHead=REX_LOAD_U32(actor+5284);

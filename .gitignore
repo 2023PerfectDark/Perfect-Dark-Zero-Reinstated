@@ -7,4 +7,6 @@ out/*
 rexglue/*
 !rexglue/README.md
 tools/
+!reinstated-tu3/tools/
+!reinstated-tu3/tools/**
 *.log

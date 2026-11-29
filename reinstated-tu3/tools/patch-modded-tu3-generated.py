@@ -39,3 +39,7 @@ for path in source.glob('*recomp.*.cpp'):
 assert caps==19,('TU3 reserve loads differ from audited TU0 sites',caps)
 (P/'generated-patch-review.json').write_text(json.dumps(counts,indent=2))
 print(f'Patched {len(counts)} TU3 copies with {caps} capacity loads and five bounded fixes')
+# Preserve the separately audited Modern-only checkpoint exceptions whenever
+# this base patch set regenerates an overlapping translation unit.
+import runpy
+runpy.run_path(str(R/'tools/patch-modern-checkpoints.py'), run_name='__main__')

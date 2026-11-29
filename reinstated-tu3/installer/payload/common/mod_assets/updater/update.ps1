@@ -28,7 +28,9 @@ function FileHash([string]$path) {
 }
 function Allowed([string]$name) {
   # Updates never overwrite user configuration, profiles, saves or base-game assets.
-  return $name -in @('PDZReinstatedTU3.exe','rexruntime.dll','rexgpu-xenos.dll','gamecontrollerdb.txt',
+  return $name -in @('PDZReinstatedTU3.exe','rexruntime.dll','rexgpu-xenos.dll','rexgpu-native.dll',
+    'amd_fidelityfx_loader_vk.dll','amd_fidelityfx_upscaler_vk.dll','amd_fidelityfx_framegeneration_vk.dll',
+    'nvngx_dlss.dll','nvngx_dlssg.dll','libxess.dll','gamecontrollerdb.txt',
     'out/surface/terrain.pdzsurf','out/surface/mission-music.wav',
     'assets/pdz/ASSETS/PackageData/832751055.pkg',
     'assets/pdz/aid_darkcharacter_guns_klobb_fp_klobb/default.dbm') -or
@@ -189,7 +191,9 @@ try {
       if ((FileHash $dst) -ine $hash) { throw 'Extracted file checksum mismatch.' }
       $files += @{name=$rel;sha256=$hash}
     }
-    foreach ($required in @('PDZReinstatedTU3.exe','rexruntime.dll','rexgpu-xenos.dll')) {
+    foreach ($required in @('PDZReinstatedTU3.exe','rexruntime.dll','rexgpu-xenos.dll','rexgpu-native.dll',
+        'amd_fidelityfx_loader_vk.dll','amd_fidelityfx_upscaler_vk.dll','amd_fidelityfx_framegeneration_vk.dll',
+        'nvngx_dlss.dll','nvngx_dlssg.dll','libxess.dll')) {
       if ($required -notin $files.name) { throw 'Update is missing a required game binary.' }
     }
     JsonWrite @{tag=$release.tag_name;published=$published;digest=$expected;files=$files} (Join-Path $work 'plan.json')

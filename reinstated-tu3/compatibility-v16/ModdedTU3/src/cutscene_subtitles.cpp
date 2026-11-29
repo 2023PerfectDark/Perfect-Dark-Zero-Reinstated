@@ -51,6 +51,7 @@ void pdz_subtitles::Initialize(ImFontAtlas* atlas){
     subtitleFont=atlas->AddFontFromFileTTF(path.c_str(),32.f,nullptr,ranges);
   }
 }
+ImFont* pdz_subtitles::Font(){return subtitleFont;}
 void pdz_subtitles::Tick(uint8_t* base,bool active) {
   std::lock_guard lock(mutex);cinematic=active;
   if(!active||!voice||!Readable(voice,344)) {caption.clear();voice=0;return;}

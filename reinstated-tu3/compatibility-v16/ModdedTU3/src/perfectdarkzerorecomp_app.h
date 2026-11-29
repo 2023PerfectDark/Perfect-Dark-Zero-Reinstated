@@ -10,6 +10,7 @@
 #pragma once
 
 #include <cstdlib>
+#include <stdexcept>
 
 #include <rex/cvar.h>
 #include <rex/logging.h>
@@ -21,12 +22,17 @@
 
 #include "debug_tools.h"
 #include "game_cvars.h"
+#include "nightclub_dance.h"
+#include "render/engine/engine.h"
 #include "game_patches.h"
 #include "mousehook.h"
 #include "input_settings.h"
 #include "pd_menu_overlay.h"
 #include "local_profiles.h"
+#include "mp_characters.h"
+#include "runtime_update_bridge.h"
 #include "cheat_progress.h"
+#include "dance_reward_progress.h"
 #include "debug_position.h"
 #include "cheat_unlock_audio.h"
 #include <rex/ui/keybinds.h>
@@ -120,10 +126,22 @@ public:
     rex::ui::ProcessKeyEvent(e);
   }
 
+  bool HasAppOverlay() const override {
+    return input_settings_ || pdz_profiles::IsOpen() || pdz_menu::Overlay();
+  }
+
   void OnPreSetup(rex::RuntimeConfig &config) override
   {
+    std::string runtimeUpdateError;
+    if (!pdz_update_bridge::Ensure(rex::filesystem::GetExecutableFolder(), runtimeUpdateError)) {
+      REXLOG_ERROR("Runtime update incomplete: {}", runtimeUpdateError);
+      throw std::runtime_error("Runtime update incomplete: " + runtimeUpdateError);
+    }
     if (config.gpu_plugin.empty()) config.gpu_plugin = "xenos";
     std::string backend = REXCVAR_GET(graphics_backend);
+    // Native is Vulkan-only. Keep old Xenos installs unchanged, and do not
+    // carry their selected Direct3D API into an explicitly selected native run.
+    if (config.gpu_plugin == "native") backend = "vulkan";
     if (backend != "any" && !config.gpu_plugin.empty())
     {
       config.graphics = rex::system::LoadGpuPlugin(config.gpu_plugin, backend);
@@ -138,6 +156,8 @@ public:
   // void OnLoadXexImage(std::string& xex_image) override {}
   void OnPostLoadXexImage() override
   {
+    pdz_dance::Register();
+    pdz::engine::Initialize();
     game_patches::ApplyEnabledPatches();
   }
 
@@ -153,10 +173,16 @@ public:
         runtime()->file_system()->RegisterSymbolicLink("klobb:", mount);
     }
     utils::LoadSettingsFiles();
+    // The GPU plugin owns vsync and registers it after the first config load.
+    // Older installs have only that switch. Respect an explicit presenter override.
+    if (rex::cvar::GetFlagSource("present_vsync") == rex::cvar::Source::kDefault) {
+      const auto sync = rex::cvar::GetFlagByName("vsync");
+      if (!sync.empty()) rex::cvar::SetFlagByName("present_vsync", sync);
+    }
     pdz_input::Attach(window());
     if (auto* input = runtime()->input_system()) {
       static_cast<rex::input::InputSystem*>(input)->SetActiveCallback([this] {
-        const bool active = !input_settings_ && !pdz_profiles::IsOpen() &&
+        const bool active = !HasInteractiveOverlay() &&
             ((!imgui_drawer() || !imgui_drawer()->HasDialogs()) ||
              !imgui_drawer()->GetIO().WantCaptureMouse);
         pdz_input::SetGameplayInputActive(active);
@@ -179,8 +205,10 @@ public:
     }
   }
 
+  void OnPreTerminateTitle() override {pdz::engine::Shutdown();}
   void OnShutdown() override
   {
+    pdz::engine::Shutdown();
     pdz_progression::career.Shutdown();
     pdz_position::Shutdown();
     pdz_input::Detach();
@@ -259,7 +287,9 @@ public:
     resolveSaved(paths.user_data_root,"user_data_root",utils::RepoRoot()/"user",explicitUser || REXCVAR_GET(pdz_coop_native_partner));
     resolveSaved(paths.cache_root,"cache_root",paths.user_data_root/"cache",explicitCache || REXCVAR_GET(pdz_coop_native_partner));
     pdz_profiles::Configure(paths.user_data_root);
+    pdz_mp::Configure(paths.user_data_root);
     pdz_cheats::progress.Configure(paths.user_data_root);
+    pdz_dance::reward_progress.Configure(paths.user_data_root);
     pdz_custom::Configure(paths.user_data_root);
     pdz_position::Configure(paths.user_data_root);
     pdz_progression::career.Configure(paths.user_data_root);

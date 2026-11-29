@@ -14,12 +14,20 @@
 REXCVAR_DECLARE(bool, pdz_pause_for_shaders);
 
 namespace pdz_shaders {
+// Plugins are loaded on demand, not linked into the host. The loaded DLL is
+// the active renderer even after the menu changes the next-launch selection.
+inline bool NativeRendererActive() {
+  return GetModuleHandleW(L"rexgpu-native.dll") != nullptr;
+}
 struct Progress {
   uint64_t started = 0, finished = 0;
   uint64_t pending() const { return started > finished ? started - finished : 0; }
 };
 inline Progress Read() {
   Progress p;
+  // Native owns a separate shader/pipeline queue. Its bundled Xenos exports
+  // don't describe that queue, so never use them to gate gameplay or loading.
+  if (NativeRendererActive()) return p;
   using Query = void (*)(uint64_t*, uint64_t*);
   const auto module = GetModuleHandleW(L"rexgpu-xenos.dll");
   if (module) for (const char* symbol : {"PDZVulkanShaderProgress", "PDZD3D12ShaderProgress"}) {
@@ -48,7 +56,7 @@ inline void SetMap(int mode, int id, const char* name) {
 }
 inline bool HoldLoadingScreen() {
   std::lock_guard lock(gate_mutex);
-  if (!REXCVAR_GET(pdz_pause_for_shaders) || cancelled.load()) {
+  if (NativeRendererActive() || !REXCVAR_GET(pdz_pause_for_shaders) || cancelled.load()) {
     waiting = false; loading_screen = false; return false;
   }
   const auto p = Read();

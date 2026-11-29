@@ -3,6 +3,7 @@ constexpr Point leave_anchor{433.97723f,201.48683f,1693.35303f};
 // Captured from the live security group next to the parked cars.
 constexpr Point leave_parking{-850.f,211.f,850.f};
 uint32_t leave_guard=0;
+GuardSpawnQuota leave_post_quota;
 std::array<uint32_t,5> leave_backup{};
 std::array<uint32_t,5> leave_tasks{};
 pdz_leave::Sequence leave_sequence;
@@ -12,7 +13,7 @@ std::string leave_message;
 auto leave_message_until=std::chrono::steady_clock::time_point{};
 bool LeaveMember(uint32_t a){return a&&(a==leave_guard||std::find(leave_backup.begin(),leave_backup.end(),a)!=leave_backup.end());}
 void LeaveSay(const char* text){std::lock_guard lock(leave_message_mutex);leave_message=text;leave_message_until=std::chrono::steady_clock::now()+std::chrono::seconds(5);}
-void LeaveReset(){leave_guard=0;leave_backup.fill(0);leave_tasks.fill(0);leave_sequence={};leave_last={};LeaveSay("");}
+void LeaveReset(){leave_guard=0;leave_post_quota={};leave_backup.fill(0);leave_tasks.fill(0);leave_sequence={};leave_last={};LeaveSay("");}
 void LeaveApproach(PPCContext call,uint8_t* base,unsigned slot,uint32_t player){
  const auto actor=leave_backup[slot];if(!Readable(actor,13040))return;
  const auto ref=leave_tasks[slot];
@@ -50,10 +51,14 @@ void LeaveTick(PPCContext ctx,uint8_t* base){
  if(!SocialMission(base))return;
  const auto session=REX_LOAD_U32(0x82D6BFD8),player=SocialPlayer(base);
  if(REX_LOAD_U8(session)||!Readable(player,4084)||!pdz_input::CrosshairVisible()){leave_last={};return;}
+ leave_post_quota.Initialize(leave_anchor,1,leave_guard?1:0);
+ if(leave_post_quota.Advance(guard_traversal))
+  REXLOG_INFO("Nightclub progress: retired unfilled parking guard post");
  const auto now=std::chrono::steady_clock::now();
  const double dt=leave_last.time_since_epoch().count()?std::chrono::duration<double>(now-leave_last).count():0.;
  if(dt>0&&dt<.1)return;leave_last=now;
  if(!leave_guard){
+  if(!leave_post_quota.Remaining()||observers.empty())return;
   std::vector<std::pair<float,uint32_t>> guards;
   for(auto& a:actors){
    if(DoorMember(a.address)||!a.clone||!SocialGuard(base,a.address)||REX_LOAD_U32(a.address+5280)!=48||!Eligible(ctx,base,a,player))continue;
@@ -67,13 +72,24 @@ void LeaveTick(PPCContext ctx,uint8_t* base){
   const auto guard=guards.front().second;
   // Reassign the existing parking guard's crowd copy. The original remains
   // at his native parking post and can still join the backup group.
-  Point place=leave_anchor;std::vector<Point> occupied{Read(base,player+48)};
-  // This exact destination was occupied by the player and verified by a live
-  // native-physics relocation. Do not reject it using clone-placement rays.
-  if(!Separated(place,occupied))return;
+  Point place=leave_anchor,sourceFloor{},floor{};std::vector<Point> occupied{Read(base,player+48)};
+  const auto origin=Read(base,guard+48);
+  if(!SourceFloor(ctx,base,guard,origin,sourceFloor)||
+     !Floor(ctx,base,guard,{place.x,place.y+100,place.z},{place.x,place.y-350,place.z},floor))return;
+  if(guard_traversal.Passed(floor)||!HiddenPlacement(ctx,base,sourceFloor)||
+     !HiddenPlacement(ctx,base,floor,true))return;
+  if(!Placement(ctx,base,guard,origin,place,occupied,false,floor.y,&floor))return;
+  Point physics{};if(!PhysicsPosition(ctx,base,guard,physics))return;
+  const Point target{place.x+physics.x-origin.x,place.y+physics.y-origin.y,place.z+physics.z-origin.z};
   auto call=ctx;call.r1.u32-=2048;if(!Readable(call.r1.u32,2048))return;
-  Write(base,call.r1.u32+256,place);call.r3.u64=guard;call.r4.u64=call.r1.u32+256;sub_82215ED8(call,base);
+  Write(base,call.r1.u32+256,target);call.r3.u64=guard;call.r4.u64=call.r1.u32+256;sub_82215ED8(call,base);
   leave_guard=guard;
+  leave_post_quota.Consume();
+  for(auto& a:actors)if(a.address==guard){
+   Point actual{};a.physics_floor_known=PhysicsPosition(ctx,base,guard,actual);
+   if(a.physics_floor_known)a.physics_floor_offset=actual.y-floor.y;
+   a.reserved=true;a.reservation=floor;a.sole_known=true;a.sole_offset=Read(base,guard+48).y-floor.y;a.embedded={};break;
+  }
   suspicion[leave_guard].exposure={};
   REXLOG_INFO("Parking warning guard relocated: existing copy {:08X}, body {}, destination ({:.1f},{:.1f},{:.1f}); original stays at parking post",leave_guard,REX_LOAD_U32(leave_guard+5280),place.x,place.y,place.z);
  }

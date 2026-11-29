@@ -95,6 +95,7 @@ bool SocialSight(PPCContext call,uint8_t* base,uint32_t actor,uint32_t player) {
   sub_82240620(call,base);
   return !call.r3.u8||REX_LOAD_U32(hit)==player;
 }
+#include "nightclub_combat.inl"
 void SocialTick(PPCContext ctx,uint8_t* base) {
   if(!SocialMission(base)){social_last={};reply_pending=false;StopReply();return;}
   const auto session=REX_LOAD_U32(0x82D6BFD8),player=SocialPlayer(base);
@@ -139,7 +140,11 @@ void SocialTick(PPCContext ctx,uint8_t* base) {
     const bool outside=!InsideClub(p);
     const bool awaitingSpeech=outside&&(previous==pdz_nightclub::SuspicionStage::Greeting?
       !state.greeted:unsigned(previous)>state.voiced_stage);
-    const auto stage=state.exposure.Update(awaitingSpeech?0.:elapsed,nearby,unarmed,true,attacked);
+    unsigned movingCrowd=0;
+    const bool interior=CombatInterior(base,actor,player);
+    if(interior)CombatCrowd(p,position,movingCrowd);
+    const double attention=interior?.65/(1.+.2*std::min(movingCrowd,4u)):1.;
+    const auto stage=state.exposure.Update(awaitingSpeech?0.:elapsed*attention,nearby,unarmed,true,attacked);
     const bool aim=stage==pdz_nightclub::SuspicionStage::Aiming&&nearby&&unarmed;
     if(aim&&!state.aiming)GuardFace(ctx,base,actor,player);
     if(aim||state.aiming)GuardAim(ctx,base,actor,player,aim);

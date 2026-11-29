@@ -51,16 +51,36 @@ bool NodeTablesReady(uint32_t node,uint32_t source,uint32_t destination,
   }
   return true;
 }
-// Validate the first native copy before it can partially update model state.
+// Preflight every direct buffer copy in 8270B238 before its first write.
+// The native routine continues past a zero-sized primary block, so optional
+// secondary blocks must still be checked. Node/material callbacks retain their
+// own format-specific validation.
 template<class Read, class Access>
 bool Ready(uint32_t definition, uint32_t source, uint32_t destination,
            Read read, Access access) {
-  if (!access(definition,36,false)||!access(source,8,false)||
-      !access(destination,8,false)) return false;
-  const uint64_t bytes=uint64_t(read(definition+32))*4;
-  if (!bytes) return true;
-  if (bytes>UINT32_MAX) return false;
-  return access(read(source+4),uint32_t(bytes),false)&&
-         access(read(destination+4),uint32_t(bytes),true);
+  auto range=[&](uint32_t address,uint64_t bytes,bool write) {
+    return !bytes || (address && bytes<=UINT32_MAX &&
+        uint64_t(address)+bytes<=0x100000000ull &&
+        access(address,uint32_t(bytes),write));
+  };
+  // The last unconditional descriptor read is +80; native frame pointers
+  // extend through +24 even when the primary block at +4 is absent.
+  if (!range(definition,84,false)||!range(source,28,false)||
+      !range(destination,28,false)) return false;
+  auto copy=[&](uint32_t srcOffset,uint32_t dstOffset,uint64_t bytes) {
+    return !bytes || (range(read(source+srcOffset),bytes,false) &&
+                     range(read(destination+dstOffset),bytes,true));
+  };
+  if (!copy(4,4,uint64_t(read(definition+32))*4)) return false;
+  const uint64_t nodes=uint64_t(read(definition+40))*4;
+  if (nodes && !range(read(definition+36),nodes,false)) return false;
+  const auto secondaryBytes=read(definition+52);
+  // Both destinations deliberately use source+12. Source+16 is not copied.
+  if (!copy(12,12,secondaryBytes)||!copy(12,16,secondaryBytes)||
+      !copy(20,20,read(definition+80))) return false;
+  const auto entries=read(definition+48);
+  if (entries && (!range(entries,4,false)||
+                  !copy(24,24,uint64_t(read(entries))*20))) return false;
+  return true;
 }
 }

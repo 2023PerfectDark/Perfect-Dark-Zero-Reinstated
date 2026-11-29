@@ -1,5 +1,5 @@
 {
-  "version": "Perfect Dark Zero: Reinstated v135 - 2026-10-28 (TU3 base 1.8)",
+  "version": "Perfect Dark Zero: Reinstated v142 Release - 2026-11-28 (TU3 base 2.2)",
   "files": [
     {
       "source": "payload/retail/perfectdarkzerorecomp.exe",
@@ -26,22 +26,22 @@
       "source": "payload/tu3/PDZReinstatedTU3.exe",
       "destination": "PDZReinstatedTU3.exe",
       "group": "tu3",
-      "size": 81519104,
-      "sha256": "b6d0a3395aa88b6a73fa40cc2a88c7bb218c7ec7c4b79d1e7bc6677e9e7490c5"
+      "size": 68008960,
+      "sha256": "51d65ce94eebf155bd1f8ad9cef78a638259e921c108dac2811cd1aebb55c8ea"
     },
     {
       "source": "payload/tu3/rexruntime.dll",
       "destination": "rexruntime.dll",
       "group": "tu3",
-      "size": 11469312,
-      "sha256": "4828623bcf0e5f5ffc5363b0f2dc885f17b5b1e509668696213bfbd4b06701be"
+      "size": 12271104,
+      "sha256": "fd32c55b431467996bca4577bd8c80ae670beed5054b71ba1c15d4effff237cc"
     },
     {
       "source": "payload/tu3/rexgpu-xenos.dll",
       "destination": "rexgpu-xenos.dll",
       "group": "tu3",
-      "size": 8210944,
-      "sha256": "c7728cc417c8f4d7c899992b15fb8bb3716fa0f61e9810dc5b04a5dac6a21ec2"
+      "size": 11027968,
+      "sha256": "10f685febf66750fd0713b1f54a1f5a1a5a103a90c954ffed2eaf5b11d05d6f4"
     },
     {
       "source": "payload/common/assets/pdz/aid_darkcharacter_guns_klobb_fp_klobb/default.dbm",
@@ -3323,15 +3323,15 @@
       "source": "payload/common/mod_assets/updater/changelog.txt",
       "destination": "mod_assets/updater/changelog.txt",
       "group": "common",
-      "size": 1605,
-      "sha256": "fc71d8ac166783ea8a5ef49ac6d6042fc2127b99b2aec01b7ee581aa7abcc284"
+      "size": 5761,
+      "sha256": "eb7b4a35a7aeb2154fcf1cddcf11511a0fa5c0006335616fd29ad4b74ff40c98"
     },
     {
       "source": "payload/common/mod_assets/updater/update.ps1",
       "destination": "mod_assets/updater/update.ps1",
       "group": "common",
-      "size": 12104,
-      "sha256": "ba7a10187f23bba9f5eb4f39873007b0e51648da77827be5e2fbe939eca9ce09"
+      "size": 12482,
+      "sha256": "573ebd02b80da7307092a8b22cd8547894b9e2f2d9ead2b3ca5153c1900b841f"
     },
     {
       "source": "payload/common/mod_assets/weather/audio/crate1.wav",
@@ -7902,7 +7902,140 @@
       "destination": "mod_assets/updater/source.json",
       "group": "common",
       "size": 296,
-      "sha256": "96804ad66efec513c4cf4e64eae65674793a1d3d75ccb3a59fb2f96dcbed880a"
+      "sha256": "4e5678ed53e4fe55143c05f86a71ae6390bc35e8ecb4d6be728f9a20505dc839"
+    },
+    {
+      "source": "payload/tu3/rexgpu-native.dll",
+      "destination": "rexgpu-native.dll",
+      "group": "tu3",
+      "size": 6134784,
+      "sha256": "2fdc0d9314a28e3d1a88bf762a8693ee4238fee8a71418b2ee1b6e54da2bf350"
+    },
+    {
+      "source": "payload/tu3/amd_fidelityfx_loader_vk.dll",
+      "destination": "amd_fidelityfx_loader_vk.dll",
+      "group": "tu3",
+      "size": 39184,
+      "sha256": "38a56a01fb3565c0757d9f5c1e4e69de4b65e5f2e5769b323b200dc1f142bab9"
+    },
+    {
+      "source": "payload/tu3/amd_fidelityfx_upscaler_vk.dll",
+      "destination": "amd_fidelityfx_upscaler_vk.dll",
+      "group": "tu3",
+      "size": 36135696,
+      "sha256": "4a7e895af6e0b615d40a84d59eb8c2b1054ad91cdd0c739567940270d51bdab7"
+    },
+    {
+      "source": "payload/tu3/amd_fidelityfx_framegeneration_vk.dll",
+      "destination": "amd_fidelityfx_framegeneration_vk.dll",
+      "group": "tu3",
+      "size": 36806928,
+      "sha256": "d002dabff8c5e71eaa715fc99438cd4dc81230262a7897b16bc402efec3498b4"
+    },
+    {
+      "source": "payload/tu3/nvngx_dlss.dll",
+      "destination": "nvngx_dlss.dll",
+      "group": "tu3",
+      "size": 58956912,
+      "sha256": "d00b5b0ab29c3ca101b70c3a5ecb3a01b7ef33766a3383a28a18623083e6123e"
+    },
+    {
+      "source": "payload/tu3/nvngx_dlssg.dll",
+      "destination": "nvngx_dlssg.dll",
+      "group": "tu3",
+      "size": 7506544,
+      "sha256": "8d59d49b36410dd6b62fef2503a5871d347415bd85d943fa0848563a95dd50c7"
+    },
+    {
+      "source": "payload/tu3/libxess.dll",
+      "destination": "libxess.dll",
+      "group": "tu3",
+      "size": 77795704,
+      "sha256": "251659dd84a3e84de67c886a4186e01f3eca49b00641906fe38bb6b807e5d5b7"
+    },
+    {
+      "source": "payload/tu3/mod_assets/updater/runtime-2.2/rexgpu-native.dll",
+      "destination": "mod_assets/updater/runtime-2.2/rexgpu-native.dll",
+      "group": "tu3",
+      "size": 6134784,
+      "sha256": "2fdc0d9314a28e3d1a88bf762a8693ee4238fee8a71418b2ee1b6e54da2bf350"
+    },
+    {
+      "source": "payload/tu3/mod_assets/updater/runtime-2.2/amd_fidelityfx_loader_vk.dll",
+      "destination": "mod_assets/updater/runtime-2.2/amd_fidelityfx_loader_vk.dll",
+      "group": "tu3",
+      "size": 39184,
+      "sha256": "38a56a01fb3565c0757d9f5c1e4e69de4b65e5f2e5769b323b200dc1f142bab9"
+    },
+    {
+      "source": "payload/tu3/mod_assets/updater/runtime-2.2/amd_fidelityfx_upscaler_vk.dll",
+      "destination": "mod_assets/updater/runtime-2.2/amd_fidelityfx_upscaler_vk.dll",
+      "group": "tu3",
+      "size": 36135696,
+      "sha256": "4a7e895af6e0b615d40a84d59eb8c2b1054ad91cdd0c739567940270d51bdab7"
+    },
+    {
+      "source": "payload/tu3/mod_assets/updater/runtime-2.2/amd_fidelityfx_framegeneration_vk.dll",
+      "destination": "mod_assets/updater/runtime-2.2/amd_fidelityfx_framegeneration_vk.dll",
+      "group": "tu3",
+      "size": 36806928,
+      "sha256": "d002dabff8c5e71eaa715fc99438cd4dc81230262a7897b16bc402efec3498b4"
+    },
+    {
+      "source": "payload/tu3/mod_assets/updater/runtime-2.2/nvngx_dlss.dll",
+      "destination": "mod_assets/updater/runtime-2.2/nvngx_dlss.dll",
+      "group": "tu3",
+      "size": 58956912,
+      "sha256": "d00b5b0ab29c3ca101b70c3a5ecb3a01b7ef33766a3383a28a18623083e6123e"
+    },
+    {
+      "source": "payload/tu3/mod_assets/updater/runtime-2.2/nvngx_dlssg.dll",
+      "destination": "mod_assets/updater/runtime-2.2/nvngx_dlssg.dll",
+      "group": "tu3",
+      "size": 7506544,
+      "sha256": "8d59d49b36410dd6b62fef2503a5871d347415bd85d943fa0848563a95dd50c7"
+    },
+    {
+      "source": "payload/tu3/mod_assets/updater/runtime-2.2/libxess.dll",
+      "destination": "mod_assets/updater/runtime-2.2/libxess.dll",
+      "group": "tu3",
+      "size": 77795704,
+      "sha256": "251659dd84a3e84de67c886a4186e01f3eca49b00641906fe38bb6b807e5d5b7"
+    },
+    {
+      "source": "payload/tu3/mod_assets/licenses/recomp-2.2/DLSS-LICENSE.txt",
+      "destination": "mod_assets/licenses/recomp-2.2/DLSS-LICENSE.txt",
+      "group": "tu3",
+      "size": 26620,
+      "sha256": "d4216e39ebef5f9b50a6712ebb37beeb5379862a67733a9999c651f21592aaf0"
+    },
+    {
+      "source": "payload/tu3/mod_assets/licenses/recomp-2.2/FSR-LICENSE.md",
+      "destination": "mod_assets/licenses/recomp-2.2/FSR-LICENSE.md",
+      "group": "tu3",
+      "size": 65770,
+      "sha256": "32357259b965d6a8001e9e508ba60eda6034027c5923a7d226ffbaff813c2bfb"
+    },
+    {
+      "source": "payload/tu3/mod_assets/licenses/recomp-2.2/XeSS-LICENSE.txt",
+      "destination": "mod_assets/licenses/recomp-2.2/XeSS-LICENSE.txt",
+      "group": "tu3",
+      "size": 4194,
+      "sha256": "784be42c39a4a4d03cf85d88e15e59d75828fca773ce45b8dbfffbd7eaf208df"
+    },
+    {
+      "source": "payload/tu3/mod_assets/licenses/recomp-2.2/XeSS-third-party-programs.txt",
+      "destination": "mod_assets/licenses/recomp-2.2/XeSS-third-party-programs.txt",
+      "group": "tu3",
+      "size": 35788,
+      "sha256": "e8d8899dbfc4de0e8ca25560be9358e03c1405d7c956d20a1838c3c709b9b51c"
+    },
+    {
+      "source": "payload/common/mod_assets/licenses/achievement-CodePen-MIT.txt",
+      "destination": "mod_assets/licenses/achievement-CodePen-MIT.txt",
+      "group": "common",
+      "size": 1513,
+      "sha256": "247b99838b45efaa45e060cb997bd2fa17616c5e71b54b6de4b844081d4e6f4d"
     }
   ]
 }

@@ -21,6 +21,7 @@
 #include "../surface_runtime.h"
 #include "../mousehook.h"
 #include "breathing_motion.h"
+#include "../nightclub_dance.h"
 #include "landing_motion.h"
 #include "../weapon_rules.h"
 
@@ -83,6 +84,7 @@ namespace
   // Gameplay camera mode we last wrote our offset into, so that turning the
   // mod off can put that camera back in the head once.
   uint32_t g_offset_mode = 0;
+  std::atomic<uint32_t> g_player_mode{0};
 
   // Mode id 0 is also used by other camera controllers (the CamSpy has its own).
   // Only the player's camera gets the offset: the player class has
@@ -243,6 +245,7 @@ REX_HOOK_RAW(sub_82214C48)
   const float camera_dt = float(ctx.f1.f64);
 
   const bool is_player = IsPlayer(base, target);
+  if(is_player)g_player_mode.store(mode,std::memory_order_relaxed);
   const float fov = LoadBeFloat(base, mode + kFov);
   if (is_player && fov > 0.0f)
   {
@@ -309,6 +312,7 @@ REX_HOOK_RAW(sub_82214C48)
   // Native mode 0 rebuilds its look point and up vector (+52) every update.
   // Apply only to that fresh result: never feed our rotation back into input.
   static thread_local breathing_motion::State breath;
+  static thread_local pdz_dance::State dance;
   static thread_local uint32_t breath_target=0;
   static thread_local uint64_t last_step=0;
   static thread_local float last_x=0,last_z=0;
@@ -317,7 +321,7 @@ REX_HOOK_RAW(sub_82214C48)
     const float dx=x-last_x,dz=z-last_z;
     const float distance=std::hypot(x-last_x,z-last_z);
     const float speed=breath_target==target&&camera_dt>0&&distance<100.f?distance/camera_dt:0.f;
-    if(breath_target!=target){breath={};last_step=pdz_weapons::FootstepSequence();}
+    if(breath_target!=target){breath={};dance={};last_step=pdz_weapons::FootstepSequence();}
     breath_target=target;last_x=x;last_z=z;
     const bool first_person=!offset_written&&pdz_input::CrosshairVisible()&&
       !pdz_surface::IntroCameraActive()&&!pdz_surface::EndingCameraActive()&&
@@ -341,6 +345,15 @@ REX_HOOK_RAW(sub_82214C48)
     static thread_local float heading_x=0,heading_z=1;
     const float horizontal=std::hypot(d[0],d[2]);
     if(std::isfinite(horizontal)&&horizontal>1.f){heading_x=d[0]/horizontal;heading_z=d[2]/horizontal;}
+    const auto rocking=dance.Step(camera_dt,speed,pdz_dance::Eligible(ctx,base,target)&&distance<100.f,first_person);
+    if(rocking.reward)pdz_dance::Award();
+    if(first_person){
+      const float shift[3]={heading_z*rocking.side,rocking.height,-heading_x*rocking.side};
+      for(unsigned i=0;i<3;++i){
+        StoreBeFloat(base,mode+kCameraPosition+i*4,LoadBeFloat(base,mode+kCameraPosition+i*4)+shift[i]);
+        StoreBeFloat(base,mode+kLookPoint+i*4,LoadBeFloat(base,mode+kLookPoint+i*4)+shift[i]);
+      }
+    }
     const float forward=speed>5.f?(dx*heading_x+dz*heading_z)/distance:0;
     float sideways=speed>5.f?(dx*heading_z-dz*heading_x)/distance:0;
     // Ignore tiny collision/steering jitter during straight-ahead walking.
@@ -359,6 +372,19 @@ REX_HOOK_RAW(sub_82214C48)
         StoreBeFloat(base,mode+kLookPoint+i*4,LoadBeFloat(base,mode+kLookPoint+i*4)+u[i]*length*motion.pitch);
         StoreBeFloat(base,mode+52+i*4,u[i]*std::cos(motion.roll)+cross[i]*std::sin(motion.roll)+d[i]*dot*(1.f-std::cos(motion.roll)));
       }
+    }
+    if(first_person){
+      float eye[3],look[3],up[3];
+      for(unsigned i=0;i<3;++i){
+        eye[i]=LoadBeFloat(base,mode+kCameraPosition+i*4);
+        look[i]=LoadBeFloat(base,mode+kLookPoint+i*4);
+        up[i]=LoadBeFloat(base,mode+52+i*4);
+      }
+      if(pdz_dance::RotateView(rocking,eye,look,up))
+        for(unsigned i=0;i<3;++i){
+          StoreBeFloat(base,mode+kLookPoint+i*4,look[i]);
+          StoreBeFloat(base,mode+52+i*4,up[i]);
+        }
     }
   }
 
@@ -492,3 +518,5 @@ namespace third_person
       } });
   }
 } // namespace third_person
+
+uint32_t third_person::PlayerCameraMode(){return g_player_mode.load(std::memory_order_relaxed);}

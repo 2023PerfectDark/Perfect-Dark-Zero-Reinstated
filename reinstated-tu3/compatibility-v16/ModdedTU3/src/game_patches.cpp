@@ -1,3 +1,6 @@
+#include "render/engine/render_hooks.h"
+#include "render/engine/scene_probe.h"
+#include "cutscene_timing.h"
 #include "generated/default/pdzstocktu3_init.h"
 
 #include <array>
@@ -289,7 +292,8 @@ REX_EXTERN(__imp__sub_826DF960);
 REX_HOOK_RAW(sub_826DF960) {
   pdz_shaders::Wait();
   pdz_input::PaceFrame();
-  __imp__sub_826DF960(ctx, base);
+  pdz::engine::scene::NoteGameplayCamera(!pdz_cutscene::Active());
+  pdz::engine::OnSwap(ctx,base);
 }
 
 REX_EXTERN(__imp__sub_823F58F8);

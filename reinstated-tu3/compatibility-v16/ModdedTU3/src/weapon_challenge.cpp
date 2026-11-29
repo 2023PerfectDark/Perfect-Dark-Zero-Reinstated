@@ -2,12 +2,18 @@
 #include "weapon_challenge.h"
 #include "mousehook.h"
 #include "surface_runtime.h"
+#include <rex/cvar.h>
 #include <rex/hook.h>
 #include <rex/runtime.h>
 #include <rex/system/xmemory.h>
 #include <rex/logging.h>
 #include <atomic>
 #include <bit>
+
+REXCVAR_DEFINE_BOOL(pdz_unlock_all_weapons, false, "Debug",
+    "Expose native campaign weapons in the local loadout for testing without changing saved unlock bits")
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
+
 namespace {
 std::atomic<unsigned> selected{0};
 bool managing=false;
@@ -20,6 +26,23 @@ bool Valid(uint32_t p,unsigned n) {
  for(uint64_t a=p;a<uint64_t(p)+n;) {auto* h=rt->memory()->LookupHeap(uint32_t(a));uint32_t prot=0;
  if(!h||!h->QueryProtect(uint32_t(a),&prot)||!(prot&rex::memory::kMemoryProtectRead))return false;
  a=(a/h->page_size()+1)*h->page_size();}return true;
+}
+bool NativeUnlockWeapon(unsigned id) {
+ // Exactly the weapon IDs with saved unlock bits in sub_8250D778. Include
+ // Crossbow (14), which is not part of the Weapon Only challenge catalogue.
+ // Do not expose unused IDs, mission gadgets, or Surface's mission-only Klobb.
+ constexpr unsigned ids[]{1,2,3,5,7,8,9,10,11,12,13,14,15,16,17,18,
+                          20,23,26,27,30,33,34,35,37,38};
+ for(const auto candidate:ids)if(id==candidate)return true;
+ return false;
+}
+bool TestWeaponAvailable(uint8_t* base,uint32_t profile,unsigned id,unsigned fallback) {
+ // Native loadout availability/count queries pass a false fallback. The
+ // aggregate "all collected" query passes true; leave that on saved progress
+ // so a temporary test option cannot award an all-weapons completion record.
+ return !fallback&&REXCVAR_GET(pdz_unlock_all_weapons)&&pdz_input::Supported()&&
+        NativeUnlockWeapon(id)&&Valid(profile,9964)&&
+        REX_LOAD_U32(profile+9960)==REX_LOAD_U8(0x82E74070+20);
 }
 bool Campaign(uint8_t* base) {if(!pdz_input::Supported()||!selected)return false;
  auto s=REX_LOAD_U32(0x82D6BFD8);return Valid(s,44)&&REX_LOAD_U32(s+40)==0;}
@@ -113,6 +136,9 @@ void Tick(PPCContext& ctx,uint8_t* base,uint32_t player){
 // collected this weapon. Do not set the permanent unlock/progression bits.
 REX_EXTERN(__imp__sub_8250D778);
 REX_HOOK_RAW(sub_8250D778){
+ if(TestWeaponAvailable(base,ctx.r3.u32,ctx.r4.u32,ctx.r5.u32)){
+  ctx.r3.u64=1;return;
+ }
  if(Campaign(base)&&ctx.r4.u32==selected&&Valid(ctx.r3.u32,9964)&&
     REX_LOAD_U32(ctx.r3.u32+9960)==REX_LOAD_U8(0x82E74070+20)){
   ctx.r3.u64=1;return;

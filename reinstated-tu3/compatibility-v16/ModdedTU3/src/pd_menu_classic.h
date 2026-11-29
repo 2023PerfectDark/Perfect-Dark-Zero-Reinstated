@@ -1,8 +1,10 @@
 #pragma once
+#include "nightclub_dance.h"
 #include "pd_menu_font.h"
 #include "game_cvars.h"
 #include "debug_position.h"
 #include "keybind_editor.h"
+#include "shader_loading.h"
 #include <cmath>
 #include <functional>
 #include <cstdio>
@@ -155,14 +157,20 @@ class Classic {
       pdz_bindings::Draw(saved,Row("Mouse and keyboard bindings"));
       PD_INT("Aim trigger pressure",pdz_ads_pressure,32,255,1);
     }else if(tab==1){
-      Section("Graphics API");
-      const char* renderers[]={"Direct3D 12","Vulkan"};
-      int renderer=rex::cvar::GetFlagByName("graphics_backend")=="vulkan"?1:0;
-      if(Choice("Renderer",renderer,renderers,2)){
-        rex::cvar::SetFlagByName("graphics_backend",renderer?"vulkan":"d3d12");
+      Section("Rendering engine");
+      const char* renderers[]={"Xenos Direct3D 12","Xenos Vulkan","Xenos Direct3D 11","Native Vulkan"};
+      const auto backend=rex::cvar::GetFlagByName("graphics_backend");
+      int renderer=rex::cvar::GetFlagByName("gpu_plugin")=="native"?3:backend=="d3d11"?2:backend=="vulkan"?1:0;
+      if(Choice("Renderer",renderer,renderers,4)){
+        rex::cvar::SetFlagByName("gpu_plugin",renderer==3?"native":"xenos");
+        rex::cvar::SetFlagByName("graphics_backend",renderer==2?"d3d11":(renderer==1||renderer==3)?"vulkan":"d3d12");
         saved=false;
       }
-      if(renderer==0){
+      // Only expose settings supported by the running plugin. Changing the
+      // renderer above affects the next launch, not the current GPU objects.
+      const bool native=pdz_shaders::NativeRendererActive();
+      Section(native?"Native renderer settings":"Xenos renderer settings");
+      if(!native&&renderer==0){
         const char* paths[]={"Automatic","ROV","RTV"};
         const auto path=rex::cvar::GetFlagByName("render_target_path_d3d12");
         int selected=path=="rov"?1:path=="rtv"?2:0;
@@ -171,6 +179,14 @@ class Classic {
         }
       }
       Section("Shader loading");
+      if(native){
+        bool background=rex::cvar::GetFlagByName("async_shader_compilation")=="true";
+        if(Toggle("Background shader compilation",background)){
+          rex::cvar::SetFlagByName("async_shader_compilation",background?"true":"false");
+          if(background)rex::cvar::SetFlagByName("vulkan_async_skip_incomplete_frames","false");
+          saved=false;
+        }
+      }else{
       bool playThrough=rex::cvar::GetFlagByName("async_shader_compilation")=="true" &&
           !REXCVAR_GET(pdz_pause_for_shaders) &&
           (renderer==0 || rex::cvar::GetFlagByName("vulkan_async_skip_incomplete_frames")!="true");
@@ -181,8 +197,10 @@ class Classic {
         rex::cvar::SetFlagByName("vulkan_async_skip_incomplete_frames","false");
         saved=false;
       }
-      Section("Quality preset");
+      }
       const auto getInt=[](const char* name){return std::atoi(rex::cvar::GetFlagByName(name).c_str());};
+      if(!native){
+      Section("Quality preset");
       const int scales[]={1,1,2,3},filters[]={2,3,4,5};
       const bool antialias[]={false,true,true,true};
       int preset=4;
@@ -193,6 +211,7 @@ class Classic {
         rex::cvar::SetFlagByName("resolution_scale",std::to_string(scales[preset]));
         rex::cvar::SetFlagByName("anisotropic_override",std::to_string(filters[preset]));
         rex::cvar::SetFlagByName("native_2x_msaa",antialias[preset]?"true":"false");saved=false;
+      }
       }
       const auto number=[&](const char* label,const char* name,float lo,float hi,float step){
         const auto text=rex::cvar::GetFlagByName(name);if(text.empty())return;
@@ -214,9 +233,24 @@ class Classic {
       const char* filtering[]={"Game default","Off","1x","2x","4x","8x","16x"};
       int af=std::clamp(getInt("anisotropic_override")+1,0,6);
       if(Choice("Texture filtering",af,filtering,7)){rex::cvar::SetFlagByName("anisotropic_override",std::to_string(af-1));saved=false;}
-      bool msaa=rex::cvar::GetFlagByName("native_2x_msaa")=="true";
-      if(Toggle("Native 2x anti-aliasing",msaa)){rex::cvar::SetFlagByName("native_2x_msaa",msaa?"true":"false");saved=false;}
-      number("Resolution scale","resolution_scale",1,4,1);
+      if(native){
+        const char* upLabels[]={"Off","FSR 3.1","FSR 4 (when supported)","XeSS","DLSS"};
+        const char* upValues[]={"off","fsr3","fsr4","xess","dlss"};
+        int up=0;for(int i=0;i<5;++i)if(rex::cvar::GetFlagByName("native_temporal_upscaler")==upValues[i])up=i;
+        if(Choice("Temporal upscaler",up,upLabels,5)){rex::cvar::SetFlagByName("native_temporal_upscaler",upValues[up]);saved=false;}
+        const char* fgLabels[]={"Off","FSR 3.1","FSR 4 (when supported)","DLSS"};
+        const char* fgValues[]={"off","fsr3","fsr4","dlss"};
+        int fg=0;for(int i=0;i<4;++i)if(rex::cvar::GetFlagByName("native_frame_generation")==fgValues[i])fg=i;
+        if(Choice("Frame generation (next launch)",fg,fgLabels,4)){rex::cvar::SetFlagByName("native_frame_generation",fgValues[fg]);saved=false;}
+        float scale=std::strtof(rex::cvar::GetFlagByName("native_resolution_scale").c_str(),nullptr);
+        if(scale<=0.f)scale=float(std::clamp(getInt("resolution_scale"),1,4));
+        if(Number("Native resolution scale",scale,1,4,.25f)&&
+           rex::cvar::SetFlagByName("native_resolution_scale",std::to_string(scale)))saved=false;
+      }else{
+        bool msaa=rex::cvar::GetFlagByName("native_2x_msaa")=="true";
+        if(Toggle("Native 2x anti-aliasing",msaa)){rex::cvar::SetFlagByName("native_2x_msaa",msaa?"true":"false");saved=false;}
+        number("Resolution scale","resolution_scale",1,4,1);
+      }
     }else if(tab==2){
       Section("General");
       static const char* languages[]={"English","Deutsch","Japanese","Spanish (LA)","Spanish (EU)","French","Italian"};
@@ -242,7 +276,8 @@ class Classic {
       }
         Section("Player cheats");
       PD_BOOL("Invisibility",pdz_invisibility);
-      PD_BOOL("Invincibility",pdz_invincibility);
+      if(pdz_dance::Unlocked()){PD_BOOL("Invincibility",pdz_invincibility);}
+      else Text("Invincibility - unlock Perfect Rhythm in Nightclub");
       Section("Gameplay assists");
       PD_BOOL("Backpack reload",pdz_backpack_reload);
       PD_BOOL("Training ammo refill",pdz_training_ammo_refill);
@@ -267,7 +302,12 @@ class Classic {
       }
       Section("Presentation");
       bool sync=rex::cvar::GetFlagByName("vsync")=="true";
-      if(Toggle("VSync",sync)){rex::cvar::SetFlagByName("vsync",sync?"true":"false");saved=false;}
+      if (Toggle("VSync", sync)) {
+        const char* value = sync ? "true" : "false";
+        rex::cvar::SetFlagByName("vsync", value);
+        rex::cvar::SetFlagByName("present_vsync", value);
+        saved = false;
+      }
       bool bars=rex::cvar::GetFlagByName("present_letterbox")=="true";
       if(Toggle("Preserve aspect ratio",bars)){rex::cvar::SetFlagByName("present_letterbox",bars?"true":"false");saved=false;}
       Section("Frame pacing");

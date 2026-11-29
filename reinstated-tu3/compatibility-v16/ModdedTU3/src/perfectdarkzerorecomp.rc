@@ -5,3 +5,14 @@
 
 // Icon resource
 IDI_ICON1 ICON "bin_ico.ico"
+
+// Offline achievement presentation: no settings files or runtime downloads.
+#include "achievement_resources.h"
+PDZ_ACHIEVEMENT_XBOX RCDATA "../resources/achievement/xbox.png"
+PDZ_ACHIEVEMENT_TROPHY RCDATA "../resources/achievement/trophy.png"
+PDZ_ACHIEVEMENT_TROPHY_BASE RCDATA "../resources/achievement/trophy-no-handles.png"
+PDZ_ACHIEVEMENT_GAMERSCORE RCDATA "../resources/achievement/gamerscore.png"
+PDZ_ACHIEVEMENT_RARE_ATLAS RCDATA "../resources/achievement/rare.png"
+PDZ_ACHIEVEMENT_REGULAR_AUDIO RCDATA "../resources/achievement/regular.wav"
+PDZ_ACHIEVEMENT_RARE_AUDIO RCDATA "../resources/achievement/rare.wav"
+PDZ_ACHIEVEMENT_LICENSE RCDATA "../resources/achievement/LICENSE.txt"

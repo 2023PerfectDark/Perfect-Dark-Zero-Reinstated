@@ -95,18 +95,23 @@ REX_HOOK_RAW(sub_825A7848) {
     }
   }
   if (rules == 2) return; // Classic recovers shock only at a checkpoint edge.
-  if (rules == 1 && Readable(player, 6564)) {
+  if (rules == 1 && LocalPlayer(base, player) && Readable(player, 6564)) {
     const uint32_t health = REX_LOAD_U32(player + 6560);
-    if (Readable(health, 2580)) {
-      const float current = std::bit_cast<float>(REX_LOAD_U32(health + 980));
-      const float ceiling = std::bit_cast<float>(REX_LOAD_U32(health + 984));
+    if (Readable(health, 2580) && REX_LOAD_U32(health + 964) == player) {
+      const float current = ReadFloat(base, health + 980);
+      const float ceiling = ReadFloat(base, health + 984);
       if (std::isfinite(current) && current > 0 && current <= 100 &&
-          std::isfinite(ceiling) && ceiling >= 0 && ceiling <= 100) {
-        // Retain native delay, recovery effects and setter; allow full recovery.
-        REX_STORE_U32(health + 984, std::bit_cast<uint32_t>(100.f));
-        __imp__sub_825A7848(ctx, base);
-        REX_STORE_U32(health + 984, std::bit_cast<uint32_t>(ceiling));
-        return;
+          std::isfinite(ceiling) && ceiling >= 0 && ceiling < 100) {
+        // Modern has no lasting injury. Restoring the old ceiling after this
+        // call left the native HUD and subsequent damage/recovery capped again.
+        // Change only the ceiling; the native delayed recovery heals health.
+        StoreFloat(base, health + 984, 100.f);
+        const float elapsed = ReadFloat(base, health + 2572);
+        // Native recovery runs once when this timer crosses five seconds.
+        // A loaded/toggled Modern game may already have completed recovery at
+        // its injured ceiling; arm a fresh native delay rather than heal now.
+        if (current < 100 && std::isfinite(elapsed) && elapsed >= 5.f)
+          StoreFloat(base, health + 2572, 0.f);
       }
     }
   }

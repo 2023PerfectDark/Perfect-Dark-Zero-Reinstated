@@ -1,9 +1,15 @@
 #pragma once
 #include <cstdint>
+#include <filesystem>
 #include <string>
 #include <vector>
 struct PPCContext;
 namespace pdz_mp {
+inline constexpr unsigned BotCount=64;
+inline constexpr unsigned SlotCount=BotCount+1;
+inline constexpr unsigned BotSettingsSlot(unsigned configIndex){return configIndex<BotCount?configIndex+1:SlotCount;}
+void Configure(const std::filesystem::path& userRoot);
+std::string SettingsError();
 struct Character { const char16_t* name; unsigned body, head, hands; };
 const std::vector<Character>& Characters();
 unsigned Choice(unsigned slot,int team=-1);
