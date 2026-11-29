@@ -29,41 +29,84 @@ The enhancement explores that earlier style through optional gameplay rules, imp
 
 > This is an unofficial fan project, unaffiliated with Microsoft or Rare. You must provide files from your own legally owned copy of Perfect Dark Zero. The update is not a standalone copy of the game.
 
-## What this project adds
+## Included features and supported content — v142
 
-### Gameplay and controls
+This inventory describes the shipped TU3 enhancement. Implemented features are not automatically verified on every mission, model or GPU. [Verification checklist and known limitations](VERIFICATION.md) separates those cases. [Exact declared mod options](MOD-OPTIONS.md) records options, defaults and experimental labels from the shipped source.
 
-- **Original, Modern, and Classic campaign rules**, with changes to health recovery and combat behavior in the enhanced modes.
-- Enhanced-mode weapon options, including a no-spread setting and automatic fire while zoomed for supported weapons.
-- Keyboard and mouse controls, with **mouse menu navigation enabled by default** in the modded distribution.
-- Visible stowed/holstered weapons, seen in game's concept arts and renders.
-- Physics timing corrections and separate cutscene frame-rate handling. So now cutscenes can be played at a stable speed at frames above 60 FPS, alongside fixed collision detection when the game is played at 120 FPS or higher.
+### Game sources, installation and updates
 
-### Combat Arena customization
+- Windows 10/11 x64; installer requires .NET Framework 4.8.
+- Original US ISO or clean extraction, with Title Update 3 for the current enhancement. Original-disc installation without TU3 uses the earlier build.
+- US Rev 1 ISO or extraction converted to the supported TU3 executable; bundled disc maps retained, separate DLC page skipped, external TU3/DLC packages rejected. Detection uses disc contents, not box branding.
+- Optional user-supplied DLC for the original disc and additional regional language sources.
+- English, French, Latin American Spanish, German, European Spanish, Italian, Japanese, Traditional Chinese and Korean display sources; Japanese voices from the matching source. Chinese/Korean are not separate voice packs.
+- Optional Limited Edition bonus DVD PC viewer, with video/audio playback, seeking and keyboard/XInput controls. It does not port the original Xbox menu application.
+- Self-contained Setup download, verified staged installation, cancellation rollback, supplied Joanna artwork, comic reader, installer music and independent sound-effect switches.
+- Optional **Use the completed playthrough cache (recommended)** or **Build my own cache**. Shared Xenos cache contains shader microcode and D3D12 ROV/RTV/Vulkan pipeline descriptions; Native uses a separate cache.
+- In-game update checking, download/redownload, checksum validation, backups and preservation of settings/saves/progress. v140-to-v142 runtime migration is tested.
+- In-game changelog, public source backup and release checksums.
 
-- Expanded character selection using characters from across the game.
-- Reenable **Head Customize** and **Body Customize** choices.
-- Individual bot customization through bot options, including random male/female/all head and body choices that preserve the other selected part.
-- New outfit for Jo called **Joanna — Short Dress**, and matching first-person hand models for the dress characters.
+### Controls, camera and interface
 
-Head/body combinations are still being refined. Some models need individual adjustments to attachments, textures, or animations.
+- Keyboard/mouse and controller input; creator-selected keyboard/mouse defaults, configurable bindings, explicit save feedback, duplicate-binding warnings, reset confirmation, middle-button/wheel binding and adjustable editor text.
+- Direct mouse look, sensitivity, axis inversion, adjustable FOV, aim pressure/zoom wheel and configurable walking speed.
+- Optional third-person camera, configurable offsets, zoom behavior and first-person gadget transitions.
+- First-person breathing/head-roll controls, third-person/cover blinking timing fixes, visible stowed weapons with model-buffer safeguards.
+- Automatic forward-push climbing over eligible obstacles up to chest height, with minimum-height and clearance checks.
+- Startup intro skipping, cutscene subtitles, mission timer and HUD hiding.
+- PD-style extended options: sliding tabs, size/width sliders, consistent text sizing, selectable rows and contextual right-hand help.
+- Mouse navigation, wheel selection, click/accept and right-click/back; single-row lobby/Connected Players highlighting; clickable OK/Cancel dialogs with restored input after dismissal.
+- Held-movement recovery after brief focus changes, mouse-capture queue corrections and window responsiveness fixes.
 
-### Missions and presentation
+### Display and rendering
 
-- Custom missions being add to keep the tradition of additional missions being added when each difficulty is completed.
-- A custom Joanna Short Dress appearances for only the Nightclub mission.
-- Revised menus, an in-game changelog, and a in game updater.
-- Tuned hardware defaults and a mild shadow lift intended to reveal dark details without washing out the whole picture.
+- Recomp 2.2 integration; Xenos D3D12/Vulkan, experimental D3D11, optional Native Vulkan.
+- Native FSR, XeSS, DLSS and frame-generation controls where supported by hardware; frame generation defaults off.
+- Output resolution choices from 240p to 4K, window/fullscreen controls, aspect-ratio choice, VSync, render-target mode, internal resolution scaling, anti-aliasing and filtering controls.
+- Live supported Xenos display changes; Native resolution scale and renderer changes still require restart. Borderless output follows the desktop.
+- Background shader compilation or waiting for shaders, graphics presets and shadow-lift control.
+- High-frame-rate physics/collision fixes, optional scripted-camera/menu frame cap, D3D12 presentation/VSync correction and Native presentation memory-leak correction.
+- Fresh defaults: VSync off, aspect preservation off, scripted-camera cap off, background shader compilation on. Saved choices are retained.
 
-## Current release and ongoing work
+### Campaign rules, cheats and challenges
 
-The current release is [**Reinstated 2.2 / v142**](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller). The release page contains the installer, an in-game update package, checksums, and validation notes.
+- Original, Modern and Classic play styles, with style-dependent health/combat behavior and zoomed automatic-fire handling.
+- Modern solo full health recovery and checkpoint availability/retention through Dark Agent.
+- Manual Reload: empty magazines require Reload, including after pressing Fire.
+- Headshots Only: enemy body bullets cause no damage; headshots and explosions retain native damage. This is not a universal instant-kill rule.
+- Backpack Reload: unequipped weapons refill using reserve ammunition.
+- Invisibility, Invincibility, DK Mode, Alerted Guards, custom mission mode and weapon-only challenge/progression entries with their applicable unlock rules.
+- Custom-mode enemy health, damage, accuracy and reaction controls.
+- KSI-74 fired-bayonet recovery and reuse.
+- Personal all-weapons/Perfect Agent testing switches exist but are **not enabled for release users** and do not fabricate mission completions.
 
-The underlying recompilation supplies the Windows game runtime, including gameplay, video, audio, saves, and achievements. This enhancement builds on that work.
+### Missions, weather and rewards
 
-Shader-cache warmup, compilation scheduling, and temporary texture/pop-in problems are under active investigation. Newer local experiments are **not automatically included in the published release**, and a completely hitch-free first run is not promised.
+- Surface custom mission content: terrain, cabin/scenery, boxes, music, Klobb pickup support and red barrels.
+- Joanna Short Dress appearance for Nightclub and corresponding character/hand assets.
+- Nightclub added dancers and guards, distributed placement, concealed forward guard spawning, cancellation of unspent quotas after player progression, wall checks/cleanup for added actors, and reduced additions at seven upstairs-room spawn anchors.
+- Stair guards released from fixed-post restrictions after the alarm; slower interior recognition amid fleeing dancers; suppressed muzzle-noise filtering while damage, impacts and witnessed attacks still matter.
+- Nightclub unarmed, pre-alarm figure-eight camera sway while stationary or moving. Ten stationary seconds on the dance floor earn **She too surrendered to the music** and unlock Invincibility across difficulties/play styles without enabling it automatically.
+- Xbox-style achievement notification with regular/rare artwork and sounds; dance Invincibility reward and original unlock sound at mission completion.
+- Custom rain in Missions 1/2, outdoor Mission 1 cinematic rain and AudioScope-only cinematic droplets that clear when its view ends.
+- Native snow in Missions 4/6/7 and their applicable cutscenes; enlarged/increased snowfall, lighter Mission 7 density; custom nearby snow supplements Mission 4 only.
+- Cold breath, including third-person timing and the marked Mission 7 covered-area/elevator boundaries.
+- Sparse native cave drips in Mission 6 under the selected starting-cave ceiling surfaces. Unsafe added splash/ripple emitters are disabled.
 
-Extended Options includes optional challenges such as **Manual Reload** and **Headshots Only**, plus cheats including **Backpack Reload**. The dance-floor achievement unlocks Invincibility without enabling it automatically. Character combinations and the broader head/body chooser presentation are still being refined; not every model combination or renderer configuration has been tested.
+### Multiplayer
+
+- Combat Arena and native multiplayer game content from the supplied disc/DLC.
+- Expanded character selection, separate head/body customization, Joanna Short Dress and matching first-person hand assets.
+- Per-bot random male/female/all heads and bodies, independent part choices and saved settings keyed by stable native configuration slots, supporting 64 configuration slots (not a promise of 64 simultaneous players).
+- Randomizer action text fits native button frames and restores after selection feedback; seven customized bots were checked in a live match.
+- Multiplayer XP/level progress display on results screens.
+
+### Experimental features and exclusions
+
+- First-person body visibility, unrestricted weapon-size inventory experiments and offline AI companion/native-partner experiments are development options, not verified supported game modes.
+- Shotgun cosmetic holster copies remain excluded; the playable shotgun is retained.
+- No claim of working online matchmaking, cross-platform networking, every model combination, every DLC map or every renderer/GPU configuration is made by this inventory.
+- The broader head/body chooser redesign remains unfinished. See the actionable verification list below.
 
 ## Installing the modded update
 
