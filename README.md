@@ -135,19 +135,88 @@ The in-game updater targets this fork's releases and preserves settings, profile
 
 ## Settings and controls
 
-Configuration is stored in `settings`. Many runtime options are also accessible through **F4**; some changes require restarting the game.
+Open **Options → Extended Options** in the main menu or the pause menu. Change tabs with the side arrows, **LB/RB** or **Page Up/Page Down**, and choose **Save settings** to keep your changes. Options that need a restart say so in their description. Double-click a slider that has a default to restore it.
 
-| Setting or control | Purpose |
+### Keyboard and mouse
+
+These are the defaults of a new installation. An update keeps your own bindings.
+
+| Key | Action |
 | --- | --- |
-| `settings/hardware.toml` | Rendering, window behavior, gameplay rules, camera, language, and mod options |
-| `settings/mapping.toml` | Input configuration and key bindings |
-| `Y` / `bind_third_person` | Switch camera views in the modded configuration |
-| `pdz_mouse_menu_navigation` | Mouse navigation in supported game menus |
-| `pdz_campaign_rules` | `0` = Original, `1` = Modern, `2` = Classic |
-| `pdz_shadow_lift` | Adjust dark detail; `0` restores the original shadow treatment |
-| `user_language` | Select a language included in your game data |
+| `W` `A` `S` `D` | Move |
+| `Shift` (hold) | Walk; the speed is adjustable |
+| Mouse | Look |
+| Left mouse | Fire (right trigger) |
+| Right mouse | Aim |
+| Right mouse + wheel | Adjust the aim zoom |
+| `R` | Reload (X) |
+| `E` | Interact (A) |
+| Wheel down | Switch weapon (Y); while the weapon menu shows, the wheel scrolls both ways |
+| Wheel up | B button |
+| `Space` / middle mouse | RB / LB |
+| `Q` | Left trigger |
+| `I` | Inspect the weapon; also bound to the left trigger |
+| `Control` / `K` | Left stick press / right stick press |
+| Arrow keys | D-pad and right stick |
+| `Tab` or `Z` / `Escape` | Back / Start |
+| `V` | Toggle the third-person camera |
 
-For example, `user_language = 1` selects English, `3` German, and `4` French. Availability depends on your copy's `pdz/ASSETS/loc/` files. A setting cannot add missing localized audio or text.
+To change them, use **Extended Options → Controls → Mouse and keyboard bindings**. `Delete` clears a binding, and the editor warns about duplicates. Controllers are detected automatically and work alongside the keyboard and mouse.
+
+In the game's menus, left-click selects, right-click goes back, middle-click sends Start and the wheel moves through the options.
+
+| Function key | Opens |
+| --- | --- |
+| `F4` | All settings, including renderer options |
+| `F6` | Mouse, field of view and gameplay settings |
+| `F7` | Achievements |
+| `F8` | Mouse menu navigation on/off |
+| `F9` | Local player profiles |
+| `F3` / `` ` `` | Debug overlay / console |
+
+### Extended Options
+
+| Tab | Options |
+| --- | --- |
+| Controls | Direct mouse look, sensitivity, axis inversion, walking speed, mouse menu navigation, key bindings, aim trigger pressure |
+| Graphics | Renderer, render target mode, shader compilation, quality preset, shadow lift, texture filtering, anti-aliasing and resolution scale; with Native Vulkan, upscaling and frame generation. Options shown depend on the running renderer |
+| Gameplay | Voice and display language, intro skipping, mission timer, cutscene subtitles, weapon aim poses, automatic fire while zoomed, sniper headshot gore and its lifetime |
+| Cheats | Invisibility, Invincibility and DK Mode once unlocked; backpack reload, training ammo refill, ignore weapon size |
+| Achievements | Unlocked and locked achievements with their requirements |
+| Interface | Hide HUD, menu size and width |
+| Display | Display mode, output resolution, VSync, aspect ratio, 60 FPS cap for menus and scripted cameras |
+| Field of view | First-person, third-person and view model field of view; first-person body and its offsets, visible holstered weapons, third-person camera, breathing sway/head roll, view model position |
+
+The play style (**Original**, **Modern** or **Classic**) is chosen on the **Game Style** screen.
+
+### Settings files
+
+Saved in the game's `settings` folder. Close the game before editing them by hand.
+
+| File | Contents |
+| --- | --- |
+| `settings/hardware.toml` | Rendering, display, gameplay, camera, language and other mod options |
+| `settings/keybindings.toml` | Keyboard and mouse bindings, including `bind_third_person` |
+| `settings/mapping.toml` | Optional, not created by the installer; `keybindings.toml` takes priority |
+
+| Setting in `hardware.toml` | Default | Purpose |
+| --- | --- | --- |
+| `pdz_fov` | `58` | First-person field of view, `40`–`120` |
+| `pdz_tp_fov` | `0` | Third-person field of view, `40`–`120`; `0` follows `pdz_fov` |
+| `pdz_vm_fov` | `0` | Field of view of the hands and weapon, `40`–`120`; `0` follows the main field of view |
+| `pdz_vm_offset_x` / `_y` / `_z` | `0` | Hands and weapon position in centimetres: right / up / forward, `-15`–`15` |
+| `pdz_first_person_body` | `true` | Show Joanna's body in first person |
+| `pdz_tp_zoom_mode` | `2` | Third person while zoomed: `0` stay behind, `1` first person, `2` slide forward |
+| `pdz_mouse_sensitivity` | `1.0` | Mouse look sensitivity, `0.05`–`10` |
+| `pdz_mouse_menu_navigation` | `true` | Mouse navigation in supported game menus |
+| `pdz_walk_speed` | `20` | Walking speed, in percent |
+| `pdz_campaign_rules` | `0` | `0` = Original, `1` = Modern, `2` = Classic |
+| `pdz_shadow_lift` | | Adjust dark detail; `0` restores the original shadow treatment |
+| `native_scene_object_motion_vertices` | | Native Vulkan: lower it to reduce the video memory reserved for motion tracking |
+| `user_language` | Chosen in Setup | Text: `1` English, `2` Japanese, `3` German, `4` French, `5` Spanish (Europe), `6` Italian, `7` Korean, `8` Chinese, `10` Spanish (Latin America) |
+| `pdz_dub_language` | Chosen in Setup | Voices: `0` English, `1` German, `2` Japanese, `3` Spanish (Latin America), `4` Spanish (Europe), `5` French, `6` Italian |
+
+Languages depend on your copy's `assets/pdz/ASSETS/loc/` files. A setting cannot add missing localized audio or text. See [MOD-OPTIONS.md](MOD-OPTIONS.md) for more options and their defaults.
 
 ## How it runs
 
