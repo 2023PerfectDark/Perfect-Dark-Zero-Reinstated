@@ -197,8 +197,8 @@ Please distinguish published releases from local test builds. Do not attach game
 
 - [nikolaygorb / PerfectDarkZeroRecomp](https://github.com/nikolaygorb/PerfectDarkZeroRecomp) — the original recompilation and foundation for this enhancement, including Native Vulkan, upscaling support and frame-generation controls integrated into Reinstated.
 - [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk) and [Xenia](https://github.com/xenia-project/xenia) — recompilation tooling and runtime foundations.
-- [n64decomp/perfect_dark](https://github.com/n64decomp/perfect_dark) — the extended menu's colour palette is adapted from it (Copyright 2022 Ryan Dwyer, MIT; the notice is included with the game).
-- [uenify / Xbox One Achievement in CSS (Regular and Rare)](https://codepen.io/uenify/pen/KxzKVd) — the in-game Xbox achievement notifications are adapted from this CodePen (Copyright uenify, MIT; the notice is included with the game).
+- [n64decomp/perfect_dark](https://github.com/n64decomp/perfect_dark) — the extended menu's colour palette it's adapted from.
+- [uenify / Xbox One Achievement in CSS (Regular and Rare)](https://codepen.io/uenify/pen/KxzKVd) — the in-game Xbox achievement notifications.
 - [xenia-canary/game-patches](https://github.com/xenia-canary/game-patches) — the original 60 FPS and widescreen patches.
 - [SDL_GameControllerDB](https://github.com/mdqinc/SDL_GameControllerDB) — controller mappings, distributed under its zlib license.
 - [ABGX360](https://github.com/BakasuraRCE/abgx360) and [extract-xiso](https://github.com/XboxDev/extract-xiso) — game-data extraction tools.
