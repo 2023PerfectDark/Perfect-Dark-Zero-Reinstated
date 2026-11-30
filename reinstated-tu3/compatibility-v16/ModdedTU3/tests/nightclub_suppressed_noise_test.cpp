@@ -37,6 +37,9 @@ struct PPCContext {Register r3,r4,r8;uint32_t lr{};};
 #define REX_HOOK_RAW(name) void name(PPCContext& ctx,uint8_t* base)
 namespace pdz_input {bool Supported(){return fixture::supported;}}
 namespace pdz_cutscene {bool Active(){return fixture::cutscene;}}
+// Scopes the .inl adds around the shot (DK Mode unlock, self-shot): nothing here.
+namespace pdz_dk_mode {struct Shot {Shot(PPCContext&,uint8_t*){}};}
+namespace pdz_self_shot {struct Arm {Arm(PPCContext&,uint8_t*){}};}
 namespace pdz_population {
 bool Readable(uint32_t p,uint32_t n){return fixture::Region(p,n)!=nullptr;}
 #include "runtime_helpers.inc"

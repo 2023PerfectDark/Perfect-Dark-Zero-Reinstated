@@ -36,20 +36,48 @@ bool WallProbe(PPCContext call,uint8_t* base,uint32_t actor,uint32_t view,float 
  }
  return false;
 }
+// Cover, cutscenes and weapon switches end the hold without an update that would
+// lower it, and a weapon left in the held state (16) never fires again.
+void ReleaseWallRaise(PPCContext call,uint8_t* base,WallRaiseState& s){
+ const auto action=s.action;
+ const bool owned=s.owned;
+ const auto native=s.nativeRaise;
+ s.owned=s.blocked=false;s.probe=0;
+ if(!owned||!Readable(action,64))return;
+ REX_STORE_U8(action+47,native);
+ const auto state=REX_LOAD_U32(action+4);
+ if(native||(state!=15&&state!=16&&state!=17))return;
+ REX_STORE_U32(action+4,1);REX_STORE_U32(action+8,1);
+ call.r3.u64=action;sub_8223B0D0(call,base);
+}
+void ReleaseWallRaise(const PPCContext& ctx,uint8_t* base,uint32_t action){
+ for(auto& s:wallRaise)if(s.action==action&&s.owned)ReleaseWallRaise(ctx,base,s);
+}
 bool UpdateWallRaise(PPCContext ctx,uint8_t* base,uint32_t action){
  if(!pdz_input::Supported()||!Readable(action,64))return false;
  const auto weapon=REX_LOAD_U32(action+28);
  if(!Readable(weapon,1320)||REX_LOAD_U32(weapon+1280)!=action)return false;
  const auto actor=REX_LOAD_U32(weapon+92),camera=REX_LOAD_U32(0x82D69048),session=REX_LOAD_U32(0x82D6BFD8);
- if(!Readable(actor,0x16A4)||!Readable(camera,0x540)||REX_LOAD_U32(camera+8)!=actor)return false;
+ if(!Readable(actor,0x16A4)||!Readable(camera,0x540)||REX_LOAD_U32(camera+8)!=actor){
+  ReleaseWallRaise(ctx,base,action);return false;
+ }
  const auto mode=REX_LOAD_U32(camera+0x53C),view=REX_LOAD_U32(camera+60);
  if(!Readable(mode,12)||REX_LOAD_U8(mode+11)>1||!Readable(view,240)||!Readable(session,44)||
-    REX_LOAD_U8(session)||REX_LOAD_U8(actor+0x16A3)||pdz_surface::IntroCameraActive())return false;
+    REX_LOAD_U8(session)||REX_LOAD_U8(actor+0x16A3)||pdz_surface::IntroCameraActive()){
+  // A pause keeps the pose; anything else (cover, vehicles, cutscenes) ends it.
+  if(!Readable(session,1)||!REX_LOAD_U8(session))ReleaseWallRaise(ctx,base,action);
+  return false;
+ }
  const auto first=REX_LOAD_U32(actor+4076),second=REX_LOAD_U32(actor+4080);
- if(weapon!=first&&weapon!=second)return false;
+ if(weapon!=first&&weapon!=second){ReleaseWallRaise(ctx,base,action);return false;}
  auto& s=wallRaise[weapon==first?0:1];
  const auto reloadRequest=wallReloadRequest.load();
- if(s.action!=action){s={action};s.reloadSeen=reloadRequest;}
+ if(s.action!=action){
+  // Only a still live weapon's action: its weapon points back at it.
+  const auto old=s.owned&&Readable(s.action,64)?REX_LOAD_U32(s.action+28):0;
+  if(old&&Readable(old,1284)&&REX_LOAD_U32(old+1280)==s.action)ReleaseWallRaise(ctx,base,s);
+  s={action};s.reloadSeen=reloadRequest;
+ }
  if(s.reloadSeen!=reloadRequest){
   s.reloadSeen=reloadRequest;
   const auto currentState=REX_LOAD_U32(action+4);

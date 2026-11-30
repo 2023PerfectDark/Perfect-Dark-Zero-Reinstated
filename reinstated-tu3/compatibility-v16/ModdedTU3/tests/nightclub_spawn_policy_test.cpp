@@ -162,5 +162,14 @@ int main() {
         "authored club footprint includes its boundary");
   Check(!InsideClubFootprint({3001, 0, -650}) && !InsideClubFootprint({0, 0, -649}),
         "outside actors are excluded from the interior policy");
+  // Play styles: Original keeps Mission 1's own enemies, so no added guards and
+  // no pending guards later. The dancing crowd is not an enemy, and Modern and
+  // Classic keep both.
+  for (const unsigned copies : {0u, 1u, 2u, 863u}) {
+    Check(CopiesForStyle(true, false, copies) == 0u, "the Original play style adds no enemies");
+    Check(CopiesForStyle(true, true, copies) == copies, "the Original play style keeps the dancing crowd");
+    Check(CopiesForStyle(false, false, copies) == copies && CopiesForStyle(false, true, copies) == copies,
+          "the other play styles keep their population");
+  }
   std::cout << "PASS: " << checks << " Nightclub spawn-policy checks\n";
 }

@@ -43,6 +43,11 @@ bool QuietMuzzleReport(const PPCContext& ctx) {
 REX_EXTERN(__imp__sub_8223FC00);
 REX_HOOK_RAW(sub_8223FC00) {
   const pdz_population::ClubShot shot(base,ctx.r3.u32,ctx.r4.u32);
+  // DK Mode unlock: her own shot at maximum zoom, judged when the trace
+  // returns (dk_mode.cpp). Before the self-shot Arm changes the flags.
+  const pdz_dk_mode::Shot dkShot(ctx,base);
+  // First-person body: her own shot at her own legs may hit them (self_shot.cpp).
+  const pdz_self_shot::Arm selfShot(ctx,base);
   __imp__sub_8223FC00(ctx,base);
 }
 REX_EXTERN(__imp__sub_8226FFD8);

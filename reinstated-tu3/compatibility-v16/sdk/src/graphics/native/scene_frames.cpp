@@ -141,20 +141,23 @@ void main() {
   }
   vec2 motion=vec2(0.0); float expected=0.0, coverage=0.0;
   vec3 previous=color*0.25+vec3(0.25,0.0,0.0);
-  if (history && locked) {
-    // Camera-locked (first-person weapon): it stays on screen.
+  // The surface's own motion where its object was drawn again (moving,
+  // animated). Camera-locked pixels take it too when it is there: a first-
+  // person weapon sways and bobs on screen, more so with its own field of view.
+  vec4 object=objects ? texelFetch(object_motion,source,0) : vec4(0.0);
+  bool own=!sky && object.w>0.5;
+  if (history && locked && !own) {
+    // Camera-locked (first-person weapon) without its own motion: it stays on screen.
     coverage=1.0; previous=textureLod(previous_color,(uv-c.jitter.xy+c.jitter.zw)*l.count.yz,0.0).rgb;
   } else if (history) {
-    // The surface's own motion where its object was drawn again (moving,
-    // animated), else the camera's.
-    vec4 object=objects ? texelFetch(object_motion,source,0) : vec4(0.0);
+    // The surface's own motion, else the camera's.
     // The far plane (no geometry wrote depth there) may be infinitely far (w 0):
     // a point just before it, so its motion is the camera's rotation.
     float motion_depth=sky ? c.depth.w+(c.depth.w<0.5 ? 1e-5 : -1e-5) : depth;
     vec4 p=c.current_to_previous*vec4(uv,motion_depth,1.0);
     bool have=p.w>0.0 && !any(isnan(p)) && !any(isinf(p));
     vec2 previous_uv=have ? p.xy/p.w : vec2(-1.0); if (have) expected=p.z/p.w;
-    if (!sky && object.w>0.5) { previous_uv=object.xy; expected=object.z; have=true; object_used=true; }
+    if (own) { previous_uv=object.xy; expected=object.z; have=true; object_used=true; }
     if (have) {
       // Also off the previous frame (a fast camera move): the upscalers and frame
       // generation take the real vector there; only the history is uncovered.

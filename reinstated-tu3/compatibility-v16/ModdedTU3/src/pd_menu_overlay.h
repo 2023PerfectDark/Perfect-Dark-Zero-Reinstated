@@ -10,6 +10,8 @@
 #include "weapon_challenge.h"
 #include "cheat_progress.h"
 #include "dance_reward_progress.h"
+#include "self_shot_reward.h"
+#include "dk_mode_reward.h"
 #include "perfect_dark_zero_mode.h"
 #include "pd_menu_help.h"
 #include "update_service.h"
@@ -53,7 +55,8 @@ class OverlayDialog final : public rex::ui::ImGuiDialog {
   int tab_=0,previous_tab_=-1;
   int cheat_tab_=0;
   static constexpr const char* cheat_tabs_[3]={"Cheats","Challenges","Unlocks"};
-  static constexpr const char* tabs_[7]={"Controls","Graphics","Gameplay","Cheats","Achievements","Interface","Display"};
+  static constexpr int kTabCount=8;
+  static constexpr const char* tabs_[kTabCount]={"Controls","Graphics","Gameplay","Cheats","Achievements","Interface","Display","Field of view"};
   bool saved_=false, was_open_=false, had_gamepad_=false;
   unsigned previous_=Closed;
   unsigned slide_page_=Closed;
@@ -93,6 +96,8 @@ class OverlayDialog final : public rex::ui::ImGuiDialog {
     ImGui::Separator();
     if(s.newly_unlocked)classic_.Text("New Cheat Available: Alerted Guards",tint);
     if(s.dance_reward_time)classic_.Text("New Cheat Available: Invincibility",tint);
+    if(s.self_shot_reward_time)classic_.Text("New Cheat Available: Invisibility",tint);
+    if(s.dk_mode_reward_time)classic_.Text("New Cheat Available: DK Mode",tint);
     row("Kills:",std::to_string(s.kills));
     char accuracy[32];std::snprintf(accuracy,sizeof(accuracy),"%.1f%%",pdz_results::Accuracy(s));
     row("Accuracy:",accuracy);
@@ -212,8 +217,8 @@ class OverlayDialog final : public rex::ui::ImGuiDialog {
         switch(k.code){case 0x5800:target=ImGuiKey_GamepadFaceDown;break;
           case 0x5814:if(current==Results&&(k.flags&1))pdz_results::dismiss=true;break;
           case 0x5801:if((k.flags&1)&&!ImGui::IsPopupOpen("",ImGuiPopupFlags_AnyPopupId))back=true;break;
-          case 0x5804:if(k.flags&1){if(current==Extended)tab_=(tab_+6)%7;else if(current==Progression)progression_tab=(progression_tab+2)%3;}break;
-          case 0x5805:if(k.flags&1){if(current==Extended)tab_=(tab_+1)%7;else if(current==Progression)progression_tab=(progression_tab+1)%3;}break;
+          case 0x5804:if(k.flags&1){if(current==Extended)tab_=(tab_+kTabCount-1)%kTabCount;else if(current==Progression)progression_tab=(progression_tab+2)%3;}break;
+          case 0x5805:if(k.flags&1){if(current==Extended)tab_=(tab_+1)%kTabCount;else if(current==Progression)progression_tab=(progression_tab+1)%3;}break;
           case 0x5810:case 0x5820:target=ImGuiKey_GamepadDpadUp;break;
           case 0x5811:case 0x5821:target=ImGuiKey_GamepadDpadDown;break;
           case 0x5812:case 0x5822:target=ImGuiKey_GamepadDpadLeft;break;
@@ -232,6 +237,12 @@ class OverlayDialog final : public rex::ui::ImGuiDialog {
         if(result.dance_reward_time)REXLOG_INFO("Mission-end Invincibility reward displayed");
         if(result.dance_reward_time&&!pdz_dance::reward_progress.Acknowledge(result.dance_reward_time))
           REXLOG_WARN("Could not save dance mission-end notification: {}",pdz_dance::reward_progress.Error());
+        if(result.self_shot_reward_time)REXLOG_INFO("Mission-end Invisibility reward displayed");
+        if(result.self_shot_reward_time&&!pdz_self_shot::reward_progress.Acknowledge(result.self_shot_reward_time))
+          REXLOG_WARN("Could not save self-shot mission-end notification: {}",pdz_self_shot::reward_progress.Error());
+        if(result.dk_mode_reward_time)REXLOG_INFO("Mission-end DK Mode reward displayed");
+        if(result.dk_mode_reward_time&&!pdz_dk_mode::reward_progress.Acknowledge(result.dk_mode_reward_time))
+          REXLOG_WARN("Could not save DK Mode mission-end notification: {}",pdz_dk_mode::reward_progress.Error());
       }
       return;
     }
@@ -239,7 +250,7 @@ class OverlayDialog final : public rex::ui::ImGuiDialog {
     bool changed=previous_!=current||(current==Extended&&previous_tab_!=tab_);
     const int animated_tab=current==Extended?tab_:current==Cheats?cheat_tab_:0;
     if(slide_page_!=current||slide_tab_!=animated_tab){
-      const int count=current==Extended?7:3;
+      const int count=current==Extended?kTabCount:3;
       if(slide_page_==current&&slide_tab_>=0){
         const int forward=(animated_tab-slide_tab_+count)%count;
         slide_direction_=forward<=count/2?1:-1;
@@ -298,7 +309,7 @@ class OverlayDialog final : public rex::ui::ImGuiDialog {
         {page=previous?Updates:Changelog;}
     }
     if(current==Extended||current==Cheats){
-      const int count=current==Cheats?3:7;
+      const int count=current==Cheats?3:kTabCount;
       int& active_tab=current==Cheats?cheat_tab_:tab_;
       for(int direction:{-1,1}){
         const int next=(active_tab+direction+count)%count;
@@ -350,8 +361,10 @@ class OverlayDialog final : public rex::ui::ImGuiDialog {
       classic_.Text(pdz_custom::Unlocked()?"Unlocked":"Locked");
       classic_.Section("DK Mode");
       classic_.Wrapped("Miss three headshots while aiming at maximum zoom.");
-      classic_.Section("Invisibility");
-      classic_.Wrapped("Complete the campaign once.");
+      classic_.Text(pdz_dk_mode::Unlocked()?"Unlocked: DK Mode":"Locked");
+      classic_.Section("Invisibility / Intrusive Thoughts Wins Again");
+      classic_.Wrapped("With First-person body on, look down and shoot yourself in the leg. All difficulties and play styles.");
+      classic_.Text(pdz_self_shot::Unlocked()?"Unlocked: Intrusive Thoughts Wins Again":"Locked");
       classic_.Section("Invincibility / Perfect Rhythm");
       classic_.Wrapped("Stand unarmed on the Nightclub dance floor for 10 seconds before the alarm. All difficulties and play styles.");
       classic_.Text(pdz_dance::Unlocked()?"Unlocked: She too surrendered to the music":"Locked");
@@ -380,7 +393,7 @@ class OverlayDialog final : public rex::ui::ImGuiDialog {
         bool enabled=REXCVAR_GET(pdz_custom_mode);
         if(classic_.Toggle("Custom mission mode",enabled)){REXCVAR_SET(pdz_custom_mode,enabled);saved_=false;}
         classic_.Wrapped("Enemy settings (%). Health, damage and accuracy retain native values at 100. Reaction speed 100 adds a one-second firing delay; higher values shorten it.");
-#define PD_ENEMY(label,name) {float v=float(REXCVAR_GET(name));if(classic_.Number(label,v,10.f,1000.f,10.f)){REXCVAR_SET(name,double(v));saved_=false;}}
+#define PD_ENEMY(label,name) {float v=float(REXCVAR_GET(name));if(classic_.Number(label,v,10.f,1000.f,10.f,#name)){REXCVAR_SET(name,double(v));saved_=false;}}
         PD_ENEMY("Enemy health",pdz_enemy_health);
         PD_ENEMY("Enemy damage",pdz_enemy_damage);
         PD_ENEMY("Enemy accuracy",pdz_enemy_accuracy);
@@ -464,7 +477,8 @@ class OverlayDialog final : public rex::ui::ImGuiDialog {
       ImGui::SameLine(0,6*scale);
       ImGui::PushStyleColor(ImGuiCol_ChildBg,IM_COL32(0,12,40,205));
       ImGui::BeginChild("option-help",{0,-16*scale},true);
-      const auto help_text=tab_==4?std::string_view("Green achievements are unlocked. Muted red achievements are locked; their requirements appear in gray."):HelpFor(classic_.selected_help);
+      std::string help_text(tab_==4?std::string_view("Green achievements are unlocked. Muted red achievements are locked; their requirements appear in gray."):HelpFor(classic_.selected_help));
+      if(tab_!=4&&classic_.SliderSelected())help_text+=std::string(" ")+pdz_slider::kHint;
       const auto impact_text=tab_==4?std::string_view{}:ImpactFor(classic_.selected_help);
       // Fit the actual wrapped paragraphs, with a readable lower bound. Very
       // long descriptions can scroll instead of shrinking into tiny text.

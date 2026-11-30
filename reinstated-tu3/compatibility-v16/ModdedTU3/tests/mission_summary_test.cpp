@@ -32,4 +32,18 @@ int main() {
   s.mode=2;assert(!CanAnnounceDanceReward(s));s.mode=0;
   assert(!HasNewCheat(s));s.dance_reward_time=123;assert(HasNewCheat(s));
   s.newly_unlocked=true;assert(HasNewCheat(s));s.dance_reward_time=0;assert(HasNewCheat(s));
+  // The self-shot (Invisibility) reward follows any completed solo campaign
+  // mission, since the leg shot can happen anywhere.
+  s.newly_unlocked=false;
+  for(unsigned mission:{0u,1u,2u,7u,12u}){s.mission=mission;assert(CanAnnounceSelfShotReward(s));}
+  s.completed=false;assert(!CanAnnounceSelfShotReward(s));s.completed=true;
+  s.mode=2;assert(!CanAnnounceSelfShotReward(s));s.mode=0;
+  assert(!HasNewCheat(s));s.self_shot_reward_time=456;assert(HasNewCheat(s));
+  // DK Mode (three missed headshots at maximum zoom) also follows any
+  // completed solo campaign mission.
+  s.self_shot_reward_time=0;
+  for(unsigned mission:{0u,1u,5u,11u}){s.mission=mission;assert(CanAnnounceDkModeReward(s));}
+  s.completed=false;assert(!CanAnnounceDkModeReward(s));s.completed=true;
+  s.mode=1;assert(!CanAnnounceDkModeReward(s));s.mode=0;
+  assert(!HasNewCheat(s));s.dk_mode_reward_time=789;assert(HasNewCheat(s));
 }

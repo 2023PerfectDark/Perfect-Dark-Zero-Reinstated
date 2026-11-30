@@ -4,7 +4,9 @@ R=Path(__file__).resolve().parent.parent;P=R/'compatibility-v16/ModdedTU3'
 tests=['reload_timing','physics_timing','input_logic','breathing_motion','npc_placement','nightclub_suspicion','mp_progression_policy','mission_summary','debug_position','cheat_progress','campaign_logic','perfect_dark_zero_mode','coop_ally_logic','coop_sync_logic','surface_mission']
 folder=P/'tests';folder.mkdir(exist_ok=True);out=P/'out/tests';out.mkdir(exist_ok=True)
 def run(name):
- src=folder/(name+'_test.cpp');shutil.copy2(R/'compatibility-v16/PerfectDarkZeroRecomp/tests'/src.name,src)
+ src=folder/(name+'_test.cpp')
+ # An existing copy is kept: the mod's tests extend the upstream ones.
+ if not src.exists():shutil.copy2(R/'compatibility-v16/PerfectDarkZeroRecomp/tests'/src.name,src)
  exe=out/(name+'.exe');obj=out/(name+'.obj');compiler=str(R/'clang+llvm-20.1.8-x86_64-pc-windows-msvc/bin/clang++.exe');cmd=[compiler,'-std=c++23','-O1','-D_DLL','-D_MT','-Xclang','--dependent-lib=msvcrt','-c',str(src),'-o',str(obj)]
  result=subprocess.run(cmd,capture_output=True,text=True)
  if result.returncode:raise RuntimeError(name+result.stdout+result.stderr)

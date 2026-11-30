@@ -2630,12 +2630,18 @@ bool NativeCommandProcessor::IssueDraw(xenos::PrimitiveType prim_type, uint32_t 
     scene_jittered = true;
     ++scene_jitter_draws_;
   }
+  // A draw squeezed into a depth band in front of the scene (a title's first-
+  // person view model): it is also captured when its pixel shader writes
+  // depth, matches across frames without its per-frame buffer addresses, and
+  // is found again by its band rather than an exact depth (ObjectMotion).
+  const bool depth_band = depth_target &&
+      std::abs(dynamic_state.viewport.maxDepth - dynamic_state.viewport.minDepth) < 0.01f;
   // Object motion: the scene draws writing the scene depth (opaque geometry,
   // depth prepasses) keep their vertex positions; drawn again at kSceneEnd
   // with the same draw's of the previous frame.
   if (object_motion_ && depth_target && normalized_depth_control.z_enable &&
       normalized_depth_control.z_write_enable && rasterization_done && primitive_polygonal &&
-      !memexport_used && !(pixel_shader && pixel_shader->writes_depth()) &&
+      !memexport_used && (depth_band || !(pixel_shader && pixel_shader->writes_depth())) &&
       primitive_processing_result.host_vertex_shader_type == Shader::HostVertexShaderType::kVertex &&
       object_motion_->IsSceneDraw(depth_target->id, dynamic_state.viewport)) {
     ObjectMotion::Draw motion_draw;
@@ -2707,6 +2713,9 @@ bool NativeCommandProcessor::IssueDraw(xenos::PrimitiveType prim_type, uint32_t 
       for (size_t i = 0; i < vertex_bindings.size() && i < 2; ++i) {
         key[8 + i] = regs.GetVertexFetch(vertex_bindings[i].fetch_constant).address;
       }
+      // A depth-band draw (first-person view model) may be fed from per-frame
+      // buffers: its shaders, counts and topology identify it (ties below).
+      if (depth_band) key[2] = key[8] = key[9] = 0;
       motion_draw.key = XXH3_64bits(key.data(), sizeof(key));
       // Ties (the same mesh drawn several times): by the title's identity
       // registers when the shader reads them all, else the first float constants.

@@ -1,4 +1,4 @@
-# Reinstated TU3 source backup — v142 installer / v142 game
+# Reinstated TU3 source backup — v143 installer / v143 game
 
 This snapshot preserves the current TU3 modifications, generated TU3 translation,
 tests, installer sources, packaging tools, and the SDK working-tree patch.
@@ -23,29 +23,40 @@ The installer accepts the original US disc and US Rev 1. Rev 1 compatibility
 uses verified source/output images; tools/make-rev1-compatibility-patch.py
 documents patch generation from locally supplied inputs.
 
-## v142 validation and build inputs
+## v143 validation and build inputs
 
-This snapshot includes the Recomp 2.2 integration, Native Vulkan upscaler/frame
-generation support, the Nightclub dance reward and current multiplayer bot
-customization correction. The installer and runtime update include matching
-runtime libraries. The upstream integration revision is recorded separately in
-BASELINES.json; apply the cumulative SDK patch to the recorded SDK Git base.
+This snapshot includes the first-person body, the Field of view tab and view model
+settings with their live preview and motion fixes, the climbing camera, DK Mode,
+the Intrusive Thoughts Wins Again achievement, the Data Core scientist lines, the
+Original play style in Nightclub, the weapon menu with the whole weapon list and
+wheel scrolling, gadget screens that follow the view model
+field of view, the doorway, cover and menu fixes and the native renderer's first-person object motion
+(`compatibility-v16/sdk/src/graphics/native`). The installer and runtime update include matching
+runtime libraries; the game EXE checks the shipped renderer's SHA-256 at startup
+(`src/runtime_update_bridge.cpp`), so the two are built and shipped together.
+The upstream integration revision is recorded separately in BASELINES.json;
+apply the cumulative SDK patch to the recorded SDK Git base.
 
 The embedded achievement icons and sounds, conversion manifest and attribution
-are under `compatibility-v16/ModdedTU3/resources/achievement`. Additional native
-shader sources, code-generation templates and assembly tests omitted by older
-exports are now included. Vendor runtime SDK downloads remain pinned by the
-exported CMake modules; their redistributable binaries are not source files.
-The packaged vendor notices are preserved under
-`installer/payload/tu3/mod_assets/licenses/recomp-2.2`.
+are under `compatibility-v16/ModdedTU3/resources/achievement`. The PD menu's MIT
+notice is under `compatibility-v16/ModdedTU3/mod_assets/licenses`. Native shader
+sources, code-generation templates and assembly tests omitted by older exports
+are included. Vendor runtime SDK downloads remain pinned by the exported CMake
+modules; their redistributable binaries are not source files. The packaged vendor
+notices are preserved under
+`installer/payload/tu3/mod_assets/licenses/recomp-2.2`. The Data Core scientist
+clips are the game's own recordings; they are packaged with the release and are
+not part of this source snapshot.
 
-Bot randomization was checked against seven customized bot models in a live
-15-bot Subway match, with Player 1 unchanged. The user approved the updated
-menu's appearance.
-All six randomizer functions and persistence migrations have targeted tests.
-A complete restart, split-screen and every possible head/body combination were
-not individually checked in the game. The wider character chooser redesign is
-still separate work; this release fixes randomizer application and button fit.
+`installer/VALIDATION.txt` lists what the owner confirmed in game for v143, the
+automated checks and what has not been checked in game.
+
+From v142: bot randomization was checked against seven customized bot models in a
+live 15-bot Subway match, with Player 1 unchanged, and the owner approved the
+updated menu's appearance. All six randomizer functions and persistence
+migrations have targeted tests. A complete restart, split-screen and every
+possible head/body combination were not individually checked in the game. The
+wider character chooser redesign is still separate work.
 
 The source inventory covers files copied for this release. Older release tools
 and documentation remain in the snapshot for history and are not instructions

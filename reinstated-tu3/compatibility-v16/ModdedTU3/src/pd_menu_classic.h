@@ -1,10 +1,13 @@
 #pragma once
 #include "nightclub_dance.h"
+#include "self_shot.h"
+#include "dk_mode.h"
 #include "pd_menu_font.h"
 #include "game_cvars.h"
 #include "debug_position.h"
 #include "keybind_editor.h"
 #include "shader_loading.h"
+#include "slider_reset.h"
 #include <cmath>
 #include <functional>
 #include <cstdio>
@@ -16,11 +19,14 @@ namespace pdz_menu {
 class Classic {
   ImGuiID dragging_slider_=0;
   float drag_left_=0,drag_right_=1;
+  std::string slider_help_;  // last selected Number row that a double-click resets
  public:
   BitmapFont font{"handelgothicsm.bin"};
   float scale=1;
   std::string selected_help;
   bool hover_selected=false;
+  // The selected row is a slider with a default (its help adds pdz_slider::kHint).
+  bool SliderSelected() const {return !selected_help.empty()&&selected_help==slider_help_;}
   void Section(const char* name){ImGui::Separator();Text(name,IM_COL32(255,210,80,255));}
   void Text(std::string_view value,ImU32 colour=IM_COL32(0,255,255,255)) {
     auto p=ImGui::GetCursorScreenPos();
@@ -105,21 +111,32 @@ class Classic {
     }
     ImGui::PopStyleColor();ImGui::PopID();return changed;
   }
-  bool Number(const char* label,float& value,float lo,float hi,float step) {
+  // `setting`: the registered setting behind the row; a double-click anywhere
+  // on the row puts it back to that setting's default. `below`: short text
+  // shown instead of the number at the left end of the rail (e.g. "Same").
+  bool Number(const char* label,float& value,float lo,float hi,float step,const char* setting=nullptr,
+              const char* below=nullptr) {
     auto p=ImGui::GetCursorScreenPos();float width=ImGui::GetContentRegionAvail().x;
     const ImGuiID id=ImGui::GetID(label);
     bool clicked=Row(label),active=ImGui::IsItemFocused();
     const bool hovered=ImGui::IsItemHovered();
+    if(setting&&selected_help==label)slider_help_=label;
     float left=p.x+width-110*scale,right=p.x+width-35*scale,y=p.y+11*scale;
     const float old=value;
     const auto& io=ImGui::GetIO();
     if(!ImGui::IsMouseDown(ImGuiMouseButton_Left))dragging_slider_=0;
-    if(hovered&&ImGui::IsMouseClicked(ImGuiMouseButton_Left)&&io.MousePos.x>=left&&io.MousePos.x<=right)
+    // The second click of the double-click starts no drag, so the default stays
+    // while the button is still held. The default is not clamped to the rail:
+    // native resolution scale 0 means "follow resolution scale".
+    const auto reset=setting&&hovered&&ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left)
+        ?pdz_slider::Default(setting):std::nullopt;
+    if(reset){value=float(*reset);dragging_slider_=0;}
+    else if(hovered&&ImGui::IsMouseClicked(ImGuiMouseButton_Left)&&io.MousePos.x>=left&&io.MousePos.x<=right)
       {dragging_slider_=id;drag_left_=left;drag_right_=right;}
     if(dragging_slider_==id){
       float target=lo+(hi-lo)*std::clamp((io.MousePos.x-drag_left_)/(drag_right_-drag_left_),0.f,1.f);
       value=std::clamp(lo+std::round((target-lo)/step)*step,lo,hi);
-    }else if(active){
+    }else if(active&&!reset){
       int direction=0;
       if(ImGui::IsKeyPressed(ImGuiKey_LeftArrow)||ImGui::IsKeyPressed(ImGuiKey_GamepadDpadLeft))direction=-1;
       if(ImGui::IsKeyPressed(ImGuiKey_RightArrow)||ImGui::IsKeyPressed(ImGuiKey_GamepadDpadRight))direction=1;
@@ -135,15 +152,16 @@ class Classic {
     d->AddRectFilledMultiColor({left,y},{marker,y+scale},IM_COL32(0,0,255,255),IM_COL32_WHITE,IM_COL32_WHITE,IM_COL32(0,0,255,255));
     d->AddRectFilled({marker,y},{right,y+scale},IM_COL32(0,0,255,255));
     char number[32];
-    std::snprintf(number,sizeof(number),step<1.f?"%.2f":"%.0f",double(value));
+    if(below&&value<lo+step*.5f)std::snprintf(number,sizeof(number),"%s",below);
+    else std::snprintf(number,sizeof(number),step<1.f?"%.2f":"%.0f",double(value));
     float number_width=font.Text(nullptr,{},scale,0,number);
     font.Text(d,{p.x+width-7*scale-number_width,p.y+2*scale},scale,IM_COL32(190,255,255,255),number);
     return value!=old;
   }
   void Settings(bool& saved,int tab,bool show_debug=true) {
 #define PD_BOOL(label,name) {bool v=REXCVAR_GET(name);if(Toggle(label,v)){REXCVAR_SET(name,v);saved=false;}}
-#define PD_FLOAT(label,name,lo,hi,step) {float v=float(REXCVAR_GET(name));if(Number(label,v,lo,hi,step)){REXCVAR_SET(name,double(v));saved=false;}}
-#define PD_INT(label,name,lo,hi,step) {float v=float(REXCVAR_GET(name));if(Number(label,v,lo,hi,step)){REXCVAR_SET(name,int(v));saved=false;}}
+#define PD_FLOAT(label,name,lo,hi,step) {float v=float(REXCVAR_GET(name));if(Number(label,v,lo,hi,step,#name)){REXCVAR_SET(name,double(v));saved=false;}}
+#define PD_INT(label,name,lo,hi,step) {float v=float(REXCVAR_GET(name));if(Number(label,v,lo,hi,step,#name)){REXCVAR_SET(name,int(std::lround(v)));saved=false;}}
     if(tab==0){
       Section("Mouse look");
       PD_BOOL("Direct mouse look",pdz_mousehook);
@@ -216,19 +234,12 @@ class Classic {
       const auto number=[&](const char* label,const char* name,float lo,float hi,float step){
         const auto text=rex::cvar::GetFlagByName(name);if(text.empty())return;
         float v=std::strtof(text.c_str(),nullptr);
-        if(Number(label,v,lo,hi,step)&&rex::cvar::SetFlagByName(name,step>=1?std::to_string(int(v)):std::to_string(v)))saved=false;
+        if(Number(label,v,lo,hi,step,name)&&rex::cvar::SetFlagByName(name,step>=1?std::to_string(int(v)):std::to_string(v)))saved=false;
       };
       if(!rex::cvar::GetFlagByName("pdz_shadow_lift").empty()){
         Section("Image tone");
         number("Shadow lift","pdz_shadow_lift",0,.5f,.01f);
       }
-      Section("Camera and character");
-      PD_FLOAT("Field of view",pdz_fov,40.f,120.f,1.f);
-      PD_BOOL("First-person body",pdz_first_person_body);
-      PD_BOOL("Visible holstered weapons",pdz_visible_holsters);
-      PD_BOOL("Third-person camera",pdz_tp_enable);
-      bool headMotion=REXCVAR_GET(head_roll)!=0;
-      if(Toggle("Breathing sway / head roll",headMotion)){REXCVAR_SET(head_roll,headMotion?1:0);saved=false;}
       Section("Image quality");
       const char* filtering[]={"Game default","Off","1x","2x","4x","8x","16x"};
       int af=std::clamp(getInt("anisotropic_override")+1,0,6);
@@ -244,7 +255,7 @@ class Classic {
         if(Choice("Frame generation (next launch)",fg,fgLabels,4)){rex::cvar::SetFlagByName("native_frame_generation",fgValues[fg]);saved=false;}
         float scale=std::strtof(rex::cvar::GetFlagByName("native_resolution_scale").c_str(),nullptr);
         if(scale<=0.f)scale=float(std::clamp(getInt("resolution_scale"),1,4));
-        if(Number("Native resolution scale",scale,1,4,.25f)&&
+        if(Number("Native resolution scale",scale,1,4,.25f,"native_resolution_scale")&&
            rex::cvar::SetFlagByName("native_resolution_scale",std::to_string(scale)))saved=false;
       }else{
         bool msaa=rex::cvar::GetFlagByName("native_2x_msaa")=="true";
@@ -275,9 +286,12 @@ class Classic {
         if(Row("Debug Position",nullptr,pdz_position::Enabled()))pdz_position::Toggle();
       }
         Section("Player cheats");
-      PD_BOOL("Invisibility",pdz_invisibility);
+      if(pdz_self_shot::Unlocked()){PD_BOOL("Invisibility",pdz_invisibility);}
+      else Text("Invisibility - unlock Intrusive Thoughts Wins Again");
       if(pdz_dance::Unlocked()){PD_BOOL("Invincibility",pdz_invincibility);}
       else Text("Invincibility - unlock Perfect Rhythm in Nightclub");
+      if(pdz_dk_mode::Unlocked()){PD_BOOL("DK Mode",pdz_dk_mode);}
+      else Text("DK Mode - miss three headshots at maximum zoom");
       Section("Gameplay assists");
       PD_BOOL("Backpack reload",pdz_backpack_reload);
       PD_BOOL("Training ammo refill",pdz_training_ammo_refill);
@@ -320,6 +334,39 @@ class Classic {
       PD_FLOAT("UI size",pdz_ui_scale,.65f,1.4f,.01f);
       PD_FLOAT("UI width",pdz_ui_width,.85f,1.4f,.01f);
       if(Row("Reset UI layout")){REXCVAR_SET(pdz_ui_scale,1.0);REXCVAR_SET(pdz_ui_width,1.0);saved=false;}
+    }
+    if(tab==7){
+      Section("Field of view");
+      PD_FLOAT("Field of view",pdz_fov,40.f,120.f,1.f);
+      // Left end ("Same"): the third-person camera uses the first-person value.
+      {float v=float(REXCVAR_GET(pdz_tp_fov));
+       if(Number("Third-person field of view",v,39.f,120.f,1.f,"pdz_tp_fov","Same")){
+         REXCVAR_SET(pdz_tp_fov,double(v<40.f?0.f:v));saved=false;}}
+      Section("Camera and character");
+      PD_BOOL("First-person body",pdz_first_person_body);
+      if(REXCVAR_GET(pdz_first_person_body)){
+        PD_FLOAT("Body camera distance (cm)",pdz_fp_body_forward,-10.f,20.f,1.f);
+        PD_FLOAT("Body offset, one-handed (cm)",pdz_fp_body_offset_1h,-15.f,15.f,1.f);
+        PD_FLOAT("Body offset, two-handed (cm)",pdz_fp_body_offset_2h,-15.f,15.f,1.f);
+      }
+      PD_BOOL("Visible holstered weapons",pdz_visible_holsters);
+      PD_BOOL("Third-person camera",pdz_tp_enable);
+      bool headMotion=REXCVAR_GET(head_roll)!=0;
+      if(Toggle("Breathing sway / head roll",headMotion)){REXCVAR_SET(head_roll,headMotion?1:0);saved=false;}
+      Section("View model");
+      // Left end ("Same"): hands and weapon use the main field of view.
+      {float v=float(REXCVAR_GET(pdz_vm_fov));
+       if(Number("View model field of view",v,39.f,120.f,1.f,"pdz_vm_fov","Same")){
+         REXCVAR_SET(pdz_vm_fov,double(v<40.f?0.f:v));saved=false;}}
+      PD_FLOAT("View model right (cm)",pdz_vm_offset_x,-15.f,15.f,.5f);
+      PD_FLOAT("View model up (cm)",pdz_vm_offset_y,-15.f,15.f,.5f);
+      PD_FLOAT("View model forward (cm)",pdz_vm_offset_z,-15.f,15.f,.5f);
+      // Developer diagnostic (dev_debug_runtime): the renderer's own debug views
+      // (native_scene_debug, applies at once; Off before saving settings).
+      if(rex::cvar::GetFlagByName("dev_debug_runtime")=="true"){const char* labels[]={"Off","History (red = none)","Motion (gray = still)","Masks (green = locked)","Own motion (green)"};
+       const char* values[]={"0","2","3","4","5"};
+       int view=0;for(int i=0;i<5;++i)if(rex::cvar::GetFlagByName("native_scene_debug")==values[i])view=i;
+       if(Choice("Motion debug view",view,labels,5))rex::cvar::SetFlagByName("native_scene_debug",values[view]);}
     }
     ImGui::Separator();
     if(Row("Save settings")){rex::cvar::SaveConfig(utils::SettingsDir()/"hardware.toml");saved=true;}

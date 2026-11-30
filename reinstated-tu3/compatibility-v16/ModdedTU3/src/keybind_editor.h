@@ -4,6 +4,7 @@
 #include <rex/ui/keybinds.h>
 #include "utils.h"
 #include "wheel_bindings.h"
+#include "slider_reset.h"
 #include <string>
 #include <vector>
 #include <sstream>
@@ -142,7 +143,8 @@ inline void Persist(bool& saved){
  }
 }
 inline void Draw(bool& saved,bool openEditor=false){
- static float editorScale=2.1f;
+ constexpr float kEditorScale=2.1f;
+ static float editorScale=kEditorScale;
  static bool scalingGesture=false;
  const bool ctrl=ImGui::GetIO().KeyCtrl || ImGui::IsKeyDown(ImGuiKey_LeftCtrl) || ImGui::IsKeyDown(ImGuiKey_RightCtrl);
  if(ImGui::IsPopupOpen("",ImGuiPopupFlags_AnyPopupId)&&ctrl&&ImGui::GetIO().MouseWheel!=0){
@@ -155,7 +157,7 @@ inline void Draw(bool& saved,bool openEditor=false){
  ImGui::SetNextWindowSize({size.x*.78f,size.y*.78f},ImGuiCond_Appearing);
  if(!ImGui::BeginPopupModal("Mouse and keyboard controls",nullptr,ImGuiWindowFlags_NoSavedSettings))return;
  ImGui::SetWindowFontScale(editorScale);
- ImGui::SliderFloat("Text size",&editorScale,1.2f,3.5f,"%.2fx");
+ pdz_slider::Fixed("Text size",editorScale,1.2f,3.5f,"%.2fx",kEditorScale);
  ImGui::BeginChild("binding-list",{0,-50},false);
  ImGui::SetWindowFontScale(editorScale);
  static std::string selected,candidate,conflicts;static int opened=0;

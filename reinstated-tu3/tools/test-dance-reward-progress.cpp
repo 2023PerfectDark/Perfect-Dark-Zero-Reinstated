@@ -38,6 +38,16 @@ int main(){
  }
  Write(receipt,first_bytes);p.Configure(root);
  Write(receipt,"external edit\n");assert(!p.Acknowledge(second)&&Read(receipt)=="external edit\n");
+ // A second cheat reward (self_shot.h) keeps its own receipt file and marker,
+ // and never touches the dance floor receipt.
+ pdz_dance::Progress other{"self-shot-reward-announced-v1.txt","PDZ_SELF_SHOT_REWARD_ANNOUNCED_V1","self-shot reward"};
+ other.Configure(root);
+ assert(other.Error().empty()&&other.Pending(first)&&other.Acknowledge(first)&&!other.Pending(first));
+ assert(Read(root/"mod-progress/self-shot-reward-announced-v1.txt")==
+        "PDZ_SELF_SHOT_REWARD_ANNOUNCED_V1\n"+std::to_string(first)+"\n");
+ assert(Read(receipt)=="external edit\n");
+ pdz_dance::Progress reread{"self-shot-reward-announced-v1.txt","PDZ_SELF_SHOT_REWARD_ANNOUNCED_V1","self-shot reward"};
+ reread.Configure(root);assert(!reread.Pending(first)&&reread.Pending(second));
  // Restrict cleanup to files beneath the exact directory this test created.
  for(const auto& entry:fs::directory_iterator(root/"mod-progress")){
   assert(entry.is_regular_file());fs::remove(entry.path());

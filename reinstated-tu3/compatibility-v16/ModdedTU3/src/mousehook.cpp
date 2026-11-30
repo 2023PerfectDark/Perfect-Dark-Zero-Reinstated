@@ -13,6 +13,7 @@
 #include "surface_runtime.h"
 #include "cutscene_timing.h"
 #include "input_logic.h"
+#include "weapon_menu_policy.h"
 #include "lockpick_mouse.h"
 #include "generated/default/pdzstocktu3_init.h"
 #include <rex/hook.h>
@@ -41,9 +42,14 @@ std::atomic<bool> gameplay_active{true};
 std::atomic<bool> menu_active{true};
 std::atomic<uint32_t> local_inventory{0};
 std::atomic<uint32_t> aim_pose_player{0};
-std::atomic<int> inventory_page{0}, inventory_pages{1};
 std::atomic<int64_t> inventory_render_time{0};
 std::atomic<bool> crosshair_visible{false};
+// Scrolling through the weapons: the switch press the game has yet to take, when
+// it began, and when a scrolled switch last opened the weapon menu.
+std::atomic<int> wheel_scroll{0};
+std::atomic<int64_t> wheel_scroll_time{0}, wheel_scrolled{-100000};
+std::atomic<bool> lockpick_active{false};
+constexpr uint16_t kSwitchButton = 0x8000;
 std::mutex lockpick_mutex;
 LockpickMouse lockpick_mouse;
 int64_t NowMs() { return std::chrono::duration_cast<std::chrono::milliseconds>(
@@ -323,6 +329,19 @@ class MouseListener final : public rex::ui::WindowInputListener,
     if (!Active() || !e.scroll_y()) return;
     std::lock_guard lock(mutex);
     const int detents = std::clamp(e.scroll_y() / 120, -16, 16);
+    const auto switches = [](const char* wheel) {
+      return HasWheel(rex::cvar::GetFlagByName("keybind_y"), wheel);
+    };
+    // In the Locktopus either direction leaves it for a weapon; while weapons are
+    // scrolled both go through them and neither runs its own binding.
+    const int scroll = menu_active || (!lockpick_active && (right_mouse || aiming)) ? 0 :
+        WheelSwitch(detents > 0, switches("WheelUp"), switches("WheelDown"),
+                    lockpick_active || NowMs() - wheel_scrolled < 800);
+    if (scroll && detents) {
+      for (int i = 0; i < std::abs(detents); ++i) pulses.Push(kSwitchButton, scroll);
+      e.set_handled(true);
+      return;
+    }
     if (!menu_active && (right_mouse || aiming)) {
       pulses.Clear();
       REXCVAR_SET(pdz_ads_pressure, AimPressure(REXCVAR_GET(pdz_ads_pressure), detents));
@@ -338,7 +357,7 @@ class MouseListener final : public rex::ui::WindowInputListener,
                   shift ? (detents > 0 ? 0x5812 : 0x5813) :
                           (detents > 0 ? 0x5810 : 0x5811));
         }
-        else if(button)pulses.Push(button);
+        else if(button)pulses.Push(button,button&kSwitchButton?kScrollStart:0);
       }
     }
     e.set_handled(true);
@@ -423,20 +442,11 @@ bool WeatherVisible(bool cinematic) {
   return session && Access(session, 1) && !Read8(session);
 }
 
-int InventoryPage() { return inventory_page.load() + 1; }
-int InventoryPages() { return inventory_pages.load(); }
-void ChangeInventoryPage(int direction) {
-  if (!REXCVAR_GET(pdz_ignore_weapon_size)) return;
-  const int pages = inventory_pages.load();
-  inventory_page = (inventory_page.load() + direction + pages) % pages;
-}
-bool InventoryPageItem(uint32_t ui, uint32_t index, uint32_t& item) {
-  if (!Supported() || !Access(ui, 40)) return false;
-  // InventorySlotButton: live inventory mode, owner at +36, player at +952.
-  const uint32_t owner = Read32(ui + 36);
-  const uint32_t player = owner && Access(owner, 968) ? Read32(owner + 964) : 0;
-  if (!player || !Access(player, 0x1482)) return false;
-  if (!REXCVAR_GET(pdz_ignore_weapon_size) || Read8(ui + 32) ||
+namespace {
+// What the local player carries, in the order the game lists it, while the size
+// cheat applies to it.
+bool LocalWeapons(uint32_t player, MenuWeapons& out) {
+  if (!Supported() || !REXCVAR_GET(pdz_ignore_weapon_size) || !player || !Access(player, 0x1482) ||
       player + 0x142C != local_inventory) return false;
   const uint32_t inv = player + 0x142C;
   const uint32_t list = Read32(inv);
@@ -444,11 +454,9 @@ bool InventoryPageItem(uint32_t ui, uint32_t index, uint32_t& item) {
   if (!Access(list, 12) || !Access(storage, 104)) return false;
   const uint32_t nodes = Read32(list), head = Read32(list + 8);
   if (!Access(nodes, 256) || head < nodes || uint64_t(head) >= uint64_t(nodes) + 256 || (head - nodes) % 8) return false;
-  std::array<uint32_t, 13> ids{};
-  std::array<int, 13> sizes{};
   uint32_t visited = 0;
-  int count = 0, n = int((head - nodes) / 8);
-  while (n != -1 && count < 13) {
+  int n = int((head - nodes) / 8);
+  while (n != -1 && out.count < 13) {
     if (n < 0 || n >= 32 || (visited & (1u << n))) return false;
     visited |= 1u << n;
     const uint32_t node = nodes + n * 8;
@@ -459,28 +467,78 @@ bool InventoryPageItem(uint32_t ui, uint32_t index, uint32_t& item) {
       if (!Access(weapon, 864)) return false;
       const uint32_t def = Read32(weapon + 860);
       if (!Access(def, 1148)) return false;
-      ids[count] = Read32(def + 1144);
-      if (!ids[count] || ids[count] > 62) return false;
-      sizes[count++] = std::min(3, int(Read8(def + 200)) + 1);
+      const uint32_t id = Read32(def + 1144);
+      if (!id || id > 62) return false;
+      out.ids[out.count] = id;
+      out.entities[out.count] = weapon;
+      out.sizes[out.count++] = std::min(3, int(Read8(def + 200)) + 1);
     }
     n = int16_t(Read16(node + 2));
   }
-  const auto layout = PaginateInventory(sizes, count);
-  const auto& starts = layout.starts;
-  const int pages = layout.pages;
-  static std::mutex page_mutex;
-  std::lock_guard lock(page_mutex);
-  static uint32_t previous_player = 0;
-  static int previous_count = 0;
-  if (previous_player != player) { inventory_page = 0; previous_count = count; previous_player = player; }
-  else if (count > previous_count) inventory_page = pages - 1;
-  previous_count = count;
-  inventory_pages = pages;
-  const int page = std::clamp(inventory_page.load(), 0, pages - 1);
-  inventory_page = page;
-  const uint64_t actual = uint64_t(starts[page]) + index;
-  item = actual < uint64_t(starts[page + 1]) ? ids[size_t(actual)] : 0;
   return true;
+}
+// The player behind an inventory slot button that lists what is carried.
+uint32_t SlotButtonPlayer(uint32_t ui) {
+  // InventorySlotButton: +28 slot, +32 pickup list instead, +36 owner (+964 player).
+  if (!Supported() || !Access(ui, 40) || Read8(ui + 32)) return 0;
+  const uint32_t owner = Read32(ui + 36);
+  return owner && Access(owner, 968) ? Read32(owner + 964) : 0;
+}
+std::mutex weapon_menu_mutex;
+WeaponMenu weapon_menu;
+// With the lock held.
+bool UpdateWeaponMenu(uint32_t player) {
+  MenuWeapons weapons;
+  if (!LocalWeapons(player, weapons)) return false;
+  weapon_menu.Update(player, weapons, NowMs() - inventory_render_time < 150);
+  return true;
+}
+}
+bool LocalMenuWeapons(uint32_t player, MenuWeapons& out) { return LocalWeapons(player, out); }
+bool LocalMenuPlayer(uint32_t player) { return Supported() && player && player + 0x142C == local_inventory; }
+int TakeWheelScroll() {
+  const int scroll = wheel_scroll.exchange(0);
+  return NowMs() - wheel_scroll_time < 250 ? scroll : 0;
+}
+void WheelScrolled() { wheel_scrolled = NowMs(); }
+int InventoryPage() {
+  std::lock_guard lock(weapon_menu_mutex);
+  return weapon_menu.Page() + 1;
+}
+int InventoryPages() {
+  std::lock_guard lock(weapon_menu_mutex);
+  return weapon_menu.Pages();
+}
+void ChangeInventoryPage(int direction) {
+  if (!REXCVAR_GET(pdz_ignore_weapon_size)) return;
+  std::lock_guard lock(weapon_menu_mutex);
+  weapon_menu.Turn(direction);
+}
+bool InventoryPageItem(uint32_t ui, uint32_t index, uint32_t& item) {
+  std::lock_guard lock(weapon_menu_mutex);
+  if (!UpdateWeaponMenu(SlotButtonPlayer(ui))) return false;
+  item = weapon_menu.Item(index);
+  return true;
+}
+bool InventoryHighlight(uint32_t player, int& slot) {
+  std::lock_guard lock(weapon_menu_mutex);
+  if (!UpdateWeaponMenu(player)) return false;
+  const int game_slot = slot;
+  slot = weapon_menu.Select(game_slot);
+  static int logged_slot = -2, logged_pages = 0, lines = 0;
+  if (weapon_menu.Pages() > 1 && lines < 40 && (game_slot != logged_slot || weapon_menu.Pages() != logged_pages)) {
+    ++lines;
+    REXLOG_INFO("Weapon menu: selected weapon at slot {}: page {} of {}, slot {} highlighted", game_slot,
+                weapon_menu.Page() + 1, weapon_menu.Pages(), slot);
+  }
+  logged_slot = game_slot;
+  logged_pages = weapon_menu.Pages();
+  return true;
+}
+uint32_t InventorySecondOfPair(uint32_t ui) {
+  std::lock_guard lock(weapon_menu_mutex);
+  if (!UpdateWeaponMenu(SlotButtonPlayer(ui))) return 0;
+  return weapon_menu.SecondOfPair(int(Read32(ui + 28)));
 }
 bool MenuKeystroke(uint32_t user, uint32_t address) {
   if (user != 0 && (user & 0xFF) != 0xFF) return false;
@@ -653,9 +711,10 @@ void Poll(uint8_t* state) {
     right_mouse = listener.right_mouse;
     const auto now = std::chrono::duration_cast<std::chrono::milliseconds>(
         std::chrono::steady_clock::now().time_since_epoch()).count();
-    listener.aiming=SuppressWheelActions(right_mouse,state?state[6]:0);
+    listener.aiming=!lockpick_active && SuppressWheelActions(right_mouse,state?state[6]:0);
     if(listener.aiming)listener.pulses.Clear();
     else buttons |= listener.pulses.Poll(now);
+    if(const int scroll=listener.pulses.TakeScroll()){ wheel_scroll_time=NowMs(); wheel_scroll=scroll; }
   }
   aim_pose_player = right_mouse && !menu && !locked && (mode == 0 || mode == 1) ? player : 0;
   const bool mouse_lockpick = state && gameplay_active && !menu && !paused &&
@@ -663,6 +722,7 @@ void Poll(uint8_t* state) {
       rex::cvar::GetFlagByName("mnk_mode")=="true" &&
       rex::cvar::GetFlagByName("mnk_mouse")=="true";
   const auto lockpick = mouse_lockpick ? LockpickInteraction(player) : 0;
+  lockpick_active = lockpick != 0;
   {
     std::lock_guard lock(lockpick_mutex);
     if(changed)lockpick_mouse.Reset();
@@ -671,7 +731,9 @@ void Poll(uint8_t* state) {
   if(lockpick) {
     // The minigame consumes calibrated axes in its own update below. Suppress
     // movement keys and camera input while retaining native buttons/cancel.
+    // Switching weapons puts the Locktopus away, so that press goes through.
     std::memset(state+8,0,8);
+    state[4] |= uint8_t((buttons & kSwitchButton) >> 8);
     return;
   }
   if (!Supported()) return;

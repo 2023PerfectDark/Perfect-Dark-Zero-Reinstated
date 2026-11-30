@@ -26,6 +26,13 @@ inline Point InteriorCandidate(unsigned index, float groundY) {
           -4510.f + InteriorCellSpacing * float(slot / InteriorColumns)};
 }
 
+// Added copies of one authored character. The Original play style keeps Mission
+// 1's own enemies: no added guards, and so no pending guards later either. The
+// dancing guests are the crowd, not enemies, and keep theirs in every style.
+inline unsigned CopiesForStyle(bool original_style, bool guest, unsigned copies) {
+  return original_style && !guest ? 0u : copies;
+}
+
 inline bool InsideClubFootprint(Point p) {
   return Finite(p) && p.x >= -3800.f && p.x <= 3000.f &&
          p.z >= -4900.f && p.z <= -650.f;

@@ -5,6 +5,8 @@
 #include "debug_position.h"
 #include "campaign_damage.h"
 #include "perfect_dark_zero_mode.h"
+#include "mission0_scientist.h"
+#include "dk_mode.h"
 #include <map>
 #include <algorithm>
 #include <cstring>
@@ -73,7 +75,7 @@ void RecoverCheckpoint(PPCContext& ctx, uint8_t* base, uint32_t player,
 // including retries. Reset here even if the allocator reuses the player address.
 REX_EXTERN(__imp__sub_8214D888);
 REX_HOOK_RAW(sub_8214D888) {
-  if (pdz_input::Supported()) { checkpoint.ResetMission(); pdz_challenge::Reset(); pdz_position::ResetLevel(); }
+  if (pdz_input::Supported()) { checkpoint.ResetMission(); pdz_challenge::Reset(); pdz_position::ResetLevel(); pdz_mission0::Reset(); pdz_dk_mode::Reset(); }
   __imp__sub_8214D888(ctx, base);
 }
 

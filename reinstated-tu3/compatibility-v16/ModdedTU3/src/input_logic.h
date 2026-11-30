@@ -3,14 +3,22 @@
 #include <cstdint>
 #include <deque>
 #include <array>
+#include <utility>
 
 namespace pdz_input {
 // Separate press/release intervals keep repeated wheel detents visible even
 // when the game polls input several times per rendered frame.
 class ButtonPulses {
  public:
-  void Push(uint16_t button) { if (queue_.size() < 16) queue_.push_back(button); }
-  void Clear() { queue_.clear(); button_ = 0; until_ = 0; releasing_ = false; }
+  // scroll: what the press means to the weapon switch (wheel_bindings.h), 0 nothing.
+  void Push(uint16_t button, int scroll = 0) {
+    // Turning back does not first work through the notches still waiting.
+    if (scroll && scroll * last_scroll_ < 0)
+      std::erase_if(queue_, [](const Press& p) { return p.scroll != 0; });
+    if (scroll) last_scroll_ = scroll;
+    if (queue_.size() < 16) queue_.push_back({button, scroll});
+  }
+  void Clear() { queue_.clear(); button_ = 0; until_ = 0; releasing_ = false; started_ = last_scroll_ = 0; }
   uint16_t Poll(int64_t now) {
     if (now < until_) return releasing_ ? 0 : button_;
     if (button_ && !releasing_) {
@@ -18,12 +26,17 @@ class ButtonPulses {
     }
     button_ = 0; releasing_ = false;
     if (!queue_.empty()) {
-      button_ = queue_.front(); queue_.pop_front(); until_ = now + 80;
+      button_ = queue_.front().button; started_ = queue_.front().scroll;
+      queue_.pop_front(); until_ = now + 80;
     }
     return button_;
   }
+  // The scroll of a press Poll has begun since the last call.
+  int TakeScroll() { return std::exchange(started_, 0); }
  private:
-  std::deque<uint16_t> queue_;
+  struct Press { uint16_t button; int scroll; };
+  std::deque<Press> queue_;
+  int started_ = 0, last_scroll_ = 0;
   uint16_t button_ = 0;
   int64_t until_ = 0;
   bool releasing_ = false;

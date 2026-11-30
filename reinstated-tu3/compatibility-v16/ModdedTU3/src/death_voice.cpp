@@ -100,7 +100,7 @@ class Audio {
  }
 } audio;
 // Keep the death route for the model lifetime, including delayed corpse cues.
-struct Identity {uint32_t actor=0,definition=0;std::string_view bank;bool fatalHeadshot=false;bool knockedOut=false,screamUsed=false,cueReady=false;std::array<uint8_t,260> scream{};uint32_t originalActor=0;};
+struct Identity {uint32_t actor=0,definition=0;std::string_view bank;bool fatalHeadshot=false;bool knockedOut=false,screamUsed=false,cueReady=false;std::array<uint8_t,260> scream{};uint32_t originalActor=0;bool knockoutAnimation=false;};
 std::array<Identity,2500> identities{};
 struct Death {uint32_t actor=0,model=0,definition=0,body=0;std::string_view bank;Vec position{};Clock::time_point ready{};bool played=false;};
 std::array<Death,64> deaths{};
@@ -133,6 +133,16 @@ bool KnockedOut(uint8_t* base,uint32_t actor) {
  if(id.actor==actor&&id.definition==REX_LOAD_U32(model)&&id.knockedOut)return true;
  const auto type=REX_LOAD_U32(actor+12);
  return (type==33||type==42)&&Readable(actor,6276)&&(REX_LOAD_U32(actor+6272)&0x800000);
+}
+// Only a knockout the AI was seen playing (down animation, no get-up yet).
+// Unlike KnockedOut it never falls back to state 6272 bit 23, which DataCore's
+// scientists carry while they walk (mission0_scientist.cpp).
+bool KnockoutAnimationActive(uint8_t* base,uint32_t actor) {
+ if(!Readable(actor,76))return false;
+ const auto model=REX_LOAD_U32(actor+72);const int slot=Slot(model);
+ if(slot<0||!Readable(model,4))return false;
+ const auto& id=identities[slot];
+ return id.actor==actor&&id.definition==REX_LOAD_U32(model)&&id.knockoutAnimation&&!id.screamUsed;
 }
 void PrepareKnockout(PPCContext ctx,uint8_t* base,uint32_t actor) {
  if(!Readable(actor,12884)||REX_LOAD_U32(actor+12)==43)return;
@@ -170,6 +180,7 @@ void ObserveKnockoutAnimation(PPCContext ctx,uint8_t* base) {
  auto& id=identities[slot];
  if(id.actor!=knockoutActor||id.definition!=REX_LOAD_U32(model))id={knockoutActor,REX_LOAD_U32(model),{}};
  if(!id.screamUsed)id.knockedOut=down;
+ id.knockoutAnimation=down&&!id.screamUsed;
  if(down)PrepareKnockout(ctx,base,knockoutActor);
 }
 bool KnockoutScream(PPCContext ctx,uint8_t* base,uint32_t actor,bool aliveBefore) {

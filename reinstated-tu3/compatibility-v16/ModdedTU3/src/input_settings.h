@@ -4,6 +4,7 @@
 #include "utils.h"
 #include "local_profiles.h"
 #include "surface_runtime.h"
+#include "slider_reset.h"
 #include <rex/ui/imgui_dialog.h>
 #include <imgui.h>
 
@@ -28,33 +29,55 @@ class PdzInputSettings final : public rex::ui::ImGuiDialog {
       }
       ImGui::TextWrapped("Reload the mission after changing voices. Menu and subtitle language is unchanged.");
       ImGui::TextWrapped("I: random weapon inspection (idle animations or bolt motion).");
+      ImGui::TextWrapped("%s", pdz_slider::kHint);
       if (!pdz_input::Supported())
         ImGui::TextWrapped("Waiting for supported retail TU0 image. Camera/FOV writes are disabled until verified.");
       bool enabled = REXCVAR_GET(pdz_mousehook);
       if (ImGui::Checkbox("Direct mouse look", &enabled)) REXCVAR_SET(pdz_mousehook, enabled);
       float sensitivity = float(REXCVAR_GET(pdz_mouse_sensitivity));
-      if (ImGui::SliderFloat("Sensitivity", &sensitivity, 0.05f, 10.f, "%.2f"))
+      if (pdz_slider::Float("Sensitivity", "pdz_mouse_sensitivity", sensitivity, 0.05f, 10.f, "%.2f"))
         REXCVAR_SET(pdz_mouse_sensitivity, double(sensitivity));
       bool invert_x = REXCVAR_GET(pdz_mouse_invert_x);
       bool invert_y = REXCVAR_GET(pdz_mouse_invert_y);
       if (ImGui::Checkbox("Invert X", &invert_x)) REXCVAR_SET(pdz_mouse_invert_x, invert_x);
       ImGui::SameLine();
       if (ImGui::Checkbox("Invert Y", &invert_y)) REXCVAR_SET(pdz_mouse_invert_y, invert_y);
+      ImGui::Separator();
+      ImGui::TextUnformatted("Field of view");
       float fov = float(REXCVAR_GET(pdz_fov));
-      if (ImGui::SliderFloat("FOV scale", &fov, 40.f, 120.f, "%.0f"))
+      if (pdz_slider::Float("FOV scale", "pdz_fov", fov, 40.f, 120.f, "%.0f"))
         REXCVAR_SET(pdz_fov, double(fov));
       ImGui::TextWrapped("Original: 58. Your Xenia patch: 100. Changes apply on the next game input poll.");
       if (ImGui::Button("Original FOV")) REXCVAR_SET(pdz_fov, 58.0);
       ImGui::SameLine();
       if (ImGui::Button("Xenia FOV (100)")) REXCVAR_SET(pdz_fov, 100.0);
+      float tp_fov = float(REXCVAR_GET(pdz_tp_fov));
+      if (pdz_slider::Float("Third-person FOV", "pdz_tp_fov", tp_fov, 39.f, 120.f,
+                            tp_fov < 40.f ? "Same as first person" : "%.0f"))
+        REXCVAR_SET(pdz_tp_fov, double(tp_fov < 40.f ? 0.f : tp_fov));
+      ImGui::TextWrapped("Third-person FOV applies while the third-person camera is on; the far left keeps the first-person FOV.");
+      float vm_fov = float(REXCVAR_GET(pdz_vm_fov));
+      if (pdz_slider::Float("View model FOV", "pdz_vm_fov", vm_fov, 39.f, 120.f,
+                            vm_fov < 40.f ? "Same as main FOV" : "%.0f"))
+        REXCVAR_SET(pdz_vm_fov, double(vm_fov < 40.f ? 0.f : vm_fov));
+      float vm_x = float(REXCVAR_GET(pdz_vm_offset_x));
+      if (pdz_slider::Float("View model right (cm)", "pdz_vm_offset_x", vm_x, -15.f, 15.f, "%.1f"))
+        REXCVAR_SET(pdz_vm_offset_x, double(vm_x));
+      float vm_y = float(REXCVAR_GET(pdz_vm_offset_y));
+      if (pdz_slider::Float("View model up (cm)", "pdz_vm_offset_y", vm_y, -15.f, 15.f, "%.1f"))
+        REXCVAR_SET(pdz_vm_offset_y, double(vm_y));
+      float vm_z = float(REXCVAR_GET(pdz_vm_offset_z));
+      if (pdz_slider::Float("View model forward (cm)", "pdz_vm_offset_z", vm_z, -15.f, 15.f, "%.1f"))
+        REXCVAR_SET(pdz_vm_offset_z, double(vm_z));
       ImGui::Separator();
       if (ImGui::Button("Local player profiles (F9)")) pdz_profiles::Toggle();
       if (ImGui::Button("Replay Surface intro (test)")) pdz_surface::RequestIntroReplay();
       ImGui::TextWrapped("Surface test only: close F6 after clicking to inspect the camera sequence.");
       ImGui::Separator();
       ImGui::TextUnformatted("Right-click + wheel adjusts aim zoom (fixed).");
+      ImGui::TextWrapped("With the wheel bound to the weapon switch, scrolling goes through your weapons both ways while the weapon menu shows, and leaves the Locktopus.");
       int pressure = REXCVAR_GET(pdz_ads_pressure);
-      if (ImGui::SliderInt("Aim trigger pressure", &pressure, 32, 255))
+      if (pdz_slider::Int("Aim trigger pressure", "pdz_ads_pressure", pressure, 32, 255))
         REXCVAR_SET(pdz_ads_pressure, pressure);
       ImGui::TextWrapped("Wheel up pulls the aim trigger farther; down releases it partway. 255 is full pull. While dual wielding, right-click always fully pulls the left gun's trigger.");
       bool all_ads = REXCVAR_GET(pdz_all_weapon_ads);
@@ -83,12 +106,24 @@ class PdzInputSettings final : public rex::ui::ImGuiDialog {
       if (ImGui::Checkbox("Campaign sniper headshot gore", &gore))
         REXCVAR_SET(pdz_campaign_gore, gore);
       int gore_minutes = REXCVAR_GET(pdz_gore_decal_minutes);
-      if (ImGui::SliderInt("Gore lifetime (minutes)", &gore_minutes, 1, 20))
+      if (pdz_slider::Int("Gore lifetime (minutes)", "pdz_gore_decal_minutes", gore_minutes, 1, 20))
         REXCVAR_SET(pdz_gore_decal_minutes, gore_minutes);
       ImGui::TextWrapped("Single-player only. Default: 10 minutes. Applies to blood marks and newly spawned fragments. Blood marks are capped at 160; lowering the lifetime also clears older marks sooner.");
       bool body = REXCVAR_GET(pdz_first_person_body);
       if (ImGui::Checkbox("First-person body (experimental)", &body))
         REXCVAR_SET(pdz_first_person_body, body);
+      if (body) {
+        float distance = float(REXCVAR_GET(pdz_fp_body_forward));
+        if (pdz_slider::Float("Body camera distance (cm)", "pdz_fp_body_forward", distance, -10.f, 20.f, "%.0f"))
+          REXCVAR_SET(pdz_fp_body_forward, double(distance));
+        float one_handed = float(REXCVAR_GET(pdz_fp_body_offset_1h));
+        if (pdz_slider::Float("Body offset, one-handed (cm)", "pdz_fp_body_offset_1h", one_handed, -15.f, 15.f, "%.0f"))
+          REXCVAR_SET(pdz_fp_body_offset_1h, double(one_handed));
+        float two_handed = float(REXCVAR_GET(pdz_fp_body_offset_2h));
+        if (pdz_slider::Float("Body offset, two-handed (cm)", "pdz_fp_body_offset_2h", two_handed, -15.f, 15.f, "%.0f"))
+          REXCVAR_SET(pdz_fp_body_offset_2h, double(two_handed));
+        ImGui::TextWrapped("Camera distance: higher moves her upper body forward, so the camera sits further back and more of the chest shows when looking down; lower moves it back. The one-handed (or no weapon) and two-handed offsets add to it for that stance. The camera, her hips and legs stay in place. The camera can go into her neck but not behind it, and crouching still keeps it out of her chest. All 0 is the default view.");
+      }
       if (ImGui::Checkbox("Visible holstered weapons", &holsters))
         REXCVAR_SET(pdz_visible_holsters, holsters);
       if (ImGui::Checkbox("Ignore weapon size (experimental)", &inventory))

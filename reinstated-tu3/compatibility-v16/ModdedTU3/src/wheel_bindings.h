@@ -17,5 +17,14 @@ inline bool HasWheel(std::string_view list,std::string_view wheel){
  if(token==wheel)return true;if(end==std::string_view::npos)break;list.remove_prefix(end+1);}
  return false;
 }
+// A wheel notch while weapons are being scrolled (or in the Locktopus): 1 next, -1
+// previous weapon, 0 the notch's own binding. The direction bound to the switch
+// button goes on, the other one back; with both bound, down goes on.
+constexpr int kScrollStart=2; // the notch that begins the scrolling: its own binding
+inline int WheelSwitch(bool up,bool upSwitches,bool downSwitches,bool scrolling){
+ if(!scrolling||(!upSwitches&&!downSwitches))return 0;
+ if(upSwitches&&downSwitches)return up?-1:1;
+ return (up?upSwitches:downSwitches)?1:-1;
+}
 inline bool SuppressWheelActions(bool mouseAim,unsigned trigger){return mouseAim||trigger>0;}
 }

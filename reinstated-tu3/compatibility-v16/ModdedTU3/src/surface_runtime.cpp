@@ -29,6 +29,9 @@
 #include "nightclub_population.h"
 #include "mission_weather.h"
 #include "mp_progression_runtime.h"
+#include "climb_camera.h"
+#include "mission0_scientist.h"
+#include "dk_mode.h"
 #include <algorithm>
 
 REXCVAR_DEFINE_BOOL(pdz_surface_test, true, "Debug", "Enable the custom Surface terrain");
@@ -1122,6 +1125,7 @@ REX_EXTERN(__imp__sub_823A6348);
 // prop then inherit the resulting native joint matrices normally.
 REX_EXTERN(__imp__sub_821EB9C8);
 REX_HOOK_RAW(sub_821EB9C8){
+  const auto actor=ctx.r3.u32;
   const bool previous=evaluating_intro_body;
   evaluating_intro_body=pdz_surface::IntroCameraActive() &&
       intro_pose_frame.load(std::memory_order_relaxed)>=0 &&
@@ -1131,6 +1135,8 @@ REX_HOOK_RAW(sub_821EB9C8){
   __imp__sub_821EB9C8(ctx,base);
   if(evaluating_intro_body)pdz_surface::RefreshIntroProp(ctx,base);
   evaluating_intro_body=previous;
+  // First-person climb camera: this frame's head pose (climb_camera.cpp).
+  pdz_climb_camera::CapturePose(base,actor);
 }
 REX_EXTERN(__imp__sub_82747598);
 REX_HOOK_RAW(sub_82747598){
@@ -1287,6 +1293,8 @@ REX_HOOK_RAW(sub_8261B6B0){
   
   pdz_coop::LevelEnded();
   pdz_population::LevelEnded();
+  pdz_mission0::Reset();
+  pdz_dk_mode::Reset();
   pdz_progression::career.UnloadMatch();
   for(auto setup:surface_prop_setups)rex::Runtime::instance()->memory()->SystemHeapFree(setup);
   surface_prop_setups.clear();barrel_spawn_attempted=false;ladder_spawn_attempted=false;
@@ -1900,6 +1908,7 @@ REX_HOOK_RAW(sub_8257F7E0){
   __imp__sub_8257F7E0(ctx,base);
   pdz_coop::CharacterCreated(base,actor,source);
   pdz_population::Created(base,actor,source);
+  pdz_dk_mode::ActorCreated(actor);
   if(slot>=0 && !cabin_guards[slot].actor){
     cabin_guards[slot]={actor,false};
     Trace("Surface cabin guard "+std::to_string(slot+1)+" registered: "+std::to_string(actor));
@@ -1911,6 +1920,7 @@ REX_HOOK_RAW(sub_8257FF28){
   __imp__sub_8257FF28(ctx,base);
   pdz_coop::CharacterDestroyed(actor);
   pdz_population::Destroyed(actor);
+  pdz_dk_mode::ActorDestroyed(actor);
   for(auto& guard:cabin_guards)if(guard.actor==actor){
     guard={};
   }

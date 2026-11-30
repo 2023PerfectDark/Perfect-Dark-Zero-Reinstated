@@ -10,6 +10,7 @@
 #include "backpack_reload_policy.h"
 #include "hovercraft_gunner_policy.h"
 #include "game_cvars.h"
+#include "self_shot.h"
 #include "mousehook.h"
 #include <bit>
 #include <cmath>
@@ -389,7 +390,8 @@ REX_EXTERN(__imp__sub_825A75A0);
 REX_HOOK_RAW(sub_825A75A0) {
   const uint32_t player=ctx.r3.u32;
   const uint32_t camera=pdz_input::Supported()?REX_LOAD_U32(0x82D69048):0;
-  const bool apply=REXCVAR_GET(pdz_invisibility)&&Readable(camera,12)&&
+  // Invisibility is unlocked by "Intrusive Thoughts Wins Again" (self_shot.h).
+  const bool apply=REXCVAR_GET(pdz_invisibility)&&pdz_self_shot::Unlocked()&&Readable(camera,12)&&
       REX_LOAD_U32(camera+8)==player&&Readable(player,7924)&&REX_LOAD_U32(player+12)==2;
   if(!apply){__imp__sub_825A75A0(ctx,base);return;}
   const uint32_t nativeEffect=REX_LOAD_U32(player+7904);

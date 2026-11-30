@@ -14,7 +14,11 @@ namespace pdz_update_bridge {
 namespace fs=std::filesystem;
 const std::array<File,7>& Files(){
  static constexpr std::array<File,7> files{{
-  {L"rexgpu-native.dll","2FDC0D9314A28E3D1A88BF762A8693EE4238FEE8A71418B2EE1B6E54DA2BF350"},
+  // Native renderer with first-person object motion (29 Nov 2026). Earlier:
+  // the v142 release renderer 2FDC0D9314A28E3D1A88BF762A8693EE4238FEE8A71418B2EE1B6E54DA2BF350
+  // and the test build with per-frame diagnostics
+  // 8E58FF0CC0FE4F93061F2B793C2E36108A9173A066C6A205037C260884A5AD34.
+  {L"rexgpu-native.dll","5F351CBB6F3B339AE07BA2E5BE5C622E438113FFBFBCE09638F4CEB0F3A656DE"},
   {L"amd_fidelityfx_loader_vk.dll","38A56A01FB3565C0757D9F5C1E4E69DE4B65E5F2E5769B323B200DC1F142BAB9"},
   {L"amd_fidelityfx_upscaler_vk.dll","4A7E895AF6E0B615D40A84D59EB8C2B1054AD91CDD0C739567940270D51BDAB7"},
   {L"amd_fidelityfx_framegeneration_vk.dll","D002DABFF8C5E71EAA715FC99438CD4DC81230262A7897B16BC402EFEC3498B4"},

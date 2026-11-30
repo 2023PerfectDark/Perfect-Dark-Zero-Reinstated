@@ -4,6 +4,8 @@
 #include "utils.h"
 #include "cheat_unlock_audio.h"
 #include "nightclub_dance.h"
+#include "self_shot.h"
+#include "dk_mode.h"
 #include "achievement_animation.h"
 #include "achievement_resources.h"
 #include "cutscene_subtitles.h"
@@ -187,7 +189,10 @@ class PdzAchievementPopup final : public rex::ui::AchievementNotificationDialog 
     float sizePx=size*scale*std::min(1.f,248*scale/std::max(1.f,extent));
     d->AddText(font,sizePx,{x+95*scale,y+(py+slide)*scale},IM_COL32(255,255,255,alpha(frame.textAlpha)),value.c_str());
    };
-   const bool danceReward=event.achievement.id==pdz_dance::Achievement;
+   // Cheat-unlock achievements (dance floor, self-shot, DK Mode) show no gamerscore.
+   const bool danceReward=event.achievement.id==pdz_dance::Achievement||
+                          event.achievement.id==pdz_self_shot::Achievement||
+                          event.achievement.id==pdz_dk_mode::Achievement;
    text(rare_?"Rare achievement unlocked":"Achievement unlocked",18,16);
    if(!danceReward&&gamerscore_)d->AddImage(reinterpret_cast<ImTextureID>(gamerscore_.get()),
     {x+95*scale,y+(40+slide)*scale},{x+115*scale,y+(60+slide)*scale},{0,0},{1,1},

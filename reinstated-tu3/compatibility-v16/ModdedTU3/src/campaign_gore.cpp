@@ -5,6 +5,10 @@
 #include "gore_policy.h"
 #include "death_voice.h"
 #include "blood_decals.h"
+#include "first_person_body.h"
+#include "view_model.h"
+#include "self_shot.h"
+#include "dk_mode.h"
 #include "mousehook.h"
 #include <rex/cvar.h>
 #include <rex/hook.h>
@@ -382,7 +386,14 @@ static void WeaponGoreHit(PPCContext& ctx,uint8_t* base,bool corpse){
   REXLOG_INFO("Campaign dismemberment: victim={:08X} part={} bits={:08X} blood={:08X}",owner,unsigned(removed),bits,blood);
 }
 // Preserve the separate native corpse impact path and its ragdoll impulses.
-REX_HOOK_RAW(sub_82549040){WeaponGoreHit(ctx,base,false);}
+REX_HOOK_RAW(sub_82549040){
+  // DK Mode unlock: a head hit by her open maximum-zoom shot is no miss.
+  pdz_dk_mode::NoteHit(base,ctx.r3.u32,ctx.r5.u32,ctx.r6.u32);
+  // Self-shot: only her legs may take her own armed shot (self_shot.cpp); a
+  // leg hit awards the achievement and continues natively.
+  if(pdz_self_shot::RefuseHit(base,ctx.r3.u32,ctx.r5.u32,ctx.r6.u32)){ctx.r3.u64=1;return;}
+  WeaponGoreHit(ctx,base,false);
+}
 void pdz_gore::CorpseHit(PPCContext& ctx,uint8_t* base){WeaponGoreHit(ctx,base,true);}
 REX_EXTERN(__imp__sub_82711538);
 void pdz_gore::RenderModel(PPCContext& ctx,uint8_t* base){
@@ -395,7 +406,14 @@ void pdz_gore::RenderModel(PPCContext& ctx,uint8_t* base){
     case 0x82412338:
       if(Readable(ctx.r30.u32,4))model=REX_LOAD_U32(ctx.r30.u32);break;
   }
+  // DK Mode (dk_mode.cpp): first, so its proportions are restored last and
+  // the gore collapse and first-person body edits apply on top of them.
+  pdz_dk_mode::Draw dkMode(base,model,ctx.r3.u32,ctx.r6.u32);
   HeadPalette heads(base,model,ctx.r3.u32,ctx.r6.u32);
+  // First-person body: arms/clearance for its own camera's colour draws only.
+  pdz_fp_body::Draw firstPerson(base,model,ctx.r3.u32,ctx.r6.u32);
+  // View model field of view: first-person hands and gun only (view_model.cpp).
+  pdz_view_model::Draw viewModel(base,model,ctx.r6.u32,uint32_t(ctx.lr));
   __imp__sub_82711538(ctx,base);
 }
 REX_EXTERN(__imp__sub_82611850);

@@ -28,6 +28,9 @@ REXCVAR_DECLARE(bool, pdz_pause_for_shaders);
 REXCVAR_DECLARE(bool, pdz_physics_timing_fix);
 REXCVAR_DECLARE(bool, pdz_visible_holsters);
 REXCVAR_DECLARE(bool, pdz_first_person_body);
+REXCVAR_DECLARE(double, pdz_fp_body_forward);    // first_person_body.cpp
+REXCVAR_DECLARE(double, pdz_fp_body_offset_1h);  // first_person_body.cpp
+REXCVAR_DECLARE(double, pdz_fp_body_offset_2h);  // first_person_body.cpp
 REXCVAR_DECLARE(int32_t, pdz_campaign_rules);
 REXCVAR_DECLARE(bool, pdz_training_ammo_refill);
 REXCVAR_DECLARE(bool, pdz_campaign_no_spread);
@@ -45,6 +48,11 @@ REXCVAR_DECLARE(double, pdz_tp_offset_z);
 REXCVAR_DECLARE(bool, pdz_tp_auto_fp_gadgets);
 REXCVAR_DECLARE(int32_t, pdz_tp_zoom_mode);
 REXCVAR_DECLARE(bool, pdz_tp_binoculars_fp);
+REXCVAR_DECLARE(double, pdz_tp_fov);
+REXCVAR_DECLARE(double, pdz_vm_fov);
+REXCVAR_DECLARE(double, pdz_vm_offset_x);
+REXCVAR_DECLARE(double, pdz_vm_offset_y);
+REXCVAR_DECLARE(double, pdz_vm_offset_z);
 
 REXCVAR_DECLARE(double, pdz_ui_scale);
 REXCVAR_DECLARE(double, pdz_ui_width);
@@ -53,6 +61,7 @@ REXCVAR_DECLARE(bool, pdz_hide_hud);
 REXCVAR_DECLARE(bool, pdz_invisibility);
 
 REXCVAR_DECLARE(bool, pdz_invincibility);
+REXCVAR_DECLARE(bool, pdz_dk_mode);
 
 REXCVAR_DECLARE(bool, pdz_custom_mode);
 REXCVAR_DECLARE(bool, pdz_manual_reload);

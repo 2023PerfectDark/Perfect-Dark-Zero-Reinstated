@@ -1,42 +1,88 @@
-Perfect Dark Zero Reinstated 2.2 - v142
-Validation record - November 28, 2026
+Perfect Dark Zero Reinstated 2.2 - v143
+Validation record - November 30, 2026
 
 VERIFIED BEFORE RELEASE
-- Recomp 2.2 SDK/game compiled. Prior SDK suite passed 39,176 assertions across
-  44 tests. Targeted game tests cover bot parts/settings/native hooks, dance
-  motion and unlock persistence, and the mission-end cheat reward.
-- Multiplayer: seven configured bots in a live match matched their saved
-  head/body choices. The player's appearance was unchanged. All seven added
-  action labels fitted the PDZ frames, including the highlighted state. The
-  user confirmed that the updated menu looks good.
-- Bot settings support 64 native configuration slots; tests cover legacy
-  settings import, independent parts, fallback resources and roster gaps.
-- The user confirmed stationary dance sway and the mission-end Invincibility
-  reward/sound. The Xbox-style popup was visually checked. Rare notification
-  sound and all sound-device configurations have not been verified.
-- Native Vulkan reached gameplay with DLSS frame generation; the measured run
-  reported about 58.5 rendered / 116.2 displayed FPS on a 120 Hz display.
-- The user reported the shotgun-switch holster crash fixed, and no desktop
-  flashes in the initial focus comparison. These are not exhaustive guarantees.
-- Runtime update bridge tests cover the seven new DLLs, exact checksums,
-  idempotence, corrupt staging, unexpected filenames, rollback after a later
-  file fails, and loading the native plugin with matching runtime files.
+- Recomp 2.2 game compiled; targeted tests pass for the first-person body, Field
+  of view tab and slider reset, view model (projection, offsets, live preview,
+  motion-vector matrix, gadget screens), climbing camera, DK Mode, the Data Core
+  scientist line, self-shot achievement, weapon menu and wheel scrolling, door,
+  wall-raise and menu wiring, Nightclub population, combat and play-style rules,
+  holsters, checkpoints, health, focus, mission access and the updater.
+- The owner confirmed in game: the first-person body shows one pair of arms; DK
+  Mode's big heads, long arms and large weapons and its three-missed-headshots
+  unlock; the Data Core scientist's shout (English) when the lift leaves them
+  behind; the hands and weapon sharp at a changed view model field of view, with
+  DLSS and frame generation on (session logs show the fix running); and the view
+  model sliders moving the hands and weapon live on the paused screen.
+- After playing the release candidate the owner reported everything working
+  except DK Mode's bullet hit areas (the next entry). Its open checks were the
+  Original play style in Nightclub, shooting one's own leg and the climbing
+  camera. Session logs show Nightclub without the mod's added enemies in
+  Original and with them in Modern, and an own-leg hit.
+- DK Mode's bullet hit areas were then corrected. The game's own bullet and
+  physics code, run on a read-only memory snapshot of a running Nightclub (92
+  characters), hits the enlarged head, arms and hands where they are drawn: 0.4%
+  of the head shots still miss (mostly hair that takes no bullets), and no shot
+  hits where nothing is drawn. The owner then reported it working in game; the
+  two hits that session logged were on the big head, at points the normal-size
+  head does not reach. DK Mode has not changed since.
+- The weapon menu with more weapons than its four slots (Ignore weapon size): the
+  game's own menu code, run on the same snapshot with 1,701 menus, shows every
+  weapon once and lights only the selected one (element allocation stubbed, drawing
+  not run). The owner confirmed the whole list in game; that session's log shows
+  lists of three, four and five weapons. Its layout has not changed since.
+- Gadget screens at a changed view model field of view: the owner confirmed the
+  Locktopus in game, and that session's log shows its screen drawn at the
+  gadget's scale (1.28). The drawing has not changed since.
+- Scrolling through weapons both ways with the wheel, and leaving the Locktopus by
+  switching weapons: the game's own weapon selection, run on the snapshot, steps
+  both ways correctly (2,809 selections, the switch itself stubbed). The owner
+  confirmed both in game. Neither has changed since.
+- Doorways while a door opens or closes: the old and new door code, run on 22 real
+  doors from a memory snapshot at 60 to 240 frames per second, had the doorway
+  wrong in 5,813 of 22,648 frames before and in none now. Going into cover with
+  the weapon raised near a wall now lowers it (read from the code, not run
+  offline). The owner confirmed both fixes in game. Neither has changed since.
+- Game Style (fades and Back from Mission Mode) and the Cheats button (highlight
+  and movement): the owner confirmed both in game, the Cheats button with this
+  exact game EXE; Game Style has not changed since.
+- Native renderer: the first-person draws now have their own object motion. Owner
+  screenshots of the renderer's debug views showed them tracked, and still when
+  nothing moves, on an NVIDIA RTX 4090 with DLSS (native anti-aliasing) and DLSS
+  frame generation.
+- Runtime update bridge tests cover the pinned DLLs, idempotence, corrupt
+  staging, unexpected filenames, rollback after a later file fails, and loading
+  the native plugin with matching runtime files. The bridge's checks match the
+  seven shipped runtime DLLs.
 
 RELEASE PACKAGE CHECKS
 The release process validates manifest hashes, ZIP integrity, all ten matching
 runtime components, legacy-updater compatibility copies, Rev 1 conversion tools,
 Surface terrain/Klobb/barrel assets and the in-game changelog version. Personal
 saves/settings are excluded. Only the four optional shareable Xenos shader
-cache files may be included under user/. Release SHA256SUMS-v142.txt identifies
-the installer download and in-game update ZIP.
+cache files may be included under user/. Release SHA256SUMS-v143.txt identifies
+the installer download and in-game update ZIP. This release adds the PD-menu
+MIT notice the game already refers to and the Data Core scientist clips, and
+changes the game EXE and the native renderer DLL; the other eight runtime files
+are identical to v142's.
 
 LIMITS
-Other GPUs, FSR/XeSS/frame-generation combinations, all bot part combinations,
-split-screen behavior, extended sessions and every mission have not been tested.
-Native Vulkan remains optional; Xenos stays the default. Shader compilation can
-still cause pauses or temporary missing effects. Prior desktop-flash and holster
-checks do not prove all crashes are eliminated. Physical controller operation
-of the optional bonus viewer still needs testing.
+Not checked in game: shots at DK Mode's enlarged arms and hands (checked with the
+game's own code only), DK Mode in multiplayer and cutscenes or with every
+character and weapon, thigh pistols in first person, the first-person body in
+every stance, outfit and weapon, the weapon menu in the Dark Ops buy menu, the
+screens of the Data Thief and the other gadgets with the new scaling, wheel
+scrolling beside a weapon on the ground or with paired weapons, switching out of
+the Locktopus with a controller, every door in every mission, the
+menus with an online profile signed in,
+the smear fix with both the upscaler and frame generation off, and the Data Core
+line in the other dub languages. Other GPUs, FSR, XeSS and other frame-generation
+combinations, low-memory GPUs (the renderer's motion tracking can use up to 320 MB
+of video memory with an upscaler or frame generation on), all multiplayer part
+combinations, split-screen behavior, extended sessions and every mission have not
+been tested. Native Vulkan remains optional; Xenos stays the default. Shader
+compilation can still cause pauses or temporary missing effects. Physical
+controller operation of the optional bonus viewer still needs testing.
 
 Rev 1 support means verified US Rev 1 disc data is converted to the supported
 TU3-compatible executable. It does not imply every disc region/revision works.
@@ -44,11 +90,18 @@ The original US disc without TU3 installs the earlier build, not these features.
 
 FINAL PACKAGE VERIFICATION
 All 12 installer verification checks passed, including original/Rev 1/regional
-ISO acceptance, Rev 1 rejection of external TU3/DLC, conversion tools, the v142
+ISO acceptance, Rev 1 rejection of external TU3/DLC, conversion tools, the v143
 changelog and all payload checksums. Fresh-cache Rev 1 and original-disc+TU3
-plans passed; cancellation left no published destination.
-The actual v140 updater installed the final v142 ZIP in an isolated test:
-366 archive files verified, 359 accepted directly, and all seven additional
-runtime DLLs installed by the compatibility bridge. All ten final binaries
-matched their hashes. Native plugin imports loaded, repeat migration made no
-changes, and test saves/settings/profiles/cache contents were preserved.
+plans passed; cancellation left no published destination; the cache-path test
+covered selection, retail exclusion, size accounting and both install paths.
+A full clean Rev 1 installation from the existing clean extraction verified all
+568 selected payload files, the ten runtime components against the release
+build, the seven bridge copies, the normalized TU3 executable, the updater
+digest, the four shareable shader files, and settings with development unlocks
+and debugging off (no personal data).
+The published v142 updater installed the v143 ZIP over a real v142 installation
+in an isolated test: every plan file was verified, all ten runtime files became
+v143 files, personal files were kept, and the startup bridge changed nothing.
+The earlier v140 updater also installed it (seven runtime files through the
+bridge). Native plugin imports loaded in both. No game or UI was launched and no
+gameplay was tested in these checks.

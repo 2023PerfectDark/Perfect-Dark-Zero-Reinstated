@@ -33,6 +33,8 @@
 #include "runtime_update_bridge.h"
 #include "cheat_progress.h"
 #include "dance_reward_progress.h"
+#include "self_shot_reward.h"
+#include "dk_mode_reward.h"
 #include "debug_position.h"
 #include "cheat_unlock_audio.h"
 #include <rex/ui/keybinds.h>
@@ -151,12 +153,23 @@ public:
                     backend);
       }
     }
+    // Object motion keeps the vertices of every scene draw that writes depth,
+    // each in a power-of-two region of at least 64 (native object_motion.cpp).
+    // The first-person hands and gun are drawn last, so a full frame skips them
+    // first and they fall back to camera motion: with a changed view model FOV
+    // they looked soft and ghosted (29 Nov 2026). Before the renderer starts;
+    // a value the user set is kept. 8M entries: 320 MB.
+    if (rex::cvar::GetFlagSource("native_scene_object_motion_vertices") == rex::cvar::Source::kDefault &&
+        rex::cvar::SetFlagByName("native_scene_object_motion_vertices", "8388608"))
+      REXLOG_INFO("Object motion: 8388608 vertices per frame, so the first-person hands and gun (drawn last) fit");
   }
 
   // void OnLoadXexImage(std::string& xex_image) override {}
   void OnPostLoadXexImage() override
   {
     pdz_dance::Register();
+    pdz_self_shot::Register();
+    pdz_dk_mode::Register();
     pdz::engine::Initialize();
     game_patches::ApplyEnabledPatches();
   }
@@ -290,6 +303,8 @@ public:
     pdz_mp::Configure(paths.user_data_root);
     pdz_cheats::progress.Configure(paths.user_data_root);
     pdz_dance::reward_progress.Configure(paths.user_data_root);
+    pdz_self_shot::reward_progress.Configure(paths.user_data_root);
+    pdz_dk_mode::reward_progress.Configure(paths.user_data_root);
     pdz_custom::Configure(paths.user_data_root);
     pdz_position::Configure(paths.user_data_root);
     pdz_progression::career.Configure(paths.user_data_root);

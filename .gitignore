@@ -9,4 +9,6 @@ rexglue/*
 tools/
 !reinstated-tu3/tools/
 !reinstated-tu3/tools/**
+!reinstated-tu3/compatibility-v16/sdk/tools/
+!reinstated-tu3/compatibility-v16/sdk/tools/**
 *.log

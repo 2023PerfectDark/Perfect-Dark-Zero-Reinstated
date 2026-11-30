@@ -9,6 +9,9 @@
 #include "mousehook.h"
 #include "surface_runtime.h"
 #include "campaign_gore.h"
+#include "first_person_body.h"
+#include "mission0_scientist.h"
+#include "dk_mode.h"
 #include <bit>
 #include <cmath>
 #include <cstring>
@@ -23,7 +26,12 @@ struct Attachment {
   uint32_t object{}, owner{}, weapon{}, model{};
   uint32_t instance{}; // Owned scenegraph, not merely an address/vtable match.
   bool shown{};
+  // Native "inherit the owner's first-person culling" byte (object+966) as
+  // construction left it; restored whenever the first-person body is off.
+  uint8_t first_person_cull{1};
 };
+// Thigh posts hold one-handed weapons (pistols): right and left thigh.
+constexpr bool ThighPost(size_t post) { return post == 2 || post == 3; }
 // Parent-owned resident copies. Switching/dropping only changes visibility;
 // the native parent teardown destroys them after it stops using the children.
 std::array<Attachment, 13> attachments{};
@@ -300,6 +308,7 @@ void Create(PPCContext& ctx, uint8_t* base, size_t index, size_t post, uint32_t 
   sub_825982E0(call, base);
   attachments[index] = {object, player, weapon.object, weapon.model, REX_LOAD_U32(object+72)};
   if (!Valid(base,attachments[index])) { attachments[index]={}; return; }
+  attachments[index].first_person_cull = REX_LOAD_U8(object + 966);
   if (!Readable(REX_LOAD_U32(object+72),512)) {
     Remove(ctx,base,attachments[index]);
     return;
@@ -361,6 +370,14 @@ void Update(PPCContext& ctx, uint8_t* base) {
     REX_STORE_U32(slot.object + 876, joint);
     for (size_t k = 0; k < matrix.size(); ++k)
       StoreFloat(base, slot.object + 896 + k * 4, matrix[k]);
+    // Costume attachments inherit Joanna's first-person culling (+966, see
+    // the intro prop). With the first-person body on, thigh pistols stay
+    // visible to her own camera; they follow the hip joints, which that view
+    // never moves. Back weapons keep the native culling (the upper body there
+    // moves for crouch clearance and the body offsets).
+    if (ThighPost(post))
+      REX_STORE_U8(slot.object + 966,
+                   REXCVAR_GET(pdz_first_person_body) ? 0 : slot.first_person_cull);
     auto call = ctx; call.r3.u64 = slot.object;
     sub_825985C0(call, base);
     slot.shown = true;
@@ -383,8 +400,10 @@ void pdz_surface::RefreshIntroProp(PPCContext& ctx,uint8_t* base) {
 }
 
 REX_EXTERN(__imp__sub_8251B718);
-// Earlier visibility-only prototype. No bone/palette edits: third-person
-// anatomy and shadows retain native transforms. Kept opt-in at user request.
+// Opt-in first-person body. Visibility only here: the shared body model is
+// revealed to its own first-person camera. Its third-person arms and torso
+// clearance are handled per draw in first_person_body.cpp; the simulation pose,
+// shadows, native cover and the third-person camera keep native transforms.
 REX_EXTERN(__imp__sub_825A8688);
 REX_EXTERN(__imp__sub_824118D0);
 REX_HOOK_RAW(sub_824118D0) {
@@ -406,6 +425,8 @@ REX_HOOK_RAW(sub_825A8688) {
   const auto player=ctx.r3.u32;
   __imp__sub_825A8688(ctx,base);
   pdz_challenge::Tick(ctx,base,player);
+  // Decide this buffer's first-person reveal afresh every visibility pass.
+  pdz_fp_body::BeginVisibility(base,player);
   if (!pdz_input::Supported() ||
       (!REXCVAR_GET(pdz_first_person_body) && !pdz_surface::EndingCameraActive() &&
        !pdz_surface::IntroCameraActive())) return;
@@ -456,7 +477,13 @@ REX_HOOK_RAW(sub_825A8688) {
     const uint64_t at=0x82D73900ull+uint64_t((model-0x82E75160)/512)*8;
     if(at>0xFFFFFFFFull || !Readable(uint32_t(at),4))continue;
     const auto address=uint32_t(at);
-    REX_STORE_U32(address,REX_LOAD_U32(address)|(1u<<(frame*8+index)));
+    const auto bit=1u<<(frame*8+index),previous=REX_LOAD_U32(address);
+    REX_STORE_U32(address,previous|bit);
+    // Native visibility hid the body from its own camera. RecordReveal keeps it
+    // only for a real first-person view (no camera offset, no Infection or
+    // whole-byte hide); only that view's colour draws hide the third-person arms.
+    if(offset==72u && !cinematic && !(previous&bit))
+      pdz_fp_body::RecordReveal(base,player,model,index,frame);
   }
 }
 
@@ -464,6 +491,7 @@ REX_HOOK_RAW(sub_825A8688) {
 #include "nightclub_population.h"
 #include "death_voice.h"
 REX_HOOK_RAW(sub_8251B718) {
+  pdz_fp_body::Tick();
   pdz_surface::Tick(ctx, base);
   __imp__sub_8251B718(ctx, base);
   pdz_mission_clock::Tick(base);
@@ -473,6 +501,8 @@ REX_HOOK_RAW(sub_8251B718) {
   pdz_coop::Tick(ctx,base);
   pdz_population::Tick(ctx,base);
   pdz_death_voice::Tick(ctx,base);
+  pdz_mission0::Tick(ctx,base);
+  pdz_dk_mode::Tick();
   pdz_bayonet::Tick(ctx,base);
 }
 

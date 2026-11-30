@@ -44,7 +44,7 @@ REXCVAR_DEFINE_BOOL(pdz_all_weapon_ads, false, "Gameplay", "Experimental: native
 REXCVAR_DEFINE_BOOL(pdz_cutscene_60fps, false, "Gameplay", "Cap scripted/locked cameras and front-end to 60 FPS; normal gameplay remains unrestricted");
 REXCVAR_DEFINE_BOOL(pdz_physics_timing_fix, true, "Gameplay", "Keep physics solver steps aligned with collider updates above 60 FPS");
 REXCVAR_DEFINE_BOOL(pdz_visible_holsters, true, "Gameplay", "Show stowed weapons on Joanna's back and thighs in solo campaign");
-REXCVAR_DEFINE_BOOL(pdz_first_person_body, false, "Gameplay", "Experimental body visibility; may flicker and overlap first-person arms");
+REXCVAR_DEFINE_BOOL(pdz_first_person_body, true, "Gameplay", "Show your body in first person; its third-person arms are hidden in that view only");
 REXCVAR_DEFINE_INT32(pdz_campaign_rules, 0, "Gameplay", "Campaign rules: 0 Original, 1 Modern, 2 Classic").range(0, 2);
 REXCVAR_DEFINE_BOOL(pdz_training_ammo_refill, false, "Gameplay", "Cheat: enable DataCore's timed pistol ammo refill to 99");
 REXCVAR_DEFINE_BOOL(pdz_campaign_no_spread, false, "Gameplay", "Legacy compatibility setting; spread now follows game style");
@@ -82,6 +82,31 @@ REXCVAR_DEFINE_BOOL(pdz_tp_binoculars_fp, false, "Gameplay",
                     "instead of like scopes (pdz_tp_zoom_mode)")
     .lifecycle(rex::cvar::Lifecycle::kHotReload);
 
+REXCVAR_DEFINE_DOUBLE(pdz_tp_fov, 0.0, "Gameplay",
+                      "Third-person camera field of view (40-120); 0 = same as the "
+                      "first-person field of view (pdz_fov)")
+    .range(0.0, 120.0)
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
+
+// First-person view model (hands and held weapon), view_model.cpp.
+REXCVAR_DEFINE_DOUBLE(pdz_vm_fov, 0.0, "Gameplay",
+                      "First-person view model (hands and weapon) field of view (40-120); "
+                      "0 = same as the main field of view")
+    .range(0.0, 120.0)
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
+REXCVAR_DEFINE_DOUBLE(pdz_vm_offset_x, 0.0, "Gameplay",
+                      "First-person view model position: centimetres right (negative: left)")
+    .range(-15.0, 15.0)
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
+REXCVAR_DEFINE_DOUBLE(pdz_vm_offset_y, 0.0, "Gameplay",
+                      "First-person view model position: centimetres up (negative: down)")
+    .range(-15.0, 15.0)
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
+REXCVAR_DEFINE_DOUBLE(pdz_vm_offset_z, 0.0, "Gameplay",
+                      "First-person view model position: centimetres forward (negative: back)")
+    .range(-15.0, 15.0)
+    .lifecycle(rex::cvar::Lifecycle::kHotReload);
+
 REXCVAR_DEFINE_DOUBLE(pdz_ui_scale, 1.0, "Interface", "PD menu size") .range(0.65, 1.4);
 REXCVAR_DEFINE_DOUBLE(pdz_ui_width, 1.0, "Interface", "PD menu option column width") .range(0.85, 1.4);
 
@@ -89,6 +114,8 @@ REXCVAR_DEFINE_BOOL(pdz_hide_hud, false, "Interface", "Hide gameplay HUD for scr
 REXCVAR_DEFINE_BOOL(pdz_invisibility, false, "Cheats", "Keep the local player cloaked");
 
 REXCVAR_DEFINE_BOOL(pdz_invincibility, false, "Cheats", "Prevent local player health loss");
+REXCVAR_DEFINE_BOOL(pdz_dk_mode, false, "Cheats",
+    "DK Mode: every character with a big head, long arms and a large gun (unlocked by the DK Mode achievement)");
 
 REXCVAR_DEFINE_BOOL(pdz_custom_mode, false, "Challenges", "Perfect Dark Zero custom mission mode");
 REXCVAR_DEFINE_BOOL(pdz_manual_reload, false, "Challenges", "Require the reload button when the magazine is empty");

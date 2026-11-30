@@ -162,7 +162,6 @@ uint32_t untracked_checks = 0;
 bool gameplay_camera = true, gameplay_known = false, pending_control_reset = false;
 std::array<double, 3> previous_eye{};
 uint64_t previous_eye_frame = 0;
-
 uint8_t* Access(uint32_t address, uint32_t bytes, bool write = false) {
   if (!memory || !address || !bytes || uint64_t(address) + bytes > 0x100000000ull) return nullptr;
   const auto access = memory->QueryRangeAccess(address, bytes);
@@ -391,6 +390,12 @@ bool Queue(uint32_t device_address, ScenePoint point, uint64_t source_hash,
     if (frame_time_fresh.exchange(false, std::memory_order_acq_rel))
       marker.delta_time = std::bit_cast<float>(frame_time_bits.load(std::memory_order_relaxed));
     if (!std::isfinite(marker.delta_time) || marker.delta_time < 0 || marker.delta_time > 1) marker.delta_time = 0;
+    // First-person pixels always keep camera-locked motion, the view model
+    // with its own field of view included. The SDK's object motion never
+    // tracks the first-person draws: its debug view (native_scene_debug 5)
+    // showed the world green and the hands and gun dark (29 Nov 2026), so
+    // switching them to object motion (locked distance 0) left them with the
+    // camera's motion, wrong for a gun that turns with the view.
     marker.locked_distance = float(REXCVAR_GET(pdz_engine_scene_locked_distance));
     marker.meters_per_unit = kMetersPerUnit;
     if (REXCVAR_GET(pdz_engine_scene_auto_opaque)) marker.flags |= kSceneAutoOpaque;

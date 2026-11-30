@@ -20,6 +20,19 @@ def definition(source, marker, semicolon=False):
     return source[start:end] + "\n"
 
 source = (project / "src/nightclub_population.cpp").read_text()
+# Original play style: the added guards and their pending (later) spawns stop,
+# and with them the stair and parking guards, which are built from copies. The
+# dancing crowd keeps its own count. (Modern and Classic are unchanged.)
+assert '#include "game_cvars.h"' in source
+assert 'bool OriginalStyle(){return REXCVAR_GET(pdz_campaign_rules)==0;}' in source
+assert 'return CopiesForStyle(OriginalStyle(),body>=79&&body<=82,PopulationCopies(p,body));' in source
+assert 'a.guard_quota.Initialize(Read(base,a.setup+4),ExtraCopies(base,a),a.copies);' in source
+assert 'if(a.copies>=ExtraCopies(base,a))continue;' in source
+assert 'style_reported=false;' in source[source.index('void LevelEnded() {'):source.index('void Tick(')]
+policy = (project / "src/nightclub_spawn_policy.h").read_text()
+assert 'return original_style && !guest ? 0u : copies;' in policy
+assert 'if(!a.clone||LeaveMember(a.address)||DoorMember(a.address)' in (project / "src/door_guards.inl").read_text()
+assert '!a.clone||!SocialGuard(base,a.address)' in (project / "src/leave_encounter.inl").read_text()
 (out / "spawn_runtime_types.inc").write_text("\n".join(
     definition(source, marker, True) for marker in
     ("struct Actor {", "struct Observer {", "struct AuthoredFloorAnchor {", "struct Probe {")))

@@ -1,3 +1,28 @@
+Perfect Dark Zero Reinstated 2.2 - v143 (November 30, 2026)
+
+First-person body: Joanna's own body is now visible in first person (on by default, Extended Options > Field of view > Camera and character). It shows one pair of arms, follows your stance, and keeps the native full body in cover, third person, rolls, cutscenes and shadows. Sliders set the camera distance and the one-handed and two-handed body offsets. Thigh-holstered pistols show in first person too. Turn the option off for the native view.
+
+Field of view tab: field of view, a separate third-person field of view, camera and character settings, and the view model are together on one tab. Double-click any slider to return it to its default. The first-person camera now stays with Joanna's body while she climbs over obstacles.
+
+View model: the hands and weapon have their own field of view and right, up and forward offsets. They update live on the paused screen. Fixed: at any view model field of view other than the main one, the game's own motion blur smeared the hands and weapon outward from the screen centre, even standing still. Gadget screens such as the Locktopus' rings and lights follow the view model field of view with the gadget. The native renderer also tracks their motion for upscaling and frame generation. With an upscaler or frame generation on, the renderer reserves up to 320 MB of video memory for motion tracking (native_scene_object_motion_vertices in hardware.toml lowers it).
+
+New cheats and achievements: DK Mode draws every character with a big head, long arms and a large weapon (bullet hit areas grow with them); unlock it by missing three headshots while aiming at maximum zoom. Shooting yourself in the leg while the first-person body shows earns "Intrusive Thoughts Wins Again" and unlocks Invisibility. Invincibility still comes from the Nightclub dance floor.
+
+Data Core: when the lift leaves the last living scientists behind, one of them now shouts after Joanna, in the installed dub language.
+
+Nightclub (Mission 1): in the Original play style the mod no longer adds enemies or spawns more of them later. The dancing crowd keeps its own count. Modern and Classic keep their added guards.
+
+Weapon menu: when you carry more weapons than its four slots hold (Ignore weapon size, Cheats), the menu now shows the whole list while you scroll and highlights the weapon you switch to. Before, it stayed on the last weapon you picked up.
+
+Mouse wheel: with the wheel bound to the weapon switch, scrolling goes through your weapons both ways while you are switching, without running the wheel's other binding or picking up a weapon from the ground. Switching weapons also puts the Locktopus away and takes out the weapon you chose.
+
+Fixed: the room behind an opening door could flicker to sky and smear until the door finished opening. After walking up to a wall with your weapon raised and going into cover there, you could not fire.
+
+Menus: Back from Mission Mode returns to Game Style, which now fades like the other screens. The Cheats button moves and lights up like the others, and its panel describes Cheats.
+
+Existing players can use Check for Updates; settings, saves, key bindings and earned progress are preserved.
+
+
 Perfect Dark Zero Reinstated 2.2 - v142 (November 28, 2026)
 
 Updated to the recomp 2.2 runtime. Native Vulkan now offers FSR, XeSS, DLSS and frame-generation controls. Xenos remains the default renderer; the optional completed-playthrough shader cache is for Xenos. Native builds a separate cache. Upscaling and frame generation depend on your GPU and selected renderer; frame generation is off by default.

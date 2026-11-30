@@ -100,7 +100,13 @@ void main() {
   if (!(abs(at_sample.w) > 1e-20) || !(previous_clip.w > 1e-20)) discard;
   float depth = c.depth.z + clamp(at_sample.z / at_sample.w, 0.0, 1.0) * (c.depth.w - c.depth.z);
   float stored = texelFetch(scene_depth, ivec2(gl_FragCoord.xy), 0).r;
-  if (!(abs(depth - stored) <= 1e-6 + 1e-4 * abs(stored))) discard;
+  // A draw squeezed into a depth band in front of the scene (a first-person
+  // view model) is the visible surface wherever the stored depth lies in its
+  // band; its own fragments need not reproduce the stored value exactly.
+  float band_min = min(c.depth.z, c.depth.w), band_max = max(c.depth.z, c.depth.w);
+  if (band_max - band_min < 0.01) {
+    if (!(stored >= band_min - 1e-4 && stored <= band_max + 1e-4)) discard;
+  } else if (!(abs(depth - stored) <= 1e-6 + 1e-4 * abs(stored))) discard;
   vec2 ndc = previous_clip.xy / previous_clip.w - c.jitter.zw;
   float previous_depth =
       c.depth.x + clamp(previous_clip.z / previous_clip.w, 0.0, 1.0) * (c.depth.y - c.depth.x);

@@ -17,6 +17,8 @@
 
 #include "../game_constants.h"
 #include "../game_cvars.h"
+#include "../game_patches.h"
+#include "../climb_camera.h"
 #include "third_person.h"
 #include "../surface_runtime.h"
 #include "../mousehook.h"
@@ -69,11 +71,13 @@ namespace
   constexpr uint32_t kEyePosition = 188;
   constexpr double kLookDistance = 1000.0;
 
-  // Zoom is detected from the FOV: enter as soon as it drops, leave only once
-  // it is fully back; the gap keeps the camera from flapping at a threshold.
-  constexpr float kBaseFov = 58.0f;
-  constexpr float kZoomEnterFov = kBaseFov - 1.0f;
-  constexpr float kZoomExitFov = kBaseFov - 0.3f;
+  // Zoom is detected from the FOV: enter as soon as it drops below the FOV
+  // scale the previous update multiplied by its zoom (pdz_fov, or pdz_tp_fov
+  // in third person; originally 58), leave only once it is fully back; the gap
+  // keeps the camera from flapping at a threshold.
+  constexpr uint32_t kFovScaleAddress = 0x820EAF40;  // game_patches.cpp
+  constexpr float kZoomEnter = 1.0f, kZoomExit = 0.3f;
+  float g_fov_scale = 58.0f;
   bool g_zoomed = false;
 
   // pdz_tp_zoom_mode values.
@@ -249,7 +253,7 @@ REX_HOOK_RAW(sub_82214C48)
   const float fov = LoadBeFloat(base, mode + kFov);
   if (is_player && fov > 0.0f)
   {
-    g_zoomed = g_zoomed ? fov < kZoomExitFov : fov < kZoomEnterFov;
+    g_zoomed = g_zoomed ? fov < g_fov_scale - kZoomExit : fov < g_fov_scale - kZoomEnter;
   }
   // A zoom that starts with the binoculars counts as a binocular zoom until it
   // ends.
@@ -306,7 +310,20 @@ REX_HOOK_RAW(sub_82214C48)
     g_fraction_valid = false;
   }
   g_collision_mode = offset_written ? mode : 0;
+  // Third-person FOV (pdz_tp_fov; under 40 = the first-person FOV). This update
+  // stores the guest FOV scale times the zoom in mode+112, so the scale holds
+  // the third-person value for this call only: every other camera, zoom in
+  // first person included, keeps pdz_fov.
+  const double tp_fov = REXCVAR_GET(pdz_tp_fov);
+  const bool fov_override = offset_written && tp_fov >= 40.0 && tp_fov <= 120.0 &&
+                            game_patches::OverrideFov(static_cast<float>(tp_fov));
+  if (is_player)
+  {
+    const float scale = LoadBeFloat(base, kFovScaleAddress);
+    if (std::isfinite(scale) && scale > 0.0f) g_fov_scale = scale;
+  }
   __imp__sub_82214C48(ctx, base);
+  if (fov_override) game_patches::RestoreFov();
   g_collision_mode = 0;
 
   // Native mode 0 rebuilds its look point and up vector (+52) every update.
@@ -386,6 +403,15 @@ REX_HOOK_RAW(sub_82214C48)
           StoreBeFloat(base,mode+52+i*4,up[i]);
         }
     }
+    // First-person body: during an obstacle climb the camera follows Joanna's
+    // head, so it stays with her animated body (climb_camera.cpp). Unlike the
+    // motions above it does not need the crosshair, which a climb may hide.
+    const bool own_view=!offset_written&&!pdz_surface::IntroCameraActive()&&
+      !pdz_surface::EndingCameraActive()&&
+      std::abs(LoadBeFloat(base,mode+kOffset))<.01f&&
+      std::abs(LoadBeFloat(base,mode+kOffset+4))<.01f&&
+      std::abs(LoadBeFloat(base,mode+kOffset+8))<.01f;
+    pdz_climb_camera::Apply(base,mode,target,camera_dt,own_view);
   }
 
   // While the binoculars hold a lock, they keep the target on the line through
@@ -520,3 +546,7 @@ namespace third_person
 } // namespace third_person
 
 uint32_t third_person::PlayerCameraMode(){return g_player_mode.load(std::memory_order_relaxed);}
+bool third_person::GadgetActive(){
+  return SteadyMs()-g_data_thief_active_ms.load(std::memory_order_relaxed)<kGadgetHold.count()||
+         BinocularsActive();
+}

@@ -1,5 +1,5 @@
-Perfect Dark Zero Reinstated 2.2 - v142
-November 28, 2026
+Perfect Dark Zero Reinstated 2.2 - v143
+November 30, 2026
 
 GET STARTED
 Extract the download ZIP and open PDZ Setup.exe. Its support files are embedded.
@@ -26,27 +26,50 @@ earlier original-disc build). No CMD launcher is needed. Settings and saves
 remain in the installed game folder.
 
 EXISTING PLAYERS
-Use Check for Updates in the game. The v142 update includes matching 2.2 runtime
+Use Check for Updates in the game. The v143 update includes matching 2.2 runtime
 files and a compatibility path for older updater versions. Settings, saves,
 key bindings and earned progress are preserved. Do not mix DLLs from different
 recomp releases. If reinstalling, keep your existing game folder as a backup.
 
 NEW IN THIS RELEASE
-- Recomp 2.2 integration, with optional Native Vulkan upscaling and frame
-  generation. Xenos remains the default; frame generation is off by default.
-- Multiplayer bot random heads/bodies now reach the actual spawned models.
-  Head and body choices are independent and saved to the profile folder.
-  Native bot configuration IDs remain stable when roster positions change.
-  Labels fit their PDZ button frames and return after selection feedback.
-- Nightclub dance Easter egg: while unarmed on the dance floor before the alarm,
-  Joanna's view gently rocks in a figure eight, including when standing still.
-  Remain still for ten seconds to earn "She too surrendered to the music" and
-  unlock Invincibility on any difficulty/play style. The cheat stays off until
-  selected. Completing the mission shows the cheat reward with the original
-  unlock sound. Achievement notifications use the requested Xbox-style design.
-- Recent visible-holster safeguards, focus/input fixes, Nightclub placement and
-  reinforcement changes, suppressed-shot crowd reactions, and Modern-style
-  health/checkpoint changes are included.
+- First-person body, on by default: Joanna's own body is visible in first person,
+  with one pair of arms. Extended Options > Field of view > Camera and character
+  has its camera distance and one-handed/two-handed offsets, thigh-holstered
+  pistols, and the off switch. Native cover, third person, rolls, cutscenes,
+  shadows and other cameras keep the native full body.
+- Field of view tab: field of view, third-person field of view, camera and
+  character settings, and view model settings together. Double-click a slider
+  to return it to its default. The first-person camera stays with Joanna's body
+  while she climbs over obstacles.
+- View model: hands and weapon have their own field of view and right/up/forward
+  offsets, updated live on the paused screen. Fixed: at a changed view model
+  field of view the game's own motion blur smeared the hands and weapon outward
+  from the screen centre, even standing still. The native renderer tracks their
+  motion for upscaling and frame generation. Gadget screens (the Locktopus'
+  rings and lights) stay on the gadget.
+- DK Mode cheat: big heads, long arms and large weapons for every character, with
+  bullet hit areas that grow with them. Unlock it by missing three headshots
+  while aiming at maximum zoom.
+- Achievement "Intrusive Thoughts Wins Again": shoot yourself in the leg while
+  the first-person body shows, and unlock Invisibility.
+- Data Core: the last scientists shout after Joanna when the lift leaves them
+  behind, in the installed dub language.
+- Nightclub (Mission 1), Original play style: no added enemies and no later
+  spawns from the mod. The dancing crowd keeps its own count. Modern and Classic
+  keep their added guards.
+- Weapon menu: with Ignore weapon size on (Cheats), the menu shows the whole
+  list while you scroll and highlights the weapon you switch to, also past its
+  four slots. Before, it stayed on the last weapon picked up.
+- Mouse wheel: bound to the weapon switch, it scrolls through your weapons both
+  ways while you are switching, without running its other binding. Switching
+  weapons also puts the Locktopus away.
+- Fixed: the room behind an opening door flickering to sky, and not being able to
+  fire after going into cover with the weapon raised near a wall.
+- Menus: Back from Mission Mode returns to Game Style, which now fades like the
+  other screens. The Cheats button moves and lights up like the others.
+- With an upscaler or frame generation on, the native renderer reserves up to
+  320 MB of video memory for motion tracking; native_scene_object_motion_vertices
+  in settings/hardware.toml lowers it.
 Full release history is available under Check for Updates > Changelogs.
 
 GRAPHICS AND SHADERS

@@ -22,6 +22,8 @@ inline std::string_view HelpFor(std::string_view label){
     {"Invincibility","Prevent normal damage from reducing the local player's health. Does not revive a dead player or prevent scripted mission failure."},
     {"Hide HUD","Hide the gameplay HUD for clean screenshots. Pause menus remain available so you can turn it back on."},
     {"Invisibility","Keep the local player in the game's native cloaked state. Turn off to restore normal visibility. Does not change other characters."},
+    {"DK Mode","Draw every character with a big head, long arms and a large gun. Other characters' bullet hit areas grow with them, so the big head is where a headshot lands. Aim, AI and your own first-person gun and hit areas stay as they are."},
+    {"Motion debug view","Shows the renderer's motion data instead of the picture, to find the view model blur. Own motion: green where a pixel moves with its own object. History: red where nothing from the last frame could be reused. Set it back to Off before saving settings."},
     {"Direct mouse look","Use direct mouse camera control for aiming."},
     {"Sensitivity","Adjust how far the camera turns for each mouse movement."},
     {"Invert X","Reverse horizontal mouse movement."},
@@ -30,8 +32,16 @@ inline std::string_view HelpFor(std::string_view label){
     {"Mouse wheel aim zoom","Use the mouse wheel to adjust aiming zoom."},
     {"Aim trigger pressure","Set how strongly mouse aiming presses the virtual trigger."},
     {"Field of view","Show more or less of the world. Higher values widen the view. Updates the view while paused."},
+    {"Third-person field of view","Field of view while the third-person camera is on. Same (the far left) keeps the first-person field of view. Scopes and binoculars still zoom from it."},
+    {"View model field of view","Field of view for your first-person hands and weapon only. Higher values make them look smaller, lower values larger. Same (the far left) draws them with the main field of view. Updates the view while paused."},
+    {"View model right (cm)","Moves your first-person hands and weapon right on screen; negative values move them left. Updates the view while paused."},
+    {"View model up (cm)","Moves your first-person hands and weapon up on screen; negative values move them down. Updates the view while paused."},
+    {"View model forward (cm)","Moves your first-person hands and weapon away from the camera; negative values bring them closer. Updates the view while paused."},
     {"Menu / scripted camera cap (60 FPS)","Fallback 60 FPS cap for menus and scripted or locked cameras. Normal gameplay is unaffected. Cutscenes using the active high-FPS timing fix bypass this cap."},
     {"First-person body","Show your character's body when looking down in first person."},
+    {"Body camera distance (cm)","Moves Joanna's upper body forward so the first-person camera sits further back and more of her chest shows when looking down; lower values move it back. Her hips and legs stay in place and the camera itself does not move."},
+    {"Body offset, one-handed (cm)","Added to the body camera distance while holding a one-handed weapon or no weapon."},
+    {"Body offset, two-handed (cm)","Added to the body camera distance while holding a two-handed weapon."},
     {"Visible holstered weapons","Show carried weapons attached to the character."},
     {"Third-person camera","View the player from behind instead of through their eyes."},
     {"Texture filtering","Keep distant and angled textures sharper. Higher filtering can increase GPU cost."},
@@ -70,7 +80,7 @@ inline std::string_view ImpactFor(std::string_view label){
   if(label=="Graphics preset")return "High and Ultra increase GPU and VRAM demand. Expect lower FPS than Low or Medium when GPU-limited.";
   if(label=="Native 2x anti-aliasing")return "Moderate GPU and memory cost. May lower FPS.";
   if(label=="Texture filtering")return "Low to moderate GPU cost. Higher filtering may lower FPS.";
-  if(label=="Field of view"||label=="Third-person camera")return "A wider view can draw more objects and lower FPS.";
+  if(label=="Field of view"||label=="Third-person camera"||label=="Third-person field of view")return "A wider view can draw more objects and lower FPS.";
   if(label=="First-person body"||label=="Visible holstered weapons")return "Additional character geometry can lower FPS.";
   if(label=="Sniper headshot gore"||label=="Gore lifetime (minutes)")return "More effects and retained decals increase memory and rendering cost. FPS may drop.";
   if(label=="Menu / scripted camera cap (60 FPS)")return "Limits presentation only in menus and eligible scripted cameras. Does not enable or disable physics timing fixes.";

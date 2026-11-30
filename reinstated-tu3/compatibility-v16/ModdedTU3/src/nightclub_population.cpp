@@ -2,6 +2,8 @@
 #include "nightclub_population.h"
 #include "nightclub_dance.h"
 #include "nightclub_dance_area.h"
+#include "self_shot.h"
+#include "dk_mode.h"
 #include <rex/system/achievements.h>
 #include "leave_encounter.h"
 #include <mutex>
@@ -14,6 +16,7 @@
 #include "cutscene_timing.h"
 #include "mousehook.h"
 #include "nightclub_suspicion.h"
+#include "game_cvars.h"
 #include "utils.h"
 #include <SDL3/SDL.h>
 #include <map>
@@ -91,12 +94,16 @@ unsigned PopulationCopies(Point authored,uint32_t body) {
   }))return 1;
   return 2;
 }
+// Campaign rules 0: the Original play style (Modern 1, Classic 2 keep the
+// added guards and their pending spawns).
+bool OriginalStyle(){return REXCVAR_GET(pdz_campaign_rules)==0;}
+bool style_reported=false;
 unsigned ExtraCopies(uint8_t* base,const Actor& a) {
   const Point p{std::bit_cast<float>(REX_LOAD_U32(a.setup+4)),
     std::bit_cast<float>(REX_LOAD_U32(a.setup+8)),
     std::bit_cast<float>(REX_LOAD_U32(a.setup+12))};
   const auto body=REX_LOAD_U32(a.address+5280);
-  return PopulationCopies(p,body);
+  return CopiesForStyle(OriginalStyle(),body>=79&&body<=82,PopulationCopies(p,body));
 }
 auto next_tick=std::chrono::steady_clock::time_point{};
 bool Readable(uint32_t p,uint32_t length) {
@@ -504,7 +511,7 @@ void LevelEnded() {
   diagnostic={};
   suspicion.clear();social_last={};reply_pending=false;StopReply();
   for(auto p:allocations)rex::Runtime::instance()->memory()->SystemHeapFree(p);
-  allocations.clear();next_tick={};spawning=false;placement_fault=false;
+  allocations.clear();next_tick={};spawning=false;placement_fault=false;style_reported=false;
   source_cursor=floor_cursor=interior_cursor=0;interior_floors.clear();authored_floor_anchors.clear();observers.clear();
   guard_traversal.Reset();
   collision_cursor=0;next_collision_audit={};
@@ -537,6 +544,10 @@ void Tick(PPCContext& ctx,uint8_t* base) {
   DoorTick(ctx,base);
   const auto now=std::chrono::steady_clock::now();if(now<next_tick)return;
   next_tick=now+std::chrono::milliseconds(50);
+  if(!style_reported){
+    style_reported=true;
+    if(OriginalStyle())REXLOG_INFO("Nightclub population: Original play style, no added enemies or pending guards; the crowd keeps its own count");
+  }
   if(!Tu3CrowdHasModelBudget(base))return;
   RememberFloors(ctx,base);
   std::vector<Point> occupied{Read(base,player+48)};

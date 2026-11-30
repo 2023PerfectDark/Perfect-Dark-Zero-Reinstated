@@ -1,5 +1,5 @@
 {
-  "version": "Perfect Dark Zero: Reinstated v142 Release - 2026-11-28 (TU3 base 2.2)",
+  "version": "Perfect Dark Zero: Reinstated v143 Release - 2026-11-30 (TU3 base 2.2)",
   "files": [
     {
       "source": "payload/retail/perfectdarkzerorecomp.exe",
@@ -26,8 +26,8 @@
       "source": "payload/tu3/PDZReinstatedTU3.exe",
       "destination": "PDZReinstatedTU3.exe",
       "group": "tu3",
-      "size": 68008960,
-      "sha256": "51d65ce94eebf155bd1f8ad9cef78a638259e921c108dac2811cd1aebb55c8ea"
+      "size": 68300288,
+      "sha256": "02ac9ba99537e8c050a78e9daef1e8544486219290d8553e4d1966641429ad7a"
     },
     {
       "source": "payload/tu3/rexruntime.dll",
@@ -3323,8 +3323,8 @@
       "source": "payload/common/mod_assets/updater/changelog.txt",
       "destination": "mod_assets/updater/changelog.txt",
       "group": "common",
-      "size": 5761,
-      "sha256": "eb7b4a35a7aeb2154fcf1cddcf11511a0fa5c0006335616fd29ad4b74ff40c98"
+      "size": 9012,
+      "sha256": "8d7fd64343995478955d52899648f61c0f0ffa511c7948e8421bdbb71d9233f5"
     },
     {
       "source": "payload/common/mod_assets/updater/update.ps1",
@@ -7902,14 +7902,14 @@
       "destination": "mod_assets/updater/source.json",
       "group": "common",
       "size": 296,
-      "sha256": "4e5678ed53e4fe55143c05f86a71ae6390bc35e8ecb4d6be728f9a20505dc839"
+      "sha256": "41d4c141e6480c844c9d9dc6220a8a9c5ec84609322aab55dd4328219d2e9629"
     },
     {
       "source": "payload/tu3/rexgpu-native.dll",
       "destination": "rexgpu-native.dll",
       "group": "tu3",
-      "size": 6134784,
-      "sha256": "2fdc0d9314a28e3d1a88bf762a8693ee4238fee8a71418b2ee1b6e54da2bf350"
+      "size": 6135296,
+      "sha256": "5f351cbb6f3b339ae07ba2e5be5c622e438113ffbfbce09638f4ceb0f3a656de"
     },
     {
       "source": "payload/tu3/amd_fidelityfx_loader_vk.dll",
@@ -7957,8 +7957,8 @@
       "source": "payload/tu3/mod_assets/updater/runtime-2.2/rexgpu-native.dll",
       "destination": "mod_assets/updater/runtime-2.2/rexgpu-native.dll",
       "group": "tu3",
-      "size": 6134784,
-      "sha256": "2fdc0d9314a28e3d1a88bf762a8693ee4238fee8a71418b2ee1b6e54da2bf350"
+      "size": 6135296,
+      "sha256": "5f351cbb6f3b339ae07ba2e5be5c622e438113ffbfbce09638f4ceb0f3a656de"
     },
     {
       "source": "payload/tu3/mod_assets/updater/runtime-2.2/amd_fidelityfx_loader_vk.dll",
@@ -8036,6 +8036,62 @@
       "group": "common",
       "size": 1513,
       "sha256": "247b99838b45efaa45e060cb997bd2fa17616c5e71b54b6de4b844081d4e6f4d"
+    },
+    {
+      "source": "payload/common/mod_assets/licenses/perfect-dark-menu-MIT.txt",
+      "destination": "mod_assets/licenses/perfect-dark-menu-MIT.txt",
+      "group": "common",
+      "size": 1088,
+      "sha256": "1ac97868dba0ab0959468315cb827617297bcb41a79ca914166859b1173c581f"
+    },
+    {
+      "source": "payload/common/mod_assets/mission0/english/scientist-elevator.wav",
+      "destination": "mod_assets/mission0/english/scientist-elevator.wav",
+      "group": "common",
+      "size": 132344,
+      "sha256": "ed5396479e59416fcbc62480fcdc5139bb38a971d332555e12d8c70c5275e039"
+    },
+    {
+      "source": "payload/common/mod_assets/mission0/german/scientist-elevator.wav",
+      "destination": "mod_assets/mission0/german/scientist-elevator.wav",
+      "group": "common",
+      "size": 121680,
+      "sha256": "93e3ca16ab8c5194030ab9eaf4d6c8de83beccf85c18e8f31effb4b4967a7aa4"
+    },
+    {
+      "source": "payload/common/mod_assets/mission0/japanese/scientist-elevator.wav",
+      "destination": "mod_assets/mission0/japanese/scientist-elevator.wav",
+      "group": "common",
+      "size": 73236,
+      "sha256": "1f62ec2ae636fb5acaed9b3ca801de349092c1953e9107dc3f0901f9a034082b"
+    },
+    {
+      "source": "payload/common/mod_assets/mission0/latam/scientist-elevator.wav",
+      "destination": "mod_assets/mission0/latam/scientist-elevator.wav",
+      "group": "common",
+      "size": 159716,
+      "sha256": "f403f5065eea0bbb90c65ac0bec4cc56bcf1da71ea9e8df4122bc91e68003ffe"
+    },
+    {
+      "source": "payload/common/mod_assets/mission0/spanish/scientist-elevator.wav",
+      "destination": "mod_assets/mission0/spanish/scientist-elevator.wav",
+      "group": "common",
+      "size": 96602,
+      "sha256": "c49cbfd5dab28e36929454734e10e1e4eaa2fde082bc613a3fada34c4018ee16"
+    },
+    {
+      "source": "payload/common/mod_assets/mission0/french/scientist-elevator.wav",
+      "destination": "mod_assets/mission0/french/scientist-elevator.wav",
+      "group": "common",
+      "size": 99198,
+      "sha256": "c62656095fd8fb8a43cd63008045f0d8768f403fcfc9e950ace3f34d6153ac4c"
+    },
+    {
+      "source": "payload/common/mod_assets/mission0/italian/scientist-elevator.wav",
+      "destination": "mod_assets/mission0/italian/scientist-elevator.wav",
+      "group": "common",
+      "size": 88762,
+      "sha256": "501e1ec546b429bd8a6ff5b33915fb86d42b67c45fef0c2b0d67b134b5daf6a4"
     }
   ]
 }

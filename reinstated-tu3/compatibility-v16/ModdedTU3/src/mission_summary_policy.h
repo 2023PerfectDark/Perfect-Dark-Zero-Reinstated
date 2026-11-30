@@ -12,12 +12,24 @@ struct Summary {
   uint32_t kills{}, shots{}, head_hits{}, body_hits{}, limb_hits{};
   bool newly_unlocked{};
   uint64_t dance_reward_time{};
+  uint64_t self_shot_reward_time{};  // "Intrusive Thoughts Wins Again" (self_shot.h)
+  uint64_t dk_mode_reward_time{};    // "DK Mode" (dk_mode.h)
 };
 inline bool CanAnnounceDanceReward(const Summary& s) {
   return s.completed && s.mode == 0 && s.mission == 1;
 }
+// The self-shot can be earned on any solo campaign mission, so its notice
+// follows the next one completed.
+inline bool CanAnnounceSelfShotReward(const Summary& s) {
+  return s.completed && s.mode == 0;
+}
+// DK Mode is also earned on any solo campaign mission.
+inline bool CanAnnounceDkModeReward(const Summary& s) {
+  return s.completed && s.mode == 0;
+}
 inline bool HasNewCheat(const Summary& s) {
-  return s.newly_unlocked || s.dance_reward_time != 0;
+  return s.newly_unlocked || s.dance_reward_time != 0 || s.self_shot_reward_time != 0 ||
+         s.dk_mode_reward_time != 0;
 }
 inline bool EarnedAlertedGuards(const Summary& s) {
   return s.completed && s.mode == 0 && s.mission == 1 &&

@@ -6,6 +6,8 @@
 #include "mission_summary_state.h"
 #include "cheat_progress.h"
 #include "dance_reward_progress.h"
+#include "self_shot_reward.h"
+#include "dk_mode_reward.h"
 #include "nightclub_dance.h"
 #include "debug_position.h"
 #include "weapon_challenge.h"
@@ -16,6 +18,7 @@
 #include "game_cvars.h"
 #include "mousehook.h"
 #include "surface_runtime.h"
+#include "view_model.h"
 #include "mp_progression_runtime.h"
 #include "coop_ally.h"
 #include <rex/hook.h>
@@ -48,6 +51,16 @@ std::map<uint32_t, HelpText> help_text;
 std::map<uint32_t, HelpText> portrait_paths;
 unsigned selected = 0;
 bool busy = false;
+// Set while the mission screens opened from GAME STYLE are showing. The scene
+// keeps its style labels, so the game's own transitions fade them both ways.
+bool style_away = false, style_left = false, style_released = false;
+std::chrono::steady_clock::time_point style_left_at{};
+// Fade of the scene and its picture panel around a change of their contents.
+enum class StyleFade { None, Open, Close, In };
+StyleFade style_fade = StyleFade::None;
+std::chrono::steady_clock::time_point style_fade_start{};
+uint32_t fade_scene = 0, info_panel = 0, fade_panel = 0;
+constexpr float kStyleFadeSeconds = .13f;
 uint32_t solo_handle=0, bot_coop_handle=0, local_coop_handle=0;
 bool routing_bot_coop=false;
 
@@ -362,6 +375,12 @@ bool UpdatePress(PPCContext& call,uint8_t* base,uint32_t control,uint32_t messag
   }
   return false;
 }
+// The Extended options are open over the game's pause menu (the frozen frame can
+// preview camera and view model settings).
+bool PauseMenuExtended(uint8_t* base){
+  const uint32_t session=REX_LOAD_U32(0x82D6BFD8);
+  return Valid(session,1)&&REX_LOAD_U8(session)!=0&&extendedFromPause;
+}
 // Refresh only the frozen player's projection, never the simulation or camera
 // animation. This follows the projection tail of retail sub_8220C3F8.
 void PreviewPausedFov(PPCContext& call,uint8_t* base){
@@ -404,17 +423,18 @@ void UpdateTick(PPCContext& ctx,uint8_t* base,uint32_t rendered){
     return;
   }
   PreviewPausedFov(call,base);
+  pdz_view_model::PreviewPaused(base,PauseMenuExtended(base));
   const auto element=Element(call,rendered,base);if(!Valid(element,44))return;
   const auto id=ReadText(REX_LOAD_U32(element+4),base);
   if(id==u"buttonAbandon"&&!updatePage&&PauseMenuOwner(element,base)){
     busy=true;EnsurePauseExtendedEntry(call,base,rendered);busy=false;
   }
-  if(id==u"Options"&&!updatePage&&!choosing){
+  if(id==u"Options"&&!updatePage&&!choosing&&!style_away){
     busy=true;EnsureUpdateEntry(call,base,rendered);EnsureExitEntry(call,base);ShowUpdateEntry(call,base,true);busy=false;
   }
   if(choosing&&updateEntry){busy=true;ShowUpdateEntry(call,base,false);busy=false;}
   static auto mainSeen=std::chrono::steady_clock::time_point{};
-  if(id==u"MissionMode"&&!choosing)mainSeen=std::chrono::steady_clock::now();
+  if(id==u"MissionMode"&&!choosing&&!style_away)mainSeen=std::chrono::steady_clock::now();
   if(!updatePage&&((id!=u"location text"&&id!=u"level name")||choosing||std::chrono::steady_clock::now()-mainSeen>std::chrono::milliseconds(100)))return;
   busy=true;
   if(updatePage&&updateBack.exchange(false))BackUpdates(call,base);
@@ -656,22 +676,20 @@ void CheatTick(PPCContext& ctx,uint8_t* base,uint32_t rendered) {
    call.r3.u64=handle;call.r4.u64=0x820AFA0C;call.r5.u64=enabled;call.r6.u64=0;
    sub_823B71C8(call,base);
   }
-  // The repurposed entry can receive focus without its authored visual
-  // leaving Normal. Drive the existing skin's standard focus range on edges.
-  call.r3.u64=255;sub_82789AE8(call,base);
-  if(!call.r3.u32){call.r3.u64=0;sub_82789AE8(call,base);}
-  if(call.r3.u32)sub_8277BE58(call,base);
-  const bool focused=call.r3.u32==handle;
-  const auto visual=Child(call,handle,u"DarkButton",base);
-  const unsigned state=enabled?(focused?1u:0u):3u;
-  static uint32_t previousVisual=0;
-  static unsigned previousState=~0u;
-  if(visual&&(visual!=previousVisual||state!=previousState)) {
-   // This API resolves the skin from its owning control, not the visual child.
-   call.r3.u64=handle;call.r4.u64=state;
-   sub_8278DF38(call,base); // Native Normal / Focus / NormalDisable ranges.
-   REXLOG_INFO("Cheats visual state {} result {:08X}",state,call.r3.u32);
-   if(call.r3.s32>=0){previousVisual=visual;previousState=state;}
+  // Focus visuals are the game's own: its button no longer greys itself out
+  // again (sub_823D6B88 below), which kept restarting its animation.
+ }
+ // The entry keeps the Leaderboards button's info panel: give it the entry's
+ // own words, by panel, so they also stay while it fades out.
+ if(!cheatPage&&(id==u"level name"||id==u"location text")) {
+  for(auto p=REX_LOAD_U32(e+40),depth=0u;p&&depth<32&&Valid(p,44);p=REX_LOAD_U32(p+40),++depth) {
+   const auto panel=ReadText(REX_LOAD_U32(p+4),base);
+   if(!panel.starts_with(u"aid_darkxui_frontend_info_"))continue;
+   if(panel==u"aid_darkxui_frontend_info_leaderboards"&&Element(call,cheats_entry_handle,base)) {
+    const auto text=id==u"level name"?u"CHEATS":u"Turn cheats on and choose challenges.";
+    if(GetText(call,handle,base)!=text)SetText(call,handle,text,base);
+   }
+   break;
   }
  }
  if(cheatPage&&(id==u"level name"||id==u"location text")) {
@@ -697,7 +715,7 @@ void CheatTick(PPCContext& ctx,uint8_t* base,uint32_t rendered) {
 }
 
 void Restore(PPCContext& call, uint8_t* base) {
-  choosing = false; cancel = false;
+  choosing = false; cancel = false; style_away = false;
   for (const auto& [handle, path] : portrait_paths)
     if (Element(call, handle, base)) SetText(call, handle, path.original, base, 0x820AF084);
   portrait_paths.clear();
@@ -712,6 +730,100 @@ void Restore(PPCContext& call, uint8_t* base) {
     sub_8278F328(call, base);
   }
 }
+// The info panel scene whose picture and text stand for each style. Reading it
+// from the panel keeps the outgoing one unchanged while the next fades in.
+int InfoStyle(std::u16string_view info) {
+  return info == u"aid_darkxui_frontend_info_missionmode" ? 0 :
+         info == u"aid_darkxui_frontend_info_combatarena" ? 1 :
+         info == u"aid_darkxui_frontend_info_options" ? 2 : -1;
+}
+uint32_t StyleFocus(PPCContext& call, uint8_t* base) {
+  call.r3.u64 = 255; sub_82789AE8(call, base);
+  if (!call.r3.u32) { call.r3.u64 = 0; sub_82789AE8(call, base); }
+  if (call.r3.u32) sub_8277BE58(call, base);
+  return call.r3.u32;
+}
+bool InStyleScene(PPCContext& call, uint32_t handle, uint8_t* base) {
+  const auto root = Element(call, scene, base);
+  if (!root || !handle) return false;
+  auto e = Element(call, handle, base);
+  for (unsigned depth = 0; e && depth < 48 && Valid(e, 44); ++depth) {
+    if (e == root) return true;
+    e = REX_LOAD_U32(e + 40);
+  }
+  return false;
+}
+// The scene still is the one this screen relabelled (handles can be reused).
+bool StyleSceneAlive(PPCContext& call, uint8_t* base) {
+  const auto e = Element(call, controls[0], base);
+  return Valid(e, 44) && ReadText(REX_LOAD_U32(e + 4), base) == u"MissionMode" && Element(call, scene, base);
+}
+void StyleDrop(PPCContext& call, uint8_t* base) {
+  choosing = false; cancel = false; style_away = false;
+  help_text.clear(); portrait_paths.clear();
+  pdz_campaign::ReleasePortraits(call, base);
+  REXLOG_INFO("PDZ game style screen closed with its menu");
+}
+void StyleReturn(PPCContext& call, uint8_t* base) {
+  style_away = false; cancel = false; choosing = true;
+  if (StyleFocus(call, base) != controls[selected]) {
+    call.r3.u64 = controls[selected]; call.r4.u64 = 255;
+    sub_8278F328(call, base);
+  }
+  REXLOG_INFO("PDZ game style screen returned to");
+}
+void StyleAwayTick(PPCContext& call, uint32_t rendered, uint8_t* base) {
+  const auto e = Element(call, rendered, base);
+  if (!Valid(e, 8)) return;
+  if (!StyleSceneAlive(call, base)) { StyleDrop(call, base); return; }
+  if (ReadText(REX_LOAD_U32(e + 4), base) == u"MissionMode") {
+    call.r3.u64 = rendered; sub_8277BE58(call, base);
+    if (call.r3.u32 != controls[0]) { StyleDrop(call, base); return; } // A new main menu.
+  }
+  const auto focus = StyleFocus(call, base);
+  const bool inside = InStyleScene(call, focus, base);
+  const auto now = std::chrono::steady_clock::now();
+  if (!style_left) {
+    if (focus && !inside) { style_left = true; style_released = false; style_left_at = now; }
+  } else if (inside) {
+    if (GetText(call, controls[3], base) == u"GAME STYLE") StyleReturn(call, base);
+    else StyleDrop(call, base);
+  } else if (!style_released && now - style_left_at > std::chrono::seconds(1)) {
+    // The old panel is gone. Do not hold pictures while a mission can load;
+    // they are loaded again when the panel comes back.
+    style_released = true;
+    pdz_campaign::ReleasePortraits(call, base);
+    std::erase_if(help_text, [&](const auto& v) { return !Element(call, v.first, base); });
+    std::erase_if(portrait_paths, [&](const auto& v) { return !Element(call, v.first, base); });
+  }
+}
+void StyleOpacity(PPCContext& call, float value, uint8_t* base) {
+  // XuiElement opacity, as its own SetOpacity stores it.
+  for (const auto handle : {fade_scene, fade_panel})
+    if (const auto e = handle ? Element(call, handle, base) : 0; Valid(e, 24))
+      REX_STORE_U32(e + 20, std::bit_cast<uint32_t>(value));
+}
+void StartStyleFade(StyleFade kind, uint32_t scene_handle) {
+  style_fade = kind; fade_scene = scene_handle; fade_panel = info_panel;
+  style_fade_start = std::chrono::steady_clock::now();
+}
+bool Open(PPCContext& call, uint32_t control, uint32_t handle, uint8_t* base);
+uint32_t opening_control = 0, opening_handle = 0;
+void StyleFadeTick(PPCContext& call, uint8_t* base) {
+  const float at = std::chrono::duration<float>(std::chrono::steady_clock::now() - style_fade_start).count() / kStyleFadeSeconds;
+  if (style_fade == StyleFade::In) {
+    StyleOpacity(call, std::clamp(at, .01f, 1.f), base);
+    if (at >= 1.f) style_fade = StyleFade::None;
+    return;
+  }
+  // Never 0: XUI does not draw such elements, and their contents change as they draw.
+  StyleOpacity(call, std::clamp(1.f - at, .01f, 1.f), base);
+  if (at < 1.f) return;
+  const auto kind = style_fade;
+  style_fade = StyleFade::In; style_fade_start = std::chrono::steady_clock::now();
+  if (kind == StyleFade::Close) Restore(call, base);
+  else if (Element(call, opening_handle, base)) Open(call, opening_control, opening_handle, base);
+}
 bool Open(PPCContext& call, uint32_t control, uint32_t handle, uint8_t* base) {
   const uint32_t out = call.r1.u32 + 80;
   call.r3.u64 = handle; call.r4.u64 = out; REX_STORE_U32(out, 0);
@@ -724,6 +836,7 @@ bool Open(PPCContext& call, uint32_t control, uint32_t handle, uint8_t* base) {
   const std::array<std::u16string_view, 4> names{u"MODERN", u"ORIGINAL", u"CLASSIC", u"GAME STYLE"};
   for (unsigned i = 0; i < controls.size(); ++i) SetText(call, controls[i], names[i], base);
   mission_control = control; cancel = false; choosing = true; selected = 0;
+  style_away = false;
   call.r3.u64 = controls[0]; call.r4.u64 = 255;
   sub_8278F328(call, base);
   REXLOG_INFO("PDZ native campaign style screen opened (scene {:08X})", scene);
@@ -791,8 +904,8 @@ bool BackKey(uint16_t key, uint16_t flags) {
   if(MpKey(key,flags))return true;
   if(updatePage&&key==0x5801){if(flags&1)updateBack=true;return true;}
   if(cheatPage&&key==0x5801){if(flags&1)cheatBack=true;return true;}
-  if (!choosing || key != 0x5801) return false;
-  if (flags & 1) cancel = true;
+  if ((!choosing && style_fade != StyleFade::Open) || key != 0x5801) return false;
+  if ((flags & 1) && choosing) cancel = true;
   return true;
 }
 void Tick(PPCContext& ctx, uint8_t* base, uint32_t rendered_handle) {
@@ -820,26 +933,38 @@ void Tick(PPCContext& ctx, uint8_t* base, uint32_t rendered_handle) {
   BotCoopMenu(ctx,base,rendered_handle);
   MultiplayerConnectionLabels(ctx,base,rendered_handle);
   SurfaceCard(ctx,base,rendered_handle);
-  if (!choosing || busy) return;
+  if (busy) return;
   auto call = ctx; call.r1.u32 -= 1536;
   if (!Valid(call.r1.u32, 1536)) return;
-  if (cancel) { busy = true; Restore(call, base); busy = false; return; }
+  if (const auto e = Element(call, rendered_handle, base);
+      Valid(e, 44) && ReadText(REX_LOAD_U32(e + 4), base).starts_with(u"aid_darkxui_frontend_info_"))
+    if (const auto panel = REX_LOAD_U32(e + 40); Valid(panel, 4)) info_panel = REX_LOAD_U32(panel);
+  if (style_fade != StyleFade::None) { busy = true; StyleFadeTick(call, base); busy = false; }
+  if (style_away) { busy = true; StyleAwayTick(call, rendered_handle, base); busy = false; }
+  if (!choosing && !style_away) return;
+  if (choosing && cancel.exchange(false)) {
+    if (style_fade != StyleFade::Close) StartStyleFade(StyleFade::Close, scene);
+    return;
+  }
   const uint32_t element = Element(call, rendered_handle, base);
   if (!Valid(element, 44)) return;
   const auto id = ReadText(REX_LOAD_U32(element + 4), base);
   const bool portrait = id == u"level pic" || id == u"level pic1";
   if (id != u"level name" && id != u"location text" && !portrait) return;
   bool info = false;
+  int info_style = -1;
   for (uint32_t p = REX_LOAD_U32(element + 40), depth = 0;
        p && depth < 32 && Valid(p, 44); p = REX_LOAD_U32(p + 40), ++depth) {
-    if (ReadText(REX_LOAD_U32(p + 4), base).starts_with(u"aid_darkxui_frontend_info_")) {
-      info = true; break;
+    if (const auto name = ReadText(REX_LOAD_U32(p + 4), base); name.starts_with(u"aid_darkxui_frontend_info_")) {
+      info = true; info_style = InfoStyle(name); break;
     }
   }
-  if (!info) return;
+  // The mission screens' own panels stay native.
+  if (!info || (style_away && info_style < 0)) return;
   busy = true;
   call.r3.u64 = 255; sub_82789AE8(call, base);
-  for (unsigned i = 0; i < 3; ++i) if (call.r3.u32 == controls[i]) selected = i;
+  if (choosing) for (unsigned i = 0; i < 3; ++i) if (call.r3.u32 == controls[i]) selected = i;
+  const unsigned shown = info_style < 0 ? selected : unsigned(info_style);
   call.r3.u64 = rendered_handle; sub_8277BE58(call, base);
   const uint32_t handle = call.r3.u32;
   if (portrait) {
@@ -847,9 +972,9 @@ void Tick(PPCContext& ctx, uint8_t* base, uint32_t rendered_handle) {
     if (fresh) it->second.original = GetText(call, handle, base, 0x820AF084);
     if (!it->second.original.empty()) {
       constexpr std::u16string_view paths[]{u"pdz_style_modern", u"pdz_style_original", u"pdz_style_classic"};
-      if (it->second.displayed != paths[selected]) {
-        SetText(call, handle, paths[selected], base, 0x820AF084);
-        it->second.displayed = paths[selected];
+      if (it->second.displayed != paths[shown]) {
+        SetText(call, handle, paths[shown], base, 0x820AF084);
+        it->second.displayed = paths[shown];
       }
     }
     busy = false;
@@ -862,7 +987,7 @@ void Tick(PPCContext& ctx, uint8_t* base, uint32_t rendered_handle) {
       u"Full health regeneration. Checkpoint retries on every difficulty.",
       u"Original rules for the selected difficulty.",
       u"Checkpoints heal shock only. Death restarts the mission."};
-  const auto text = id == u"level name" ? titles[selected] : descriptions[selected];
+  const auto text = id == u"level name" ? titles[shown] : descriptions[shown];
   if (it->second.displayed != text) {
     SetText(call, handle, text, base); it->second.displayed = text;
   }
@@ -888,19 +1013,28 @@ REX_HOOK_RAW(sub_8279CA28) {
       if(!routing_bot_coop&&(id==u"Solo"||id==u"buttonLocal"||id==u"buttonLive"))pdz_coop::SelectBotCoop(false);
       bool consumed = false;
       busy = true;
-      if (ProgressionButton(call,base,handle)) {
+      // Back on the style screen before its focus was seen: continue as it.
+      if (style_away && InStyleScene(call, handle, base)) {
+        if (style_left) {
+          if (StyleSceneAlive(call, base) && GetText(call, controls[3], base) == u"GAME STYLE") StyleReturn(call, base);
+          else StyleDrop(call, base);
+        } else consumed = true; // Leaving: the mission screen is opening.
+      }
+      if (consumed) {}
+      else if ((style_fade == StyleFade::Open || style_fade == StyleFade::Close) &&
+               InStyleScene(call, handle, base)) consumed = true;
+      else if (ProgressionButton(call,base,handle)) {
         updateBack=false;updatePage=pdz_menu::Progression;consumed=true;
       }
       else if (MpPress(call,base,handle,id)) { consumed=true; }
       else if (UpdatePress(call,base,control,message,handle,id)) { consumed=true; }
       else if (CheatPress(call,base,handle,id)) { consumed=true; }
       else if (choosing) {
-        if (id == u"BackButton") { Restore(call, base); consumed = true; }
+        if (id == u"BackButton") { StartStyleFade(StyleFade::Close, scene); consumed = true; }
         for (unsigned i = 0; choosing && i < 3; ++i) {
           if (handle != controls[i]) continue;
           constexpr int rules[] = {1, 0, 2};
           const uint32_t saved_handle = controls[0];
-          Restore(call, base);
           uint32_t live_handle = 0;
           if (Valid(mission_control, 4)) {
             call.r3.u64 = REX_LOAD_U32(mission_control);
@@ -909,16 +1043,27 @@ REX_HOOK_RAW(sub_8279CA28) {
           }
           if (live_handle == saved_handle) {
             REXCVAR_SET(pdz_campaign_rules, rules[i]);
+            selected = i;
+            choosing = false; cancel = false; style_away = true; style_left = false;
             // Continue the original Missions button's navigation, using the
             // current press message and its native user/input information.
             call.r3.u64 = mission_control; call.r4.u64 = message;
             __imp__sub_8279CA28(call, base);
             REXLOG_INFO("PDZ native campaign style selected: {}", rules[i]);
-          }
+          } else Restore(call, base);
           consumed = true;
         }
       } else if (id == u"MissionMode") {
-        consumed = Open(call, control, handle, base);
+        const uint32_t out = call.r1.u32 + 80;
+        call.r3.u64 = handle; call.r4.u64 = out; REX_STORE_U32(out, 0);
+        sub_8278A450(call, base);
+        scene = REX_LOAD_U32(out);
+        if (Child(call, scene, u"combat arena", base) && Child(call, scene, u"Options", base) &&
+            Child(call, scene, u"header1", base)) {
+          opening_control = control; opening_handle = handle;
+          StartStyleFade(StyleFade::Open, scene);
+          consumed = true;
+        }
       }
       busy = false;
       if (consumed) { REX_STORE_U32(message + 8, 1); REX_STORE_U32(payload, 1); ctx.r3.u64 = 0; return; }
@@ -977,6 +1122,23 @@ REX_HOOK_RAW(sub_823FF3B0) {
     ctx.r3.u64=0;return;
   }
   __imp__sub_823FF3B0(ctx,base);
+}
+// SingleLeaderboardButton asks this on a timer and enables or greys itself out
+// to match: whether an online profile is signed in. The entry opens Cheats.
+REX_EXTERN(__imp__sub_823D6B88);
+REX_HOOK_RAW(sub_823D6B88) {
+  if(cheats_entry_handle&&Valid(ctx.r3.u32,8)) {
+    auto call=ctx;call.r1.u32-=1536;
+    if(Valid(call.r1.u32,1536)) {
+      call.r3.u64=REX_LOAD_U32(ctx.r3.u32+4);sub_8277BE58(call,base);
+      if(call.r3.u32==cheats_entry_handle) {
+        static bool logged=false;
+        if(!logged){logged=true;REXLOG_INFO("Cheats entry stays enabled");}
+        ctx.r3.u64=1;return;
+      }
+    }
+  }
+  __imp__sub_823D6B88(ctx,base);
 }
 REX_EXTERN(__imp__sub_823FF4C8);
 REX_HOOK_RAW(sub_823FF4C8) {
@@ -1175,10 +1337,20 @@ REX_HOOK_RAW(sub_82231CE0) {
       const auto unlocked=kernel->achievements().GetUnlockTime(pdz_dance::Achievement);
       if(pdz_dance::reward_progress.Pending(unlocked))s.dance_reward_time=unlocked;
     }
+  if(pdz_results::CanAnnounceSelfShotReward(s))
+    if(auto* kernel=rex::system::kernel_state()) {
+      const auto unlocked=kernel->achievements().GetUnlockTime(pdz_self_shot::Achievement);
+      if(pdz_self_shot::reward_progress.Pending(unlocked))s.self_shot_reward_time=unlocked;
+    }
+  if(pdz_results::CanAnnounceDkModeReward(s))
+    if(auto* kernel=rex::system::kernel_state()) {
+      const auto unlocked=kernel->achievements().GetUnlockTime(pdz_dk_mode::Achievement);
+      if(pdz_dk_mode::reward_progress.Pending(unlocked))s.dk_mode_reward_time=unlocked;
+    }
   {std::lock_guard lock(pdz_results::mutex);pdz_results::summary=s;}
   pdz_results::pending=true;
-  REXLOG_INFO("PD summary captured: mission {} time {}cs target {}s, Invincibility reward {}",
-      s.mission,s.time_cs,s.target_seconds,s.dance_reward_time!=0);
+  REXLOG_INFO("PD summary captured: mission {} time {}cs target {}s, Invincibility reward {}, Invisibility reward {}, DK Mode reward {}",
+      s.mission,s.time_cs,s.target_seconds,s.dance_reward_time!=0,s.self_shot_reward_time!=0,s.dk_mode_reward_time!=0);
 }
 
 REX_HOOK_RAW(sub_82231178) {
