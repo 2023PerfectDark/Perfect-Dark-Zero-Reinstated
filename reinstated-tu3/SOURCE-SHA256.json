@@ -876,6 +876,7 @@
   "tools/patch-modded-tu3-generated.py": "40423eaa1f9172c658a8aa433a23057db1a97a3d72dab04452bf209bb3e518e0",
   "tools/patch-modern-checkpoints.py": "b7ea10e8b1c8a3e433bb6e7fdf833ce9b25df8fd4f0780d440ee0de8c85074f3",
   "tools/prepare-achievement-resources.py": "16ada01366fc8b5fe2d3e3677514969e0a45f1cf4949f023974388f0bb200f97",
+  "tools/prepare-current-source-backup.py": "bf2ef18a540dcb82c16aae7725907f9d17072d327293a2295311cfebf536e4d7",
   "tools/prepare-modded-tu3.py": "7093cfca7111321b1320bb7c3496ec2642c81b91597421bd5682c55c27dc8cc2",
   "tools/prepare-source-backup.py": "f4a0cd7d8b73704e03b3c80e0ae7a51a7a98955cb6dccd42ee4e1d05c185cc3f",
   "tools/prepare-v121-release.py": "b41b41504e8055e344709ac1cc603c2a2eb1e9410eeb5c0d1f7c4f0e785b2772",
@@ -1636,5 +1637,8 @@
   "compatibility-v16/sdk/tests/ppc/asm/instr_vnmsubfp128_special.s": "f8510796644152cbf57d5646ce7481a1158d98da2f508cf4ced06cd6a9fb6572",
   "compatibility-v16/sdk/tests/ppc/asm/instr_vnmsubfp_hw.s": "0f62a32a9b1902bc6fb5f1fff9ec76d5158d3088b57c0cc8e612a13157aed80d",
   "compatibility-v16/sdk/tests/ppc/asm/instr_vnmsubfp_special.s": "1cea925db43e1577ffe46151971822153cff58fd733b41a468ff76e05ee57243",
-  "compatibility-v16/sdk/tests/ppc/asm/seq_reservation_sections.s": "7b2537a124007b790f784cad32b6d66e12a0fcc6ba5d58c6c7e35b28e27739ce"
+  "compatibility-v16/sdk/tests/ppc/asm/seq_reservation_sections.s": "7b2537a124007b790f784cad32b6d66e12a0fcc6ba5d58c6c7e35b28e27739ce",
+  "BASELINES.json": "d548c7be8e89bbe7b5caf5733b88b3eec2821bb6579697fda0a377093ebf793b",
+  "README.md": "670c54b16d32d6d65a89177b1b6ab3a570895ac8ffd2e58d49c15c76849310ff",
+  "compatibility-v16/libmspack-working-tree.patch": "90094b5ad15e06d7d0d4d8b630e63333d7d9c880798cdd6d67b0d4a46e560b24"
 }

@@ -8,11 +8,17 @@
     "origin": null
   },
   "libmspack_commit": "305907723a4e7ab2018e58040059ffb5e77db837",
-  "release": {
+  "last_release_reference": {
     "reinstated": "2.2",
     "installer": "v143",
     "date": "2026-11-30",
     "upstream_game_release": "https://github.com/nikolaygorb/PerfectDarkZeroRecomp/releases/tag/2.2",
     "merged_sdk_revision": "0e59f9332a59b0fcfb72446db8d56518c349c2fe"
+  },
+  "snapshot": {
+    "date": "2026-12-03",
+    "kind": "working-source-backup",
+    "validation": "Source checksums verified; no new build or gameplay validation.",
+    "release_assets_changed": false
   }
 }

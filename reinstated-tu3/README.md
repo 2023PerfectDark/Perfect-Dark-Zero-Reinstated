@@ -1,3 +1,18 @@
+# Reinstated TU3 working-source backup — December 3, 2026
+
+This is a dated backup of the current selected local source files. The refreshed
+game and SDK source selection matched the existing v143 backup. Release
+downloads and their checksums remain unchanged. No build or gameplay test was
+performed for this backup. The validation statements below describe the prior
+v143 release only. This snapshot is not a new tested release.
+
+The exporter preserves existing historical files rather than deleting them.
+SOURCE-SHA256.json describes the current exported selection; files outside that
+inventory may be retained historical material. Original game inputs, compiled
+runtime binaries, personal settings, saves, logs and credentials are excluded.
+
+## Prior release documentation (historical)
+
 # Reinstated TU3 source backup — v143 installer / v143 game
 
 This snapshot preserves the current TU3 modifications, generated TU3 translation,
