@@ -1,0 +1,930 @@
+[
+  {
+    "retained_archive": null,
+    "deleted_at": "2026-12-03T22:47:23.8203478Z",
+    "bytes": 1288177768,
+    "retained_validation": "staging/v142-legacy-update-1795917168251025000/validation.json",
+    "reason": "Generated updater test installation; passed validation; exactly two user files verified against synthetic fixture strings. Parent validation, logs and scripts retained.",
+    "path": "staging/v142-legacy-update-1795917168251025000/installation"
+  },
+  {
+    "retained_archive": null,
+    "deleted_at": "2026-12-03T22:47:24.6454258Z",
+    "bytes": 1290158854,
+    "retained_validation": "staging/v142-legacy-update-1795997894032724900/validation.json",
+    "reason": "Generated updater test installation; passed validation; exactly two user files verified against synthetic fixture strings. Parent validation, logs and scripts retained.",
+    "path": "staging/v142-legacy-update-1795997894032724900/installation"
+  },
+  {
+    "retained_archive": null,
+    "deleted_at": "2026-12-03T22:47:25.5348635Z",
+    "bytes": 1290211078,
+    "retained_validation": "staging/v142-legacy-update-1796007607514698800/validation.json",
+    "reason": "Generated updater test installation; passed validation; exactly two user files verified against synthetic fixture strings. Parent validation, logs and scripts retained.",
+    "path": "staging/v142-legacy-update-1796007607514698800/installation"
+  },
+  {
+    "retained_archive": null,
+    "deleted_at": "2026-12-03T22:47:26.5059402Z",
+    "bytes": 1290222776,
+    "retained_validation": "staging/v142-legacy-update-1796009837896032300/validation.json",
+    "reason": "Generated updater test installation; passed validation; exactly two user files verified against synthetic fixture strings. Parent validation, logs and scripts retained.",
+    "path": "staging/v142-legacy-update-1796009837896032300/installation"
+  },
+  {
+    "retained_archive": null,
+    "deleted_at": "2026-12-03T22:47:27.5344241Z",
+    "bytes": 1290278930,
+    "retained_validation": "staging/v142-legacy-update-1796046595518750500/validation.json",
+    "reason": "Generated updater test installation; passed validation; exactly two user files verified against synthetic fixture strings. Parent validation, logs and scripts retained.",
+    "path": "staging/v142-legacy-update-1796046595518750500/installation"
+  },
+  {
+    "retained_archive": null,
+    "deleted_at": "2026-12-03T22:47:28.5056426Z",
+    "bytes": 1290315546,
+    "retained_validation": "staging/v142-legacy-update-1796067032643998400/validation.json",
+    "reason": "Generated updater test installation; passed validation; exactly two user files verified against synthetic fixture strings. Parent validation, logs and scripts retained.",
+    "path": "staging/v142-legacy-update-1796067032643998400/installation"
+  },
+  {
+    "retained_archive": null,
+    "deleted_at": "2026-12-03T22:47:29.5756035Z",
+    "bytes": 2051596069,
+    "retained_validation": "staging/v143-from-v142-update-1795997963358397100/validation.json",
+    "reason": "Generated updater test installation; passed validation; exactly two user files verified against synthetic fixture strings. Parent validation, logs and scripts retained.",
+    "path": "staging/v143-from-v142-update-1795997963358397100/installation"
+  },
+  {
+    "retained_archive": null,
+    "deleted_at": "2026-12-03T22:47:30.5819079Z",
+    "bytes": 2051648293,
+    "retained_validation": "staging/v143-from-v142-update-1796007625036033600/validation.json",
+    "reason": "Generated updater test installation; passed validation; exactly two user files verified against synthetic fixture strings. Parent validation, logs and scripts retained.",
+    "path": "staging/v143-from-v142-update-1796007625036033600/installation"
+  },
+  {
+    "retained_archive": null,
+    "deleted_at": "2026-12-03T22:47:31.5221638Z",
+    "bytes": 2051659991,
+    "retained_validation": "staging/v143-from-v142-update-1796009855521663100/validation.json",
+    "reason": "Generated updater test installation; passed validation; exactly two user files verified against synthetic fixture strings. Parent validation, logs and scripts retained.",
+    "path": "staging/v143-from-v142-update-1796009855521663100/installation"
+  },
+  {
+    "retained_archive": null,
+    "deleted_at": "2026-12-03T22:47:32.5941107Z",
+    "bytes": 2051716145,
+    "retained_validation": "staging/v143-from-v142-update-1796046613057807100/validation.json",
+    "reason": "Generated updater test installation; passed validation; exactly two user files verified against synthetic fixture strings. Parent validation, logs and scripts retained.",
+    "path": "staging/v143-from-v142-update-1796046613057807100/installation"
+  },
+  {
+    "retained_archive": null,
+    "deleted_at": "2026-12-03T22:47:33.5229220Z",
+    "bytes": 2051752761,
+    "retained_validation": "staging/v143-from-v142-update-1796067051240224100/validation.json",
+    "reason": "Generated updater test installation; passed validation; exactly two user files verified against synthetic fixture strings. Parent validation, logs and scripts retained.",
+    "path": "staging/v143-from-v142-update-1796067051240224100/installation"
+  },
+  {
+    "retained_archive": null,
+    "deleted_at": "2026-12-03T22:47:38.0403649Z",
+    "bytes": 6645333415,
+    "retained_validation": "staging/v142-installer-validation/audit-result.json",
+    "reason": "Generated clean installer test target; preserved audit confirms clean defaults and excluded personal state. Current user files exactly match recorded four shader caches; no saves. Installer validation and rev1-test-assets retained.",
+    "path": "staging/v142-clean-rev1-test"
+  },
+  {
+    "retained_archive": null,
+    "deleted_at": "2026-12-03T22:47:42.7183933Z",
+    "bytes": 6646401644,
+    "retained_validation": "staging/v143-installer-validation/audit-result.json",
+    "reason": "Generated clean installer test target; preserved audit confirms clean defaults and excluded personal state. Current user files exactly match recorded four shader caches; no saves. Installer validation and rev1-test-assets retained.",
+    "path": "staging/v143-clean-rev1-test"
+  },
+  {
+    "retained_archive": "releases/PDZ-Reinstated-Installer-dPAL-2026-10-19-v2.zip",
+    "bytes": 908926893,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:48:42.1490200Z",
+    "path": "releases/PDZ-Reinstated-Installer-dPAL-2026-10-19-v2"
+  },
+  {
+    "retained_archive": "releases/PDZ-Reinstated-Installer-dPAL-2026-10-19-v3.zip",
+    "bytes": 908929088,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:48:44.0811170Z",
+    "path": "releases/PDZ-Reinstated-Installer-dPAL-2026-10-19-v3"
+  },
+  {
+    "retained_archive": "releases/PDZ-Reinstated-Installer-dPAL-2026-10-19-v4.zip",
+    "bytes": 908956514,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:48:46.1434385Z",
+    "path": "releases/PDZ-Reinstated-Installer-dPAL-2026-10-19-v4"
+  },
+  {
+    "retained_archive": "releases/PDZ-Reinstated-Installer-dPAL-2026-10-19-v5.zip",
+    "bytes": 909562325,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:48:47.9491795Z",
+    "path": "releases/PDZ-Reinstated-Installer-dPAL-2026-10-19-v5"
+  },
+  {
+    "retained_archive": "releases/PDZ-Reinstated-Installer-dPAL-2026-10-19-v6.zip",
+    "bytes": 909562585,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:48:48.9462780Z",
+    "path": "releases/PDZ-Reinstated-Installer-dPAL-2026-10-19-v6"
+  },
+  {
+    "retained_archive": "releases/PDZ-Reinstated-Installer-dPAL-2026-10-19-v7.zip",
+    "bytes": 909562753,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:48:50.0987458Z",
+    "path": "releases/PDZ-Reinstated-Installer-dPAL-2026-10-19-v7"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v12.zip",
+    "bytes": 910395253,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:48:51.3621638Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v12"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v13.zip",
+    "bytes": 910395651,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:48:52.7772135Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v13"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v14.zip",
+    "bytes": 910419828,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:48:53.7050621Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v14"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v15.zip",
+    "bytes": 910424412,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:48:54.7828189Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v15"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v16.zip",
+    "bytes": 910427221,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:48:55.6940937Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v16"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v17.zip",
+    "bytes": 910427255,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:48:56.5583614Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v17"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v18.zip",
+    "bytes": 910427897,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:48:57.4104830Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v18"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v19.zip",
+    "bytes": 910438632,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:48:58.2837173Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v19"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v20.zip",
+    "bytes": 910438895,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:48:59.2200594Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v20"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v8.zip",
+    "bytes": 909563349,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:49:00.0657945Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-19 v8"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v21.zip",
+    "bytes": 910441901,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:49:00.9069659Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v21"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v22.zip",
+    "bytes": 910449209,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:49:01.8068928Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v22"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v23.zip",
+    "bytes": 910477042,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:49:02.7163969Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v23"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v24.zip",
+    "bytes": 910488410,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:49:03.8142067Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v24"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v25.zip",
+    "bytes": 910490001,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:49:04.9619028Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v25"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v26.zip",
+    "bytes": 910490441,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:49:06.0405436Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v26"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v27.zip",
+    "bytes": 910492150,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:49:07.2292746Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v27"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v28.zip",
+    "bytes": 910507747,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:49:08.4004425Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v28"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v29.zip",
+    "bytes": 910508452,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:49:09.4082969Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v29"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v30.zip",
+    "bytes": 910512523,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:49:10.5298930Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v30"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v31.zip",
+    "bytes": 910513184,
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:49:11.6220875Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-20 v31"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v32.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v32",
+    "retained_validation": null,
+    "bytes": 910522088,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:06.6183749Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v33.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v33",
+    "retained_validation": null,
+    "bytes": 910523116,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:08.9299439Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v34.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v34",
+    "retained_validation": null,
+    "bytes": 910518565,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:10.9257557Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v35.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v35",
+    "retained_validation": null,
+    "bytes": 910519226,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:12.8890332Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v36.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v36",
+    "retained_validation": null,
+    "bytes": 910521890,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:14.9470144Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v37.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v37",
+    "retained_validation": null,
+    "bytes": 910522538,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:17.0352017Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v38.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v38",
+    "retained_validation": null,
+    "bytes": 910523229,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:19.0033168Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v39.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v39",
+    "retained_validation": null,
+    "bytes": 910523562,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:21.1002719Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v40.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v40",
+    "retained_validation": null,
+    "bytes": 910524957,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:23.0205331Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v41.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v41",
+    "retained_validation": null,
+    "bytes": 910526028,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:24.9766840Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v42.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v42",
+    "retained_validation": null,
+    "bytes": 910527695,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:27.0384508Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v43.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v43",
+    "retained_validation": null,
+    "bytes": 910530440,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:28.9214626Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v44.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v44",
+    "retained_validation": null,
+    "bytes": 910532976,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:30.8491558Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v45.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v45",
+    "retained_validation": null,
+    "bytes": 910534949,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:31.8720714Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v46.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v46",
+    "retained_validation": null,
+    "bytes": 910548029,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:33.0855535Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v47.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v47",
+    "retained_validation": null,
+    "bytes": 910548309,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:34.1591907Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v48.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v48",
+    "retained_validation": null,
+    "bytes": 910549370,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:35.2174620Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v60.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v60",
+    "retained_validation": null,
+    "bytes": 982626811,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:36.2277884Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v61.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v61",
+    "retained_validation": null,
+    "bytes": 982630907,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:37.3143744Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v62.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-21 v62",
+    "retained_validation": null,
+    "bytes": 982631462,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:38.2651374Z"
+  },
+  {
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v63.zip",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v63",
+    "retained_validation": null,
+    "bytes": 982632785,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "deleted_at": "2026-12-03T22:51:39.3074711Z"
+  },
+  {
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:51:53.3221239Z",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v64.zip",
+    "bytes": 982632637,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v64"
+  },
+  {
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:51:54.3179703Z",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v65.zip",
+    "bytes": 982632986,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v65"
+  },
+  {
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:51:55.4695671Z",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v66.zip",
+    "bytes": 982639109,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v66"
+  },
+  {
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:51:56.8896786Z",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v67.zip",
+    "bytes": 982640078,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v67"
+  },
+  {
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:51:58.0884918Z",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v68.zip",
+    "bytes": 982641719,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v68"
+  },
+  {
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:51:59.3183225Z",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v69.zip",
+    "bytes": 982644360,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v69"
+  },
+  {
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v70.zip",
+    "deleted_at": "2026-12-03T22:52:38.2135352Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v70",
+    "bytes": 982649011
+  },
+  {
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v71.zip",
+    "deleted_at": "2026-12-03T22:52:40.4985366Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v71",
+    "bytes": 982650472
+  },
+  {
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v72.zip",
+    "deleted_at": "2026-12-03T22:52:42.3573640Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v72",
+    "bytes": 982652052
+  },
+  {
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v73.zip",
+    "deleted_at": "2026-12-03T22:52:44.2806522Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v73",
+    "bytes": 982656477
+  },
+  {
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v74.zip",
+    "deleted_at": "2026-12-03T22:52:46.7161644Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v74",
+    "bytes": 982656855
+  },
+  {
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v75.zip",
+    "deleted_at": "2026-12-03T22:52:48.9851983Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v75",
+    "bytes": 982657395
+  },
+  {
+    "bytes": 983878686,
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v76",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-23 v76.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:53:36.3472730Z",
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP"
+  },
+  {
+    "bytes": 983891875,
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-24 v77",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-24 v77.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:53:38.5581126Z",
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP"
+  },
+  {
+    "bytes": 983892186,
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-24 v78",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-24 v78.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:53:40.9778118Z",
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP"
+  },
+  {
+    "bytes": 983892528,
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-24 v79",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-24 v79.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:53:43.3367854Z",
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP"
+  },
+  {
+    "bytes": 983896568,
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-24 v80",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-24 v80.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:53:45.5400195Z",
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP"
+  },
+  {
+    "bytes": 983937686,
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v100",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v100.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:53:47.6545853Z",
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP"
+  },
+  {
+    "bytes": 983933073,
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v101",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v101.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:53:49.7792685Z",
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP"
+  },
+  {
+    "bytes": 983940897,
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v102",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v102.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:53:50.9440253Z",
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP"
+  },
+  {
+    "bytes": 983943166,
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v103",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v103.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:53:52.1845645Z",
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP"
+  },
+  {
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v104",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v104.zip",
+    "bytes": 983945125,
+    "deleted_at": "2026-12-03T22:54:11.6866655Z"
+  },
+  {
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v105",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v105.zip",
+    "bytes": 983946085,
+    "deleted_at": "2026-12-03T22:54:12.5929412Z"
+  },
+  {
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v106",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v106.zip",
+    "bytes": 983949782,
+    "deleted_at": "2026-12-03T22:54:13.6374076Z"
+  },
+  {
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v107",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v107.zip",
+    "bytes": 983951535,
+    "deleted_at": "2026-12-03T22:54:14.6736672Z"
+  },
+  {
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v81",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v81.zip",
+    "bytes": 983898852,
+    "deleted_at": "2026-12-03T22:54:15.9081547Z"
+  },
+  {
+    "bytes": 983902181,
+    "deleted_at": "2026-12-03T22:55:15.2543649Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v82",
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v82.zip"
+  },
+  {
+    "bytes": 983903319,
+    "deleted_at": "2026-12-03T22:55:16.1322975Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v83",
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v83.zip"
+  },
+  {
+    "bytes": 983903958,
+    "deleted_at": "2026-12-03T22:55:16.9899131Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v84",
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v84.zip"
+  },
+  {
+    "bytes": 983904720,
+    "deleted_at": "2026-12-03T22:55:18.0574790Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v85",
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v85.zip"
+  },
+  {
+    "bytes": 983906472,
+    "deleted_at": "2026-12-03T22:55:19.1247901Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v86",
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v86.zip"
+  },
+  {
+    "bytes": 983907544,
+    "deleted_at": "2026-12-03T22:55:20.2023077Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v87",
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v87.zip"
+  },
+  {
+    "bytes": 983908627,
+    "deleted_at": "2026-12-03T22:55:21.3521640Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v88",
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v88.zip"
+  },
+  {
+    "bytes": 983910223,
+    "deleted_at": "2026-12-03T22:55:22.4898982Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v89",
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v89.zip"
+  },
+  {
+    "bytes": 983911826,
+    "deleted_at": "2026-12-03T22:55:23.5953303Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v90",
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v90.zip"
+  },
+  {
+    "bytes": 983917520,
+    "deleted_at": "2026-12-03T22:55:24.6632867Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v91",
+    "retained_validation": null,
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v91.zip"
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v92.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:56:26.4073713Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v92",
+    "bytes": 983917890
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v93.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:56:27.3188776Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v93",
+    "bytes": 983923852
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v94.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:56:28.1044226Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v94",
+    "bytes": 983933307
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v96.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:56:29.1881231Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v96",
+    "bytes": 983938595
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v97.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:56:30.2510753Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v97",
+    "bytes": 983939796
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v98.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:56:31.2920661Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v98",
+    "bytes": 983940073
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v99.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:56:32.3968430Z",
+    "path": "releases/Perfect Dark Zero Reinstated Installer dPAL 2026-10-25 v99",
+    "bytes": 983940889
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated v135.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:56:33.4472297Z",
+    "path": "releases/Perfect Dark Zero Reinstated v135",
+    "bytes": 998683861
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect.Dark.Zero.Reinstated.v135.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:56:33.4732060Z",
+    "path": "releases/Perfect Dark Zero Reinstated v135 Download",
+    "bytes": 491392183
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated v137.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:56:34.5537039Z",
+    "path": "releases/Perfect Dark Zero Reinstated v137",
+    "bytes": 1001112775
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect.Dark.Zero.Reinstated.v137.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:56:34.5807709Z",
+    "path": "releases/Perfect Dark Zero Reinstated v137 Download",
+    "bytes": 491948617
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated v138.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:56:35.6903803Z",
+    "path": "releases/Perfect Dark Zero Reinstated v138",
+    "bytes": 1002674827
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect.Dark.Zero.Reinstated.v138.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:56:35.7675510Z",
+    "path": "releases/Perfect Dark Zero Reinstated v138 Download",
+    "bytes": 492522663
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect Dark Zero Reinstated v139.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:56:36.8028070Z",
+    "path": "releases/Perfect Dark Zero Reinstated v139",
+    "bytes": 983638272
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "retained_archive": "releases/Perfect.Dark.Zero.Reinstated.v139.zip",
+    "retained_validation": null,
+    "deleted_at": "2026-12-03T22:56:36.9025500Z",
+    "path": "releases/Perfect Dark Zero Reinstated v139 Download",
+    "bytes": 490087523
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "path": "releases/Perfect Dark Zero Reinstated v140",
+    "retained_validation": null,
+    "bytes": 983643807,
+    "retained_archive": "releases/Perfect Dark Zero Reinstated v140.zip",
+    "deleted_at": "2026-12-03T22:56:52.4156940Z"
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "path": "releases/Perfect Dark Zero Reinstated v140 Download",
+    "retained_validation": null,
+    "bytes": 490090555,
+    "retained_archive": "releases/Perfect.Dark.Zero.Reinstated.v140.zip",
+    "deleted_at": "2026-12-03T22:56:52.4865863Z"
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "path": "releases/Perfect Dark Zero Reinstated v141",
+    "retained_validation": null,
+    "bytes": 990009949,
+    "retained_archive": "releases/Perfect Dark Zero Reinstated v141.zip",
+    "deleted_at": "2026-12-03T22:56:53.3066226Z"
+  },
+  {
+    "reason": "Expanded release exactly matches retained checksum-verified ZIP",
+    "path": "releases/Perfect Dark Zero Reinstated v141 Download",
+    "retained_validation": null,
+    "bytes": 492393523,
+    "retained_archive": "releases/Perfect.Dark.Zero.Reinstated.v141.zip",
+    "deleted_at": "2026-12-03T22:56:53.3761136Z"
+  }
+]
