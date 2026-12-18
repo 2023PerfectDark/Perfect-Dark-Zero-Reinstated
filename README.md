@@ -1,14 +1,21 @@
 # Perfect Dark Zero Reinstated
 
-## [Download the latest installer — 2.2 / v143](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller)
+## [Download the latest installer — 2.6 / v144](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller)
 
-**[Download installer ZIP](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/Perfect.Dark.Zero.Reinstated.v143.zip)** · [Release notes and verification](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) · [Current TU3 source backup](reinstated-tu3)
+**[Download installer ZIP](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/Perfect.Dark.Zero.Reinstated.v144.zip)** · [Release notes and verification](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) · [SHA-256 checksums](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/SHA256SUMS-v144.txt) · [TU3 source archive](reinstated-tu3)
 
-> **New update available: 2.2 (v143).** Already have Reinstated installed? You don't need to reinstall. Start the game and choose **Check for Updates** on the main menu: the in-game updater downloads and installs v143, and keeps your settings, saves, key bindings and earned progress. The installer is only for new installations, or if your copy cannot reach the menu.
+> **Already have Reinstated TU3?** Open **Check for Updates → Download update** on the main menu, then restart when prompted. The in-game update preserves your settings, key bindings, saves and progress.
 
-v143 adds Joanna's **first-person body**, a **Field of view tab** with live **view model** settings, the **DK Mode** cheat, the **Intrusive Thoughts Wins Again** achievement with its Invisibility unlock, the Data Core scientists' shout and a first-person camera that follows Joanna while climbing. It fixes the smear of the hands and weapon at a changed view model field of view. In Nightclub, the **Original play style** no longer gets the mod's added enemies or later spawns. Gadget screens (the Locktopus' rings and lights) stay on the gadget at any view model field of view. The mouse wheel scrolls through weapons both ways while switching, and switching weapons puts the Locktopus away. The room behind an opening door no longer flickers to sky, and going into cover with the weapon raised near a wall no longer stops you from firing. Back from Mission Mode returns to Game Style, which fades like the other screens, and the Cheats button moves like the others. The weapon menu shows the whole list and highlights the selected weapon when **Ignore weapon size** lets you carry more than its four slots hold.
+**New in v144** · Use **Options → Movies** to watch any of 35 cutscenes, play them in sequence or watch the credits. Reinstated now uses [PerfectDarkZeroRecomp 2.6](https://github.com/nikolaygorb/PerfectDarkZeroRecomp/releases/tag/2.6). This update improves cutscene motion, adds campaign FPS presets and ultrawide options, and brings Data Core ammo regeneration to Weapon Only challenges.
 
-v142 brought the Recomp 2.2 runtime, optional Native Vulkan upscaling and frame generation, the Nightclub dance-floor Easter egg and Invincibility reward, and corrected multiplayer bot head/body randomization with fitted button frames and reliable saving. Existing installations can use **Check for Updates** in the game. If your copy cannot reach the menu, use the installer above.
+<details>
+<summary>Previous updates</summary>
+
+v143 added Joanna's **first-person body**, a **Field of view tab** with live **view model** settings, the **DK Mode** cheat, the **Intrusive Thoughts Wins Again** achievement with its Invisibility unlock, the Data Core scientists' shout and a first-person camera that follows Joanna while climbing. It fixes the smear of the hands and weapon at a changed view model field of view. In Nightclub, the **Original play style** no longer gets the mod's added enemies or later spawns. Gadget screens (the Locktopus' rings and lights) stay on the gadget at any view model field of view. The mouse wheel scrolls through weapons both ways while switching, and switching weapons puts the Locktopus away. The room behind an opening door no longer flickers to sky, and going into cover with the weapon raised near a wall no longer stops you from firing. Back from Mission Mode returns to Game Style, which fades like the other screens, and the Cheats button moves like the others. The weapon menu shows the whole list and highlights the selected weapon when **Ignore weapon size** lets you carry more than its four slots hold.
+
+v142 brought the Recomp 2.2 runtime, optional Native Vulkan upscaling and frame generation, the Nightclub dance-floor Easter egg and Invincibility reward, and corrected multiplayer bot head/body randomization with fitted button frames and reliable saving.
+
+</details>
 
 Supports the original US ISO and **US Rev 1 ISO** as the main game source. Verified Rev 1 discs automatically include their disc DLC, skip the separate DLC page, and cannot use external Title Update 3. Detection checks disc contents rather than box branding. Includes Surface, optional completed-playthrough shaders, corrected player-list highlighting, and clickable OK/Cancel dialogs that restore mouse navigation afterward. See the release's VALIDATION.txt for test coverage and remaining limitations. Native Vulkan uses its own shader cache; the optional completed-playthrough cache seeds Xenos.
 
@@ -33,9 +40,9 @@ The enhancement explores that earlier style through optional gameplay rules, imp
 
 > This is an unofficial fan project, unaffiliated with Microsoft or Rare. You must provide files from your own legally owned copy of Perfect Dark Zero. The update is not a standalone copy of the game.
 
-## Included features and supported content — v143
+## Included features and supported content — v144
 
-This inventory describes the shipped TU3 enhancement. Implemented features are not automatically verified on every mission, model or GPU. [Verification checklist and known limitations](VERIFICATION.md) separates those cases. [Exact declared mod options](MOD-OPTIONS.md) records options, defaults and experimental labels from the shipped source.
+For the tested configurations and limitations, see the [v144 release notes](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) and the installer’s **VALIDATION.txt**. The [verification checklist](VERIFICATION.md) and [declared mod options](MOD-OPTIONS.md) cover the earlier v143 build.
 
 ### Game sources, installation and updates
 
@@ -47,8 +54,8 @@ This inventory describes the shipped TU3 enhancement. Implemented features are n
 - Optional Limited Edition bonus DVD PC viewer, with video/audio playback, seeking and keyboard/XInput controls. It does not port the original Xbox menu application.
 - Self-contained Setup download, verified staged installation, cancellation rollback, supplied Joanna artwork, comic reader, installer music and independent sound-effect switches.
 - Optional **Use the completed playthrough cache (recommended)** or **Build my own cache**. Shared Xenos cache contains shader microcode and D3D12 ROV/RTV/Vulkan pipeline descriptions; Native uses a separate cache.
-- In-game update checking, download/redownload, checksum validation, backups and preservation of settings/saves/progress. Updating from v142 and from v140 to v143 is tested offline.
-- In-game changelog, public source backup and release checksums.
+- The in-game updater checks for updates, verifies checksums and backs up files before installation. Offline upgrades to v144 passed with both the v140 and v143 update helpers.
+- In-game changelog and release checksums.
 
 ### Controls, camera and interface
 
@@ -62,21 +69,25 @@ This inventory describes the shipped TU3 enhancement. Implemented features are n
 - First-person breathing/head-roll controls, third-person/cover blinking timing fixes, visible stowed weapons (thigh pistols in first person too) with model-buffer safeguards.
 - Automatic forward-push climbing over eligible obstacles up to chest height, with minimum-height and clearance checks.
 - Startup intro skipping, cutscene subtitles, mission timer and HUD hiding.
+- **Options → Movies** includes **All Cutscenes**, **Play All** and **Credits**. A or left-click advances one scene. B or right-click returns to the previous scene. Start or Escape exits playback. Credits returns to Movies.
+- Controller navigation in the PD overlay, updated window focus handling, co-op mouse input and confirmation dialog handling.
 - PD-style extended options: sliding tabs, size/width sliders, consistent text sizing, selectable rows and contextual right-hand help.
 - Mouse navigation, wheel selection, click/accept and right-click/back; single-row lobby/Connected Players highlighting; clickable OK/Cancel dialogs with restored input after dismissal.
 - Held-movement recovery after brief focus changes, mouse-capture queue corrections and window responsiveness fixes.
 
 ### Display and rendering
 
-- Recomp 2.2 integration; Xenos D3D12/Vulkan, experimental D3D11, optional Native Vulkan. **Native Vulkan, its upscaling support and frame-generation controls come from [nikolaygorb / PerfectDarkZeroRecomp](https://github.com/nikolaygorb/PerfectDarkZeroRecomp). Reinstated integrates that upstream work into its TU3 build.**
+- Recomp 2.6 supports Xenos D3D12, Xenos Vulkan, experimental Xenos D3D11 and optional Native Vulkan. **Native Vulkan, its upscaling support and frame-generation controls come from [nikolaygorb / PerfectDarkZeroRecomp](https://github.com/nikolaygorb/PerfectDarkZeroRecomp). Reinstated integrates that upstream work into its TU3 build.**
 - Native FSR, XeSS, DLSS and frame-generation controls where supported by hardware; frame generation defaults off.
 - Native object motion for the first-person hands and weapon, for upscaling and frame generation. With either on, the renderer reserves up to 320 MB of video memory for motion tracking; `native_scene_object_motion_vertices` lowers it.
 - The game's own motion blur uses the hands' and weapon's previous position at their own field of view (no smear while standing still).
 - Output resolution choices from 240p to 4K, window/fullscreen controls, aspect-ratio choice, VSync, render-target mode, internal resolution scaling, anti-aliasing and filtering controls.
+- Game aspect choices include 16:9, Match screen, 21:9 and 32:9 with centered HUD and adjusted pointer coordinates. Use the resolution-scale slider and separate switches for motion blur and depth of field.
 - Live supported Xenos display changes; Native resolution scale and renderer changes still require restart. Borderless output follows the desktop.
 - Background shader compilation or waiting for shaders, graphics presets and shadow-lift control.
-- High-frame-rate physics/collision fixes, optional scripted-camera/menu frame cap, D3D12 presentation/VSync correction and Native presentation memory-leak correction.
-- Fresh defaults: VSync off, aspect preservation off, scripted-camera cap off, background shader compilation on. Saved choices are retained.
+- Frame pacing for solo gameplay and scripted cameras. Choose 30, 60, 100, 120, 144 or 240 FPS, Adaptive 120/60 or Unrestricted. GPU wait supports Spin, Yield, Sleep and Pause. **F10** toggles the counter for real frames, generated frames, frame time and game-loop tick rate.
+- High-frame-rate physics and collision fixes, D3D12 VSync and presentation improvements, Native memory leak fix and deferred Vulkan cache saves during movies.
+- New installations start with VSync and aspect preservation off and background shader compilation on. Updates retain saved choices.
 
 ### Campaign rules, cheats and challenges
 
@@ -86,6 +97,8 @@ This inventory describes the shipped TU3 enhancement. Implemented features are n
 - Headshots Only: enemy body bullets cause no damage; headshots and explosions retain native damage. This is not a universal instant-kill rule.
 - Backpack Reload: unequipped weapons refill using reserve ammunition.
 - Invisibility, Invincibility, DK Mode, Alerted Guards, custom mission mode and weapon-only challenge/progression entries with their applicable unlock rules.
+- Weapon Only challenges start with 800 rounds in reserve and use Data Core's ammo regeneration.
+- AI fixes for dodging, cover, corners, grenades and voice cues, plus corrections to zoomed auto-aim, nearby effects, camera and sentry motors.
 - **DK Mode:** every character gets a big head, long arms and a large weapon, with bullet hit areas that grow with them. Unlocked by missing three headshots while aiming at maximum zoom.
 - **Intrusive Thoughts Wins Again:** shoot yourself in the leg while the first-person body shows; unlocks Invisibility.
 - Custom-mode enemy health, damage, accuracy and reaction controls.
@@ -97,6 +110,7 @@ This inventory describes the shipped TU3 enhancement. Implemented features are n
 - Surface custom mission content: terrain, cabin/scenery, boxes, music, Klobb pickup support and red barrels.
 - Joanna Short Dress appearance for Nightclub and corresponding character/hand assets.
 - Data Core: when the lift leaves the last living scientists behind, one of them shouts after Joanna, in the installed dub language.
+- The Data Core interlude adds a spiderbot detonation and sound behind the wall. Movie timing updates cover camera and character movement, scene transitions, texture preloading and the Nightclub speedboat and dock sequence.
 - Nightclub added dancers in every play style; added guards in Modern and Classic only (the **Original** play style keeps Mission 1's own enemies, with no added guards and no later spawns from the mod). Distributed placement, concealed forward guard spawning, cancellation of unspent quotas after player progression, wall checks/cleanup for added actors, and reduced additions at seven upstairs-room spawn anchors.
 - Stair guards released from fixed-post restrictions after the alarm; slower interior recognition amid fleeing dancers; suppressed muzzle-noise filtering while damage, impacts and witnessed attacks still matter.
 - Nightclub unarmed, pre-alarm figure-eight camera sway while stationary or moving. Ten stationary seconds on the dance floor earn **She too surrendered to the music** and unlock Invincibility across difficulties/play styles without enabling it automatically.
@@ -179,12 +193,12 @@ In the game's menus, left-click selects, right-click goes back, middle-click sen
 | Tab | Options |
 | --- | --- |
 | Controls | Direct mouse look, sensitivity, axis inversion, walking speed, mouse menu navigation, key bindings, aim trigger pressure |
-| Graphics | Renderer, render target mode, shader compilation, quality preset, shadow lift, texture filtering, anti-aliasing and resolution scale; with Native Vulkan, upscaling and frame generation. Options shown depend on the running renderer |
+| Graphics | Renderer, render target mode, shader compilation, quality preset, shadow lift, texture filtering, anti-aliasing, resolution scale, motion blur, depth of field, simple upscaler and sharpening. Native Vulkan adds temporal upscaling and frame generation where supported |
 | Gameplay | Voice and display language, intro skipping, mission timer, cutscene subtitles, weapon aim poses, automatic fire while zoomed, sniper headshot gore and its lifetime |
 | Cheats | Invisibility, Invincibility and DK Mode once unlocked; backpack reload, training ammo refill, ignore weapon size |
 | Achievements | Unlocked and locked achievements with their requirements |
 | Interface | Hide HUD, menu size and width |
-| Display | Display mode, output resolution, VSync, aspect ratio, 60 FPS cap for menus and scripted cameras |
+| Display | Display mode, monitor, output resolution, VSync, game aspect, aspect preservation, campaign FPS preset, GPU wait, detailed FPS counter |
 | Field of view | First-person, third-person and view model field of view; first-person body and its offsets, visible holstered weapons, third-person camera, breathing sway/head roll, view model position |
 
 The play style (**Original**, **Modern** or **Classic**) is chosen on the **Game Style** screen.
@@ -216,7 +230,7 @@ Saved in the game's `settings` folder. Close the game before editing them by han
 | `user_language` | Chosen in Setup | Text: `1` English, `2` Japanese, `3` German, `4` French, `5` Spanish (Europe), `6` Italian, `7` Korean, `8` Chinese, `10` Spanish (Latin America) |
 | `pdz_dub_language` | Chosen in Setup | Voices: `0` English, `1` German, `2` Japanese, `3` Spanish (Latin America), `4` Spanish (Europe), `5` French, `6` Italian |
 
-Languages depend on your copy's `assets/pdz/ASSETS/loc/` files. A setting cannot add missing localized audio or text. See [MOD-OPTIONS.md](MOD-OPTIONS.md) for more options and their defaults.
+Languages depend on your copy's `assets/pdz/ASSETS/loc/` files. A setting cannot add missing localized audio or text. See [MOD-OPTIONS.md](MOD-OPTIONS.md) for the v143 settings reference.
 
 ## How it runs
 
@@ -224,7 +238,7 @@ PerfectDarkZeroRecomp uses the [ReXGlue SDK](https://github.com/rexglue/rexglue-
 
 ## Building the source
 
-**Source availability:** the current enhancement sources, generated TU3 translation, SDK patch, tests, installer sources and packaging tools are backed up under [`reinstated-tu3`](reinstated-tu3). Read its README and BASELINES.json for the matching dependencies and build layout. It is a source backup, not a verified one-command clean-machine build. The root tree below preserves the older upstream build layout.
+The [December 3 source backup](reinstated-tu3) covers v143. See its README and BASELINES.json for the matching dependencies and build layout. The root tree below preserves the older upstream build layout.
 
 The Windows build requires **CMake 3.25+**, **Ninja**, and **Clang/LLVM**, along with the required Windows development toolchain. MSVC alone is insufficient. Windows is the tested target; Linux and macOS presets do not imply enhancement support on those platforms.
 
