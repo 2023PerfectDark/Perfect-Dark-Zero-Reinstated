@@ -1,15 +1,17 @@
 # Perfect Dark Zero Reinstated
 
-## [Download the latest installer — 2.6 / v144](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller)
+## [Download the latest installer — 2.7 / v145](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller)
 
-**[Download installer ZIP](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/Perfect.Dark.Zero.Reinstated.v144.zip)** · [Release notes and verification](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) · [SHA-256 checksums](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/SHA256SUMS-v144.txt) · [TU3 source archive](reinstated-tu3)
+**[Download installer ZIP](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/Perfect.Dark.Zero.Reinstated.v145.zip)** · [Release notes and verification](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) · [SHA-256 checksums](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/SHA256SUMS-v145.txt) · [TU3 source archive](reinstated-tu3)
 
 > **Already have Reinstated TU3?** Open **Check for Updates → Download update** on the main menu, then restart when prompted. The in-game update preserves your settings, key bindings, saves and progress.
 
-**New in v144** · Use **Options → Movies** to watch any of 35 cutscenes, play them in sequence or watch the credits. Reinstated now uses [PerfectDarkZeroRecomp 2.6](https://github.com/nikolaygorb/PerfectDarkZeroRecomp/releases/tag/2.6). This update improves cutscene motion, adds campaign FPS presets and ultrawide options, and brings Data Core ammo regeneration to Weapon Only challenges.
+**New in v145** · Reinstated now runs on [PerfectDarkZeroRecomp 2.7](https://github.com/nikolaygorb/PerfectDarkZeroRecomp/releases/tag/2.7). This release updates movie audio and keeps Reinstated’s cutscene timing fixes. It also adds campaign uses for the Jackal EMP Marker, improves mouse aiming and expands character variants and damage effects.
 
 <details>
 <summary>Previous updates</summary>
+
+v144 added **Options → Movies** with 35 cutscenes, Play All and Credits. It updated the runtime to Recomp 2.6, improved cutscene motion and added campaign FPS presets, ultrawide options and Data Core ammo regeneration for Weapon Only challenges.
 
 v143 added Joanna's **first-person body**, a **Field of view tab** with live **view model** settings, the **DK Mode** cheat, the **Intrusive Thoughts Wins Again** achievement with its Invisibility unlock, the Data Core scientists' shout and a first-person camera that follows Joanna while climbing. It fixes the smear of the hands and weapon at a changed view model field of view. In Nightclub, the **Original play style** no longer gets the mod's added enemies or later spawns. Gadget screens (the Locktopus' rings and lights) stay on the gadget at any view model field of view. The mouse wheel scrolls through weapons both ways while switching, and switching weapons puts the Locktopus away. The room behind an opening door no longer flickers to sky, and going into cover with the weapon raised near a wall no longer stops you from firing. Back from Mission Mode returns to Game Style, which fades like the other screens, and the Cheats button moves like the others. The weapon menu shows the whole list and highlights the selected weapon when **Ignore weapon size** lets you carry more than its four slots hold.
 
@@ -40,9 +42,9 @@ The enhancement explores that earlier style through optional gameplay rules, imp
 
 > This is an unofficial fan project, unaffiliated with Microsoft or Rare. You must provide files from your own legally owned copy of Perfect Dark Zero. The update is not a standalone copy of the game.
 
-## Included features and supported content — v144
+## Included features and supported content — v145
 
-For the tested configurations and limitations, see the [v144 release notes](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) and the installer’s **VALIDATION.txt**. The [verification checklist](VERIFICATION.md) and [declared mod options](MOD-OPTIONS.md) cover the earlier v143 build.
+For the tested configurations and limitations, see the [v145 release notes](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) and the installer’s **VALIDATION.txt**. The [verification checklist](VERIFICATION.md) and [declared mod options](MOD-OPTIONS.md) cover the earlier v143 build.
 
 ### Game sources, installation and updates
 
@@ -54,12 +56,14 @@ For the tested configurations and limitations, see the [v144 release notes](http
 - Optional Limited Edition bonus DVD PC viewer, with video/audio playback, seeking and keyboard/XInput controls. It does not port the original Xbox menu application.
 - Self-contained Setup download, verified staged installation, cancellation rollback, supplied Joanna artwork, comic reader, installer music and independent sound-effect switches.
 - Optional **Use the completed playthrough cache (recommended)** or **Build my own cache**. Shared Xenos cache contains shader microcode and D3D12 ROV/RTV/Vulkan pipeline descriptions; Native uses a separate cache.
-- The in-game updater checks for updates, verifies checksums and backs up files before installation. Offline upgrades to v144 passed with both the v140 and v143 update helpers.
+- The in-game updater checks for updates, verifies checksums and backs up files before installation. Offline upgrades to v145 passed with the v140, v143 and v144 update helpers.
 - In-game changelog and release checksums.
 
 ### Controls, camera and interface
 
 - Keyboard/mouse and controller input; creator-selected keyboard/mouse defaults, configurable bindings, explicit save feedback, duplicate-binding warnings, reset confirmation, middle-button/wheel binding and adjustable editor text.
+- Jetpack aiming uses the same mouse sensitivity, zoom scaling and inversion as the stationary M60 turret. Mouse movement steers RPG Wire Fire.
+- **All weapon aim poses** adjusts the alignment of sights and visibility through optics, including the M60 rear aperture.
 - Direct mouse look, sensitivity, axis inversion, aim pressure/zoom wheel and configurable walking speed.
 - **Field of view tab:** field of view, separate third-person field of view, camera and character settings and view model settings. Double-click a slider to restore its default.
 - **First-person body**, on by default: Joanna's own body with one pair of arms, camera-distance and one-handed/two-handed offset sliders. Native cover, third person, rolls, cutscenes, shadows and other cameras keep the native full body.
@@ -77,7 +81,7 @@ For the tested configurations and limitations, see the [v144 release notes](http
 
 ### Display and rendering
 
-- Recomp 2.6 supports Xenos D3D12, Xenos Vulkan, experimental Xenos D3D11 and optional Native Vulkan. **Native Vulkan, its upscaling support and frame-generation controls come from [nikolaygorb / PerfectDarkZeroRecomp](https://github.com/nikolaygorb/PerfectDarkZeroRecomp). Reinstated integrates that upstream work into its TU3 build.**
+- Recomp 2.7 supports Xenos D3D12, Xenos Vulkan, experimental Xenos D3D11 and optional Native Vulkan. **Native Vulkan, its upscaling support and frame-generation controls come from [nikolaygorb / PerfectDarkZeroRecomp](https://github.com/nikolaygorb/PerfectDarkZeroRecomp). Reinstated integrates that upstream work into its TU3 build.**
 - Native FSR, XeSS, DLSS and frame-generation controls where supported by hardware; frame generation defaults off.
 - Native object motion for the first-person hands and weapon, for upscaling and frame generation. With either on, the renderer reserves up to 320 MB of video memory for motion tracking; `native_scene_object_motion_vertices` lowers it.
 - The game's own motion blur uses the hands' and weapon's previous position at their own field of view (no smear while standing still).
@@ -92,6 +96,9 @@ For the tested configurations and limitations, see the [v144 release notes](http
 ### Campaign rules, cheats and challenges
 
 - Original, Modern and Classic play styles, with style-dependent health/combat behavior and zoomed automatic-fire handling.
+- **Jackal EMP Marker** toggles with secondary fire. Turn off **Toggle Jackal EMP Marker** under **Gameplay → Weapons** for hold-to-use. In campaign, the red laser tags enemies without a timer and can disable security cameras and automatic turrets for five seconds. Switching the marker on or off plays the RCP target finder sound.
+- Eligible generic dataDyne guards have a 50% chance of a female variant and eligible Carrington agents have a 1% chance. The variants use matching combat voices. Scripted speakers keep their original roles when no matching dialogue exists.
+- Campaign damage effects include multiple arm and leg hit locations, textured cut surfaces and breakable helmets on supported models. First-person leg hits can leave blood marks while keeping the view clear. **Blood decal limit** controls how many marks remain, from 10 to 160. New marks replace the oldest first.
 - Modern solo full health recovery and checkpoint availability/retention through Dark Agent.
 - Manual Reload: empty magazines require Reload, including after pressing Fire.
 - Headshots Only: enemy body bullets cause no damage; headshots and explosions retain native damage. This is not a universal instant-kill rule.
@@ -194,7 +201,7 @@ In the game's menus, left-click selects, right-click goes back, middle-click sen
 | --- | --- |
 | Controls | Direct mouse look, sensitivity, axis inversion, walking speed, mouse menu navigation, key bindings, aim trigger pressure |
 | Graphics | Renderer, render target mode, shader compilation, quality preset, shadow lift, texture filtering, anti-aliasing, resolution scale, motion blur, depth of field, simple upscaler and sharpening. Native Vulkan adds temporal upscaling and frame generation where supported |
-| Gameplay | Voice and display language, intro skipping, mission timer, cutscene subtitles, weapon aim poses, automatic fire while zoomed, sniper headshot gore and its lifetime |
+| Gameplay | Voice and display language, intro skipping, mission timer, cutscene subtitles, weapon aim poses, Jackal EMP Marker toggle, automatic fire while zoomed, sniper headshot gore, its lifetime and blood decal limit |
 | Cheats | Invisibility, Invincibility and DK Mode once unlocked; backpack reload, training ammo refill, ignore weapon size |
 | Achievements | Unlocked and locked achievements with their requirements |
 | Interface | Hide HUD, menu size and width |
