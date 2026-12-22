@@ -1,15 +1,17 @@
 # Perfect Dark Zero Reinstated
 
-## [Download the latest installer — 2.7 / v145](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller)
+## [Download the latest installer — 2.7 / v146](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller)
 
-**[Download installer ZIP](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/Perfect.Dark.Zero.Reinstated.v145.zip)** · [Release notes and verification](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) · [SHA-256 checksums](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/SHA256SUMS-v145.txt) · [TU3 source archive](reinstated-tu3)
+**[Download installer ZIP](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/Perfect.Dark.Zero.Reinstated.v146.zip)** · [Release notes and verification](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) · [SHA-256 checksums](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/SHA256SUMS-v146.txt) · [TU3 source archive](reinstated-tu3)
 
 > **Already have Reinstated TU3?** Open **Check for Updates → Download update** on the main menu, then restart when prompted. The in-game update preserves your settings, key bindings, saves and progress.
 
-**New in v145** · Reinstated now runs on [PerfectDarkZeroRecomp 2.7](https://github.com/nikolaygorb/PerfectDarkZeroRecomp/releases/tag/2.7). This release updates movie audio and keeps Reinstated’s cutscene timing fixes. It also adds campaign uses for the Jackal EMP Marker, improves mouse aiming and expands character variants and damage effects.
+**New in v146** · Switch **Game aspect** in **Extended Options → Display** while playing. Choosing **16:9** now restores the original camera view after switching to ultrawide. Select **Save settings** to keep the choice for your next launch.
 
 <details>
 <summary>Previous updates</summary>
+
+v145 updated Reinstated to [PerfectDarkZeroRecomp 2.7](https://github.com/nikolaygorb/PerfectDarkZeroRecomp/releases/tag/2.7). It updated movie audio and retained Reinstated’s cutscene timing fixes. It also added campaign uses for the Jackal EMP Marker, improved mouse aiming and expanded character variants and damage effects.
 
 v144 added **Options → Movies** with 35 cutscenes, Play All and Credits. It updated the runtime to Recomp 2.6, improved cutscene motion and added campaign FPS presets, ultrawide options and Data Core ammo regeneration for Weapon Only challenges.
 
@@ -42,9 +44,9 @@ The enhancement explores that earlier style through optional gameplay rules, imp
 
 > This is an unofficial fan project, unaffiliated with Microsoft or Rare. You must provide files from your own legally owned copy of Perfect Dark Zero. The update is not a standalone copy of the game.
 
-## Included features and supported content — v145
+## Included features and supported content — v146
 
-For the tested configurations and limitations, see the [v145 release notes](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) and the installer’s **VALIDATION.txt**. The [verification checklist](VERIFICATION.md) and [declared mod options](MOD-OPTIONS.md) cover the earlier v143 build.
+For the tested configurations and limitations, see the [v146 release notes](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) and the installer’s **VALIDATION.txt**. The [verification checklist](VERIFICATION.md) and [declared mod options](MOD-OPTIONS.md) cover the earlier v143 build.
 
 ### Game sources, installation and updates
 
@@ -56,7 +58,7 @@ For the tested configurations and limitations, see the [v145 release notes](http
 - Optional Limited Edition bonus DVD PC viewer, with video/audio playback, seeking and keyboard/XInput controls. It does not port the original Xbox menu application.
 - Self-contained Setup download, verified staged installation, cancellation rollback, supplied Joanna artwork, comic reader, installer music and independent sound-effect switches.
 - Optional **Use the completed playthrough cache (recommended)** or **Build my own cache**. Shared Xenos cache contains shader microcode and D3D12 ROV/RTV/Vulkan pipeline descriptions; Native uses a separate cache.
-- The in-game updater checks for updates, verifies checksums and backs up files before installation. Offline upgrades to v145 passed with the v140, v143 and v144 update helpers.
+- The in-game updater checks for updates, verifies checksums and backs up files before installation. Offline upgrades to v145 passed with the v140, v143 and v144 update helpers. The v145 to v146 upgrade also passed in an isolated test.
 - In-game changelog and release checksums.
 
 ### Controls, camera and interface
@@ -86,7 +88,8 @@ For the tested configurations and limitations, see the [v145 release notes](http
 - Native object motion for the first-person hands and weapon, for upscaling and frame generation. With either on, the renderer reserves up to 320 MB of video memory for motion tracking; `native_scene_object_motion_vertices` lowers it.
 - The game's own motion blur uses the hands' and weapon's previous position at their own field of view (no smear while standing still).
 - Output resolution choices from 240p to 4K, window/fullscreen controls, aspect-ratio choice, VSync, render-target mode, internal resolution scaling, anti-aliasing and filtering controls.
-- Game aspect choices include 16:9, Match screen, 21:9 and 32:9 with centered HUD and adjusted pointer coordinates. Use the resolution-scale slider and separate switches for motion blur and depth of field.
+- **Game aspect** switches immediately between 16:9, Match screen, 21:9 and 32:9. Match screen follows the window between 16:9 and 32:9. The HUD, mouse and weather effects follow the picture. Selecting a ratio enables **Preserve aspect ratio**. Turn it off to stretch the image.
+- Use the resolution-scale slider and separate switches for motion blur and depth of field.
 - Live supported Xenos display changes; Native resolution scale and renderer changes still require restart. Borderless output follows the desktop.
 - Background shader compilation or waiting for shaders, graphics presets and shadow-lift control.
 - Frame pacing for solo gameplay and scripted cameras. Choose 30, 60, 100, 120, 144 or 240 FPS, Adaptive 120/60 or Unrestricted. GPU wait supports Spin, Yield, Sleep and Pause. **F10** toggles the counter for real frames, generated frames, frame time and game-loop tick rate.
