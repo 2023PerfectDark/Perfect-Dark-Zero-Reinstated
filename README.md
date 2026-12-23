@@ -1,15 +1,19 @@
 # Perfect Dark Zero Reinstated
 
-## [Download the latest installer — 2.7 / v146](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller)
+## [Download the latest installer — 2.8 / v147](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller)
 
-**[Download installer ZIP](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/Perfect.Dark.Zero.Reinstated.v146.zip)** · [Release notes and verification](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) · [SHA-256 checksums](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/SHA256SUMS-v146.txt) · [TU3 source archive](reinstated-tu3)
+**[Download installer ZIP](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/Perfect.Dark.Zero.Reinstated.v147.zip)** · [Release notes and verification](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) · [SHA-256 checksums](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/SHA256SUMS-v147.txt) · [TU3 source archive](reinstated-tu3)
 
 > **Already have Reinstated TU3?** Open **Check for Updates → Download update** on the main menu, then restart when prompted. The in-game update preserves your settings, key bindings, saves and progress.
 
-**New in v146** · Switch **Game aspect** in **Extended Options → Display** while playing. Choosing **16:9** now restores the original camera view after switching to ultrawide. Select **Save settings** to keep the choice for your next launch.
+**New in v147** · Reinstated now uses [nikolaygorb’s PerfectDarkZeroRecomp 2.8](https://github.com/nikolaygorb/PerfectDarkZeroRecomp/releases/tag/2.8), with CPU and GPU optimizations, longer light draw distances and improved handling of left and right keyboard modifiers.
+
+**Compare graphics** · Pause a mission, then go to **Extended Options → Graphics → Compare graphics**. After changing a supported setting, press **C** or controller **Y**. Drag the divider or use **Left** and **Right** to compare the same view. Choose **Use before** or **Keep after**, then select **Save settings**.
 
 <details>
 <summary>Previous updates</summary>
+
+**v146** · Switch **Game aspect** in **Extended Options → Display** while playing. Choosing **16:9** now restores the original camera view after switching to ultrawide. Select **Save settings** to keep the choice for your next launch.
 
 v145 updated Reinstated to [PerfectDarkZeroRecomp 2.7](https://github.com/nikolaygorb/PerfectDarkZeroRecomp/releases/tag/2.7). It updated movie audio and retained Reinstated’s cutscene timing fixes. It also added campaign uses for the Jackal EMP Marker, improved mouse aiming and expanded character variants and damage effects.
 
@@ -44,9 +48,9 @@ The enhancement explores that earlier style through optional gameplay rules, imp
 
 > This is an unofficial fan project, unaffiliated with Microsoft or Rare. You must provide files from your own legally owned copy of Perfect Dark Zero. The update is not a standalone copy of the game.
 
-## Included features and supported content — v146
+## Included features and supported content — v147
 
-For the tested configurations and limitations, see the [v146 release notes](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) and the installer’s **VALIDATION.txt**. The [verification checklist](VERIFICATION.md) and [declared mod options](MOD-OPTIONS.md) cover the earlier v143 build.
+For the tested configurations and limitations, see the [v147 release notes](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) and the installer’s **VALIDATION.txt**. The [verification checklist](VERIFICATION.md) and [declared mod options](MOD-OPTIONS.md) cover the earlier v143 build.
 
 ### Game sources, installation and updates
 
@@ -57,8 +61,8 @@ For the tested configurations and limitations, see the [v146 release notes](http
 - English, French, Latin American Spanish, German, European Spanish, Italian, Japanese, Traditional Chinese and Korean display sources; Japanese voices from the matching source. Chinese/Korean are not separate voice packs.
 - Optional Limited Edition bonus DVD PC viewer, with video/audio playback, seeking and keyboard/XInput controls. It does not port the original Xbox menu application.
 - Self-contained Setup download, verified staged installation, cancellation rollback, supplied Joanna artwork, comic reader, installer music and independent sound-effect switches.
-- Optional **Use the completed playthrough cache (recommended)** or **Build my own cache**. Shared Xenos cache contains shader microcode and D3D12 ROV/RTV/Vulkan pipeline descriptions; Native uses a separate cache.
-- The in-game updater checks for updates, verifies checksums and backs up files before installation. Offline upgrades to v145 passed with the v140, v143 and v144 update helpers. The v145 to v146 upgrade also passed in an isolated test.
+- Optional **Use the completed playthrough cache (recommended)** or **Build my own cache**. The optional cache includes shared Xenos shader microcode. Recomp 2.8 builds compatible pipelines locally. Native Vulkan uses a separate cache.
+- The in-game updater checks for updates, verifies checksums and backs up files before installation. Offline upgrades to v145 passed with the v140, v143 and v144 update helpers. Isolated upgrades from v145 to v146 and from v146 to v147 also passed.
 - In-game changelog and release checksums.
 
 ### Controls, camera and interface
@@ -83,7 +87,7 @@ For the tested configurations and limitations, see the [v146 release notes](http
 
 ### Display and rendering
 
-- Recomp 2.7 supports Xenos D3D12, Xenos Vulkan, experimental Xenos D3D11 and optional Native Vulkan. **Native Vulkan, its upscaling support and frame-generation controls come from [nikolaygorb / PerfectDarkZeroRecomp](https://github.com/nikolaygorb/PerfectDarkZeroRecomp). Reinstated integrates that upstream work into its TU3 build.**
+- Recomp 2.8 supports Xenos D3D12, Xenos Vulkan, experimental Xenos D3D11 and optional Native Vulkan. **Native Vulkan, its upscaling support and frame-generation controls come from [nikolaygorb / PerfectDarkZeroRecomp](https://github.com/nikolaygorb/PerfectDarkZeroRecomp). Reinstated integrates that upstream work into its TU3 build.**
 - Native FSR, XeSS, DLSS and frame-generation controls where supported by hardware; frame generation defaults off.
 - Native object motion for the first-person hands and weapon, for upscaling and frame generation. With either on, the renderer reserves up to 320 MB of video memory for motion tracking; `native_scene_object_motion_vertices` lowers it.
 - The game's own motion blur uses the hands' and weapon's previous position at their own field of view (no smear while standing still).
@@ -91,6 +95,8 @@ For the tested configurations and limitations, see the [v146 release notes](http
 - **Game aspect** switches immediately between 16:9, Match screen, 21:9 and 32:9. Match screen follows the window between 16:9 and 32:9. The HUD, mouse and weather effects follow the picture. Selecting a ratio enables **Preserve aspect ratio**. Turn it off to stretch the image.
 - Use the resolution-scale slider and separate switches for motion blur and depth of field.
 - Live supported Xenos display changes; Native resolution scale and renderer changes still require restart. Borderless output follows the desktop.
+- **Far lighting** and **Light distance** default to Auto. Discrete GPUs use far lighting at 2× distance. Integrated GPUs use the original distance with far lighting off. Manual distance choices are Original, 1.5×, 2× and 4×.
+- **Compare graphics** supports texture filtering, far lighting and light distance. Native Vulkan adds temporal upscaling and upscaler mode comparisons. Xenos adds native 2× anti-aliasing comparisons.
 - Background shader compilation or waiting for shaders, graphics presets and shadow-lift control.
 - Frame pacing for solo gameplay and scripted cameras. Choose 30, 60, 100, 120, 144 or 240 FPS, Adaptive 120/60 or Unrestricted. GPU wait supports Spin, Yield, Sleep and Pause. **F10** toggles the counter for real frames, generated frames, frame time and game-loop tick rate.
 - High-frame-rate physics and collision fixes, D3D12 VSync and presentation improvements, Native memory leak fix and deferred Vulkan cache saves during movies.
@@ -203,7 +209,7 @@ In the game's menus, left-click selects, right-click goes back, middle-click sen
 | Tab | Options |
 | --- | --- |
 | Controls | Direct mouse look, sensitivity, axis inversion, walking speed, mouse menu navigation, key bindings, aim trigger pressure |
-| Graphics | Renderer, render target mode, shader compilation, quality preset, shadow lift, texture filtering, anti-aliasing, resolution scale, motion blur, depth of field, simple upscaler and sharpening. Native Vulkan adds temporal upscaling and frame generation where supported |
+| Graphics | Renderer, render target mode, shader compilation, quality preset, shadow lift, far lighting, light distance, graphics comparison, texture filtering, anti-aliasing, resolution scale, motion blur, depth of field, simple upscaler and sharpening. Native Vulkan adds temporal upscaling and frame generation where supported |
 | Gameplay | Voice and display language, intro skipping, mission timer, cutscene subtitles, weapon aim poses, Jackal EMP Marker toggle, automatic fire while zoomed, sniper headshot gore, its lifetime and blood decal limit |
 | Cheats | Invisibility, Invincibility and DK Mode once unlocked; backpack reload, training ammo refill, ignore weapon size |
 | Achievements | Unlocked and locked achievements with their requirements |
