@@ -1,0 +1,157 @@
+diff --git a/src/update_service.h b/src/update_service.h
+--- a/src/update_service.h
++++ b/src/update_service.h
+@@ -3,6 +3,7 @@
+ #include <vector>
+ namespace pdz_update {
+ struct Status { std::string phase="idle", message="Check for updates to the modded recomp."; int percent=0, seconds=-1; };
++bool LauncherManaged();
+ Status Poll();
+ void Check();
+ void Download();
+diff --git a/src/update_service.cpp b/src/update_service.cpp
+--- a/src/update_service.cpp
++++ b/src/update_service.cpp
+@@ -11,6 +11,14 @@
+ #include <SDL3/SDL.h>
+ 
+ namespace pdz_update {
++bool LauncherManaged() {
++  // The launcher owns the installation for the lifetime of this process.
++  static const bool managed = [] {
++    wchar_t value[2]{};
++    return GetEnvironmentVariableW(L"RECOMPLAUNCHER", value, 2) == 1 && value[0] == L'1';
++  }();
++  return managed;
++}
+ namespace {
+ namespace fs=std::filesystem;
+ using Clock=std::chrono::steady_clock;
+@@ -21,6 +29,7 @@
+ Clock::time_point deadline{}, lastPoll{};
+ fs::path Root() { wchar_t path[32768]{}; GetModuleFileNameW(nullptr,path,32768); return fs::path(path).parent_path(); }
+ bool Launch(const wchar_t* action) {
++  if(LauncherManaged())return false;
+   try {
+     const auto root=Root(), work=root/L".pdz-update";
+     fs::create_directories(work);
+@@ -44,7 +53,7 @@
+ }
+ bool Active() { return worker&&WaitForSingleObject(worker,0)==WAIT_TIMEOUT; }
+ void Start(const wchar_t* action) {
+-  if(Active()||restarting)return;
++  if(LauncherManaged()||Active()||restarting)return;
+   if(worker){CloseHandle(worker);worker=nullptr;}
+   waiting=false;deadline={};
+   std::error_code ec;fs::remove(Root()/L".pdz-update/status.txt",ec);
+@@ -57,6 +66,7 @@
+ void Redownload(){std::lock_guard lock(mutex);Start(L"Redownload");}
+ void Wait(){std::lock_guard lock(mutex);waiting=true;status.seconds=-1;}
+ void Restart(){
++  if(LauncherManaged())return;
+   std::lock_guard lock(mutex);
+   if(status.phase!="ready"||Active()||restarting)return;
+   if(worker){CloseHandle(worker);worker=nullptr;}
+@@ -69,6 +79,7 @@
+   if(Launch(L"Install")){restarting=true;status={"installing","Closing the game to install the update..."};PostMessageW(window,WM_CLOSE,0,0);}
+ }
+ Status Poll(){
++  if(LauncherManaged())return {"managed","RecompLauncher manages updates."};
+   std::lock_guard lock(mutex);const auto now=Clock::now();
+   if(now-lastPoll>std::chrono::milliseconds(200)&&!restarting){
+     lastPoll=now;
+@@ -94,8 +105,8 @@
+   }
+   return status;
+ }
+-bool Successful(){std::error_code ec;return fs::is_regular_file(Root()/L".pdz-update/success.json",ec);}
+-void Acknowledge(){std::error_code ec;fs::remove(Root()/L".pdz-update/success.json",ec);}
++bool Successful(){if(LauncherManaged())return false;std::error_code ec;return fs::is_regular_file(Root()/L".pdz-update/success.json",ec);}
++void Acknowledge(){if(LauncherManaged())return;std::error_code ec;fs::remove(Root()/L".pdz-update/success.json",ec);}
+ std::vector<std::u16string> ReadChangelog(){
+   try {
+     std::ifstream file(Root()/L"mod_assets/updater/changelog.txt",std::ios::binary);
+diff --git a/src/native_campaign.cpp b/src/native_campaign.cpp
+--- a/src/native_campaign.cpp
++++ b/src/native_campaign.cpp
+@@ -155,7 +155,7 @@
+   if(call.r3.s32<0)return;
+   const auto h=REX_LOAD_U32(out);if(!h)return;
+   SetText(call,h,u"CheckForUpdates",base,0x820A9608);
+-  SetText(call,h,u"CHECK FOR UPDATES",base);
++  SetText(call,h,pdz_update::LauncherManaged()?u"CHANGELOGS":u"CHECK FOR UPDATES",base);
+   
+   call.r3.u64=REX_LOAD_U32(parent);call.r4.u64=h;sub_8278A3B8(call,base);
+   if(call.r3.s32<0){call.r3.u64=h;sub_82786628(call,base);return;}
+@@ -335,7 +335,7 @@
+     return;
+   }
+   if(updatePage==4){updatePage=1;UpdateLabels(call,base);return;}
+-  if(updatePage!=3){CloseUpdates(call,base);return;}
++  if(updatePage!=3||pdz_update::LauncherManaged()){CloseUpdates(call,base);return;}
+   updatePage=2;UpdateLabels(call,base);
+   call.r3.u64=updateControls[2];call.r4.u64=255;sub_8278F328(call,base);
+ }
+@@ -360,7 +360,11 @@
+     for(auto& h:found){if(!h||!Element(call,h,base))return false;call.r3.u64=h;sub_8277BE58(call,base);h=call.r3.u32;}
+     updateControls=found;originalOptionsControl=control;
+     for(unsigned i=0;i<4;++i)updateOriginal[i]=GetText(call,found[i],base);
+-    updatePage=id==u"Options"?1:2;if(updatePage==2)pdz_update::Check();ShowUpdateEntry(call,base,false);UpdateLabels(call,base);
++    // Keep the XUI control ID in the navigation chain used by Options and Exit.
++    if(id==u"Options")updatePage=pdz_menu::Options;
++    else if(pdz_update::LauncherManaged())updatePage=pdz_menu::Changelog;
++    else {updatePage=pdz_menu::Updates;pdz_update::Check();}
++    ShowUpdateEntry(call,base,false);UpdateLabels(call,base);
+     call.r3.u64=found[0];call.r4.u64=255;sub_8278F328(call,base);return true;
+   }
+   if(pdz_menu::Overlay())return true;
+@@ -514,6 +518,7 @@
+         auto& saved=entryHelp[handle];
+         if(current!=saved.displayed)saved.original=current;
+         saved.displayed=exitFocused?(id==u"level name"?u"EXIT":u"Exit the game and return to the desktop."):
++          pdz_update::LauncherManaged()?(id==u"level name"?u"CHANGELOGS":u"Read release notes. RecompLauncher manages updates."):
+           (id==u"level name"?u"CHECK FOR UPDATES":u"Check for updates or redownload the latest release.");
+         if(current!=saved.displayed)SetText(call,handle,saved.displayed,base);
+       }else if(auto old=entryHelp.find(handle);old!=entryHelp.end()){
+diff --git a/src/pd_menu_overlay.h b/src/pd_menu_overlay.h
+--- a/src/pd_menu_overlay.h
++++ b/src/pd_menu_overlay.h
+@@ -261,7 +261,8 @@
+         ImGui::End(); ImGui::PopStyleColor(2);
+       }
+     }
+-    const unsigned current=page.load();
++    const unsigned requestedPage=page.load();
++    const unsigned current=requestedPage==Updates&&pdz_update::LauncherManaged()?Changelog:requestedPage;
+     if(current<Updates) {
+       if(was_open_) {
+         ReleasePad();
+@@ -337,7 +338,7 @@
+     auto pos=ImGui::GetWindowPos(),size=ImGui::GetWindowSize();
+     auto* panel=ImGui::GetWindowDrawList();
+     // Side-page labels and arrows only where a real sibling page exists.
+-    if(current==Changelog||current==Updates) {
++    if((current==Changelog||current==Updates)&&!pdz_update::LauncherManaged()) {
+       const bool previous=current==Changelog;
+       const float x=previous?pos.x-6*scale:pos.x+size.x+6*scale;
+       const float y=pos.y+size.y*.5f;
+diff --git a/src/perfectdarkzerorecomp_app.h b/src/perfectdarkzerorecomp_app.h
+--- a/src/perfectdarkzerorecomp_app.h
++++ b/src/perfectdarkzerorecomp_app.h
+@@ -33,6 +33,7 @@
+ #include "local_profiles.h"
+ #include "mp_characters.h"
+ #include "runtime_update_bridge.h"
++#include "update_service.h"
+ #include "cheat_progress.h"
+ #include "dance_reward_progress.h"
+ #include "self_shot_reward.h"
+@@ -143,7 +144,7 @@
+   void OnPreSetup(rex::RuntimeConfig &config) override
+   {
+     std::string runtimeUpdateError;
+-    if (!pdz_update_bridge::Ensure(rex::filesystem::GetExecutableFolder(), runtimeUpdateError)) {
++    if (!pdz_update::LauncherManaged() && !pdz_update_bridge::Ensure(rex::filesystem::GetExecutableFolder(), runtimeUpdateError)) {
+       REXLOG_ERROR("Runtime update incomplete: {}", runtimeUpdateError);
+       throw std::runtime_error("Runtime update incomplete: " + runtimeUpdateError);
+     }

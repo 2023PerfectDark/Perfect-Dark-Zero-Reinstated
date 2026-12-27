@@ -1,0 +1,3537 @@
+[
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_guns_klobb_fp_klobb/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_guns_klobb_fp_klobb/default.dbm",
+    "group": "common",
+    "size": 1298609,
+    "sha256": "3ea4ee8f2d4b2a1c54ffa9416a7ce44a3aaa3c91a725b9e172239680be35e46f"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_ragdolls_jack/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_ragdolls_jack/default.dbm",
+    "group": "common",
+    "size": 379352,
+    "sha256": "d1ce277d8d04912e87addf333ecced5f35d5e882eaa5066ced3254b4433e5864"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_ragdolls_spiderbot/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_ragdolls_spiderbot/default.dbm",
+    "group": "common",
+    "size": 611127,
+    "sha256": "591402ca878a17bb4da852ad11426f97238ab9f4938ac9a261d00b230066d697"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_archaeologist_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_archaeologist_body/default.dbm",
+    "group": "common",
+    "size": 2217662,
+    "sha256": "c61084ac33570d888ba623cb54b48086472af734c3a4f65993f0350b5e47b202"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_biker_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_biker_body/default.dbm",
+    "group": "common",
+    "size": 2696436,
+    "sha256": "fd5f36ef4888b5df4361862ce2de10c193780b54bff23c92b33d30ebaebaf46f"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_biker_body2/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_biker_body2/default.dbm",
+    "group": "common",
+    "size": 1860337,
+    "sha256": "331465a3b1f514eddddf0d16a694b02b94bb84b8780cccfdf7e7463008f9a732"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_brotherclay_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_brotherclay_body/default.dbm",
+    "group": "common",
+    "size": 1955587,
+    "sha256": "a1fb377772d0de9616c974a1b31b5a07c1dfed4a67ec8567a21c8a6d502ea7c9"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_brothervirgil_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_brothervirgil_body/default.dbm",
+    "group": "common",
+    "size": 1855920,
+    "sha256": "f9d04de9d8ac61e26bd538d3902bb2aba397a70d06311a16cbbf26b9b95bb931"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_carrington_swat_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_carrington_swat_body/default.dbm",
+    "group": "common",
+    "size": 2263765,
+    "sha256": "d238b66f74845e89970c12617b157993ba6f086b58447399c7e7e3558de46f99"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_carrington_trooper_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_carrington_trooper_body/default.dbm",
+    "group": "common",
+    "size": 1934074,
+    "sha256": "b5ca3bade1ad5463cf8a574068ad29f4466726608efec2ac725bebfd6e467d4d"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_chandra_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_chandra_body/default.dbm",
+    "group": "common",
+    "size": 1680566,
+    "sha256": "b8602addced45bc0b0dc712f7da01ec76d3ee2701a9c382c113cf20de9edd386"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_daniel_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_daniel_body/default.dbm",
+    "group": "common",
+    "size": 1713270,
+    "sha256": "f7b61068f2cfddd39aa7c326bb3f3dc979c7f1a825859f355b92da23a3a8b27f"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_dr_carrol_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_dr_carrol_body/default.dbm",
+    "group": "common",
+    "size": 2345261,
+    "sha256": "6e397d44f179157786934b52d89ecc3beb86f095800ab649f6a274220fa7b2c1"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_gangster_body1/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_gangster_body1/default.dbm",
+    "group": "common",
+    "size": 2507394,
+    "sha256": "acab333abed96caafa6508b4ecf7784364c6b9a1f0809c4a62c70103dc2850e2"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_gygax_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_gygax_body/default.dbm",
+    "group": "common",
+    "size": 2009302,
+    "sha256": "c44c4539a5bc21ef4e08058f39f5badc3ef84333138e6f55073d6245e3d405b1"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_jackdark_body_multi/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_jackdark_body_multi/default.dbm",
+    "group": "common",
+    "size": 2127424,
+    "sha256": "2b9ff11dd38ddb5e11efc9423b6ae3411b34f37db6e72f5c29ef586c2cee1b47"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_jackdark_body_single/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_jackdark_body_single/default.dbm",
+    "group": "common",
+    "size": 2075237,
+    "sha256": "717596eb33d3c102c4fac8aed129e98aa6840723b253ce06291cb24c78932bc3"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_jo_adventuresuit_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_jo_adventuresuit_body/default.dbm",
+    "group": "common",
+    "size": 3009175,
+    "sha256": "6e8a0645919335efb029ac30b244ef23b4bf695868da0c54f97359ebf74af336"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_jo_blackleathersuit/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_jo_blackleathersuit/default.dbm",
+    "group": "common",
+    "size": 2219626,
+    "sha256": "5d4edb091faf3aa7da3d00c16dea411f640cd3f41b7841bcc267aefe7a023016"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_jo_bountyhunter_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_jo_bountyhunter_body/default.dbm",
+    "group": "common",
+    "size": 2673522,
+    "sha256": "424763f7ef7dae1ab39c43cb535018bbcf5a7ecf816c6edbd1aa9a330412dd6f"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_jo_carringtonsuit_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_jo_carringtonsuit_body/default.dbm",
+    "group": "common",
+    "size": 3585067,
+    "sha256": "a0e04b0c54dcb1cb42602357c28540958b19aead62dfe1a9db7e396249b26a50"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_jo_shortdress_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_jo_shortdress_body/default.dbm",
+    "group": "common",
+    "size": 1783307,
+    "sha256": "ca1a6d084b0a269fb13852f283b5259ef3d0e45a732ab458b3a7083de44c7e99"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_johnathon_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_johnathon_body/default.dbm",
+    "group": "common",
+    "size": 2151159,
+    "sha256": "018ed9a73af70a09b32cd606a241c2b0ae7514dcc5469c894e821d494c7d9a23"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_killian_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_killian_body/default.dbm",
+    "group": "common",
+    "size": 2207348,
+    "sha256": "a5ba1b7380a13a49f8aa65b2a3c051dcd8bb0ee9bb10f910a1c67125c8d06115"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_maihem_combat_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_maihem_combat_body/default.dbm",
+    "group": "common",
+    "size": 2468031,
+    "sha256": "2cce8563270299a5db43fb322f2fe51211c4ac0f45061886fe33993bde0876fa"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_maihem_holomatch_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_maihem_holomatch_body/default.dbm",
+    "group": "common",
+    "size": 3310592,
+    "sha256": "f70c438499f7cf490ddb02ed4250d4a1f624d7beb28873315a87c1c47cdae92e"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_nightclub_girl_longdress/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_nightclub_girl_longdress/default.dbm",
+    "group": "common",
+    "size": 1802242,
+    "sha256": "58dd147d4279124370dffc49807c03f9818639f18592585f0da439df7d34b390"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_nightclub_girl_shortdress/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_nightclub_girl_shortdress/default.dbm",
+    "group": "common",
+    "size": 1783307,
+    "sha256": "40ac604b9f62d8be85ae7a1b85ba9b73e4888846daa09b5ffbf7cba481fdf89a"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_nightclub_guy2_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_nightclub_guy2_body/default.dbm",
+    "group": "common",
+    "size": 2085019,
+    "sha256": "d8bcb7ce0bed1ccc6f8233f7055bc8581140d84906d59256ae9deb5689e61ac5"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_nightclub_guy_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_nightclub_guy_body/default.dbm",
+    "group": "common",
+    "size": 1802168,
+    "sha256": "2f92c92062df8d708945518419e89b607e8d9198fa18a95b63ecaac9dadb0504"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_nightclub_staff_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_nightclub_staff_body/default.dbm",
+    "group": "common",
+    "size": 1865966,
+    "sha256": "16d98058ab34acfc80f8941fba56c8be52ccb339f2c478643142edf22eb471ec"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_partyguest_female_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_partyguest_female_body/default.dbm",
+    "group": "common",
+    "size": 1722424,
+    "sha256": "5cc9f0c62d938b6dda5a072f1cd570f89a2037d5162b10e806151cfef13ca35f"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_partyguest_male_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_partyguest_male_body/default.dbm",
+    "group": "common",
+    "size": 1440226,
+    "sha256": "bfeaeb5f0757fc0cf079726a9ee338132df2f8102de35ac2b74a68e7df301db8"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_ringleader_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_ringleader_body/default.dbm",
+    "group": "common",
+    "size": 3204442,
+    "sha256": "8c06583fc097f40e0509fe5a30b0f0ffc221d4d23ffa2f63a9d4527b384b9acf"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_scientist_civilian_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_scientist_civilian_body/default.dbm",
+    "group": "common",
+    "size": 1719148,
+    "sha256": "0e6c80cf6c2dcc07cbfd57a3783b7cc129488b81a337accbadec981bd0e1fb8a"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_scientist_envsuit_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_scientist_envsuit_body/default.dbm",
+    "group": "common",
+    "size": 1886909,
+    "sha256": "884b410fc47be64a1d0bd995929da8a64dd9df2472480f9742b641099d392ab1"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_subway_gang_body1/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_subway_gang_body1/default.dbm",
+    "group": "common",
+    "size": 2028264,
+    "sha256": "64632e1e2a0090d92820e0f3f7bbee174e8879501ecf6b6011f47e7cb5021432"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_terracotta_warrior_character/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_terracotta_warrior_character/default.dbm",
+    "group": "common",
+    "size": 2149047,
+    "sha256": "af682b00537bf3eb662152f7465c4c14c64f8eea224bd490df2d5c652692f614"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_trinity_platformguard_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_trinity_platformguard_body/default.dbm",
+    "group": "common",
+    "size": 1976000,
+    "sha256": "2751a68e897051db7964d81483e412f23c4ded6f721504381267544187687ab6"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_trinity_platformworker_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_trinity_platformworker_body/default.dbm",
+    "group": "common",
+    "size": 1726820,
+    "sha256": "1e8e7985ca0381c78ee98f2d4461b5156595888b22f17ddbad23d82f96fe01de"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_trinityplatformworker_body2/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_trinityplatformworker_body2/default.dbm",
+    "group": "common",
+    "size": 1591995,
+    "sha256": "2f9b39cd68222b294ecd30b7c96159c9ddb55a57c681f060cf8be82fcae23218"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_trooper_desert_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_trooper_desert_body/default.dbm",
+    "group": "common",
+    "size": 2439357,
+    "sha256": "989c3263578628d8237dd93843e659d76f7d1d48be25efd8f16e95033cdffa9d"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_trooper_jungle_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_trooper_jungle_body/default.dbm",
+    "group": "common",
+    "size": 2709505,
+    "sha256": "e971860e654cc8a57dc228a7afbd4764c6983162fa5fc5fa0556d8602370001f"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_trooper_urban_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_trooper_urban_body/default.dbm",
+    "group": "common",
+    "size": 2399173,
+    "sha256": "5cf7d8dddc22145f441d034a688eca3a241a82e35bc1a2bb0b47aab72eb36272"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_trooper_virtual_datacore_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_trooper_virtual_datacore_body/default.dbm",
+    "group": "common",
+    "size": 2268193,
+    "sha256": "b2c0c274fc1d9b83c9cec36adf99bbaa6f567237f4e7915c60007effd0833fcf"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_warehouseworker1_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_warehouseworker1_body/default.dbm",
+    "group": "common",
+    "size": 2275503,
+    "sha256": "cf7a14886e595dfd6fec25761943478a504b79476378388c17384a2023db75dc"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_zhangli_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_zhangli_body/default.dbm",
+    "group": "common",
+    "size": 3364354,
+    "sha256": "54c45ea46935a7e6601065c6e07eb126c61fbd5391989210d032236afb0e2658"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_zhangli_henchman_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_zhangli_henchman_body/default.dbm",
+    "group": "common",
+    "size": 1713908,
+    "sha256": "3ad0bdca610740db8acffb2f97d0063a04cac1995f12e6e8fa34017f5ca0b6c1"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_zhangli_henchman_body2/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_zhangli_henchman_body2/default.dbm",
+    "group": "common",
+    "size": 2264377,
+    "sha256": "b33253d78509300cedf211cdd9a66c1f9f716fea61d46b1c2f385eaadf1592c9"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_zhangli_privateforce1_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_zhangli_privateforce1_body/default.dbm",
+    "group": "common",
+    "size": 1600245,
+    "sha256": "024ab6000b883fe015980364806bb9d21c50016d8156e73b8248d7bf2cd81569"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_zhangli_privateforce2_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_zhangli_privateforce2_body/default.dbm",
+    "group": "common",
+    "size": 2253264,
+    "sha256": "45c46c866b4f210d8ef3696e193b4a976424e5ef64d3b26048bf491085c24c1e"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_zhangli_reborn_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_zhangli_reborn_body/default.dbm",
+    "group": "common",
+    "size": 3213765,
+    "sha256": "6aa794470077d40723e5a85f011db884a79e45a92bc6c88a36ab978913dc7a34"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonbodies_zhangli_securityforcegirl_body/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonbodies_zhangli_securityforcegirl_body/default.dbm",
+    "group": "common",
+    "size": 2244002,
+    "sha256": "70652f58f5daa735de1fbe8b7ea9fb05b28022613bbc058a91e326c51c9a7f2a"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_biker_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_biker_hands/default.dbm",
+    "group": "common",
+    "size": 2229292,
+    "sha256": "ce3c5ed28fa8c4f1a344bd58bcc3b369ec94e16da4c10f8d884ed4ca5a179ba3"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_chandra_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_chandra_hands/default.dbm",
+    "group": "common",
+    "size": 2365754,
+    "sha256": "f4f4c65bf1dbfd91fd6173fe1f099c46f2db6b2397d9be1fae3c7433b0cbe9f7"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_ci_swat_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_ci_swat_hands/default.dbm",
+    "group": "common",
+    "size": 2571923,
+    "sha256": "277ee2d65586f09ba84fd56b7367a88c7a10040fceef37dca8c1a42101b51719"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_ci_trooper_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_ci_trooper_hands/default.dbm",
+    "group": "common",
+    "size": 2380120,
+    "sha256": "05b6da544c6b14efbb7df084f3f87906048a7a2fea548dd4e5d5f842b6789d31"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_dr.carrol_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_dr.carrol_hands/default.dbm",
+    "group": "common",
+    "size": 2672904,
+    "sha256": "a690692acd6c89b34e3c79f19d89803d1efa27c27f5f9d24d1237a78c588b867"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_gangster_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_gangster_hands/default.dbm",
+    "group": "common",
+    "size": 2468365,
+    "sha256": "89efb8c8905a590fb4690ea3806d87d4d627a0fa1d8bd24a3056f92870928fe8"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_jack_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_jack_hands/default.dbm",
+    "group": "common",
+    "size": 1914796,
+    "sha256": "84ffbdcd21f065479d8d573966843bf3b4f25a3f420ceb90f1760981fb3af66d"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_jo_adventure_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_jo_adventure_hands/default.dbm",
+    "group": "common",
+    "size": 3150839,
+    "sha256": "1aee126a2db9a3b0ea55a68d5a60cf05ec4f0268b9e6802280faeb84296861b4"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_jo_blackleather_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_jo_blackleather_hands/default.dbm",
+    "group": "common",
+    "size": 2222090,
+    "sha256": "f977bbfff7907a37b1631d0b9e5ba61c1d62291ce66ddcefc2b5b7242a4644fa"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_jo_bountyhunter_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_jo_bountyhunter_hands/default.dbm",
+    "group": "common",
+    "size": 2544518,
+    "sha256": "0b983b27fcdfe252280b22993c407212d71f84b721c56070b2c0056cb10098d7"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_jo_carrington_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_jo_carrington_hands/default.dbm",
+    "group": "common",
+    "size": 3025060,
+    "sha256": "ea472161f2f50ae4933f3c82a0f606e5c36b7304dc5f74435a180b3fbc52ec75"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_johnathan_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_johnathan_hands/default.dbm",
+    "group": "common",
+    "size": 2251357,
+    "sha256": "f65e3f87ae5f95bd56d89092870d65a5b64d2e849b7acc90c870098b383c4e0a"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_killian_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_killian_hands/default.dbm",
+    "group": "common",
+    "size": 2145254,
+    "sha256": "d290c09873087ae5be3237a4620d938e2f1aa3abc54fe18cad2ce320e39c493d"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_longdress_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_longdress_hands/default.dbm",
+    "group": "common",
+    "size": 2544518,
+    "sha256": "90fdc767a0ca53bb30ee374ccc10bbc8dd975fc68173790e0b7208a97d1a9d0e"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_maihem_hands_burnt/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_maihem_hands_burnt/default.dbm",
+    "group": "common",
+    "size": 2444287,
+    "sha256": "f4cd1018c257dd4e887abb51b1512fcd87bc7c8056c8bb61f18dfda7acf31130"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_naked_hands_male/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_naked_hands_male/default.dbm",
+    "group": "common",
+    "size": 1167051,
+    "sha256": "fc7ce71b97bcea017b34f1932b49831dfbeffcf3ab7fdfed104dc598f787e1b4"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_privateforce_a_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_privateforce_a_hands/default.dbm",
+    "group": "common",
+    "size": 986117,
+    "sha256": "498c3d54dc32c23b1adf829537f752f39f147ce0672ef08e0882d36eb89e1a1a"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_privateforce_b_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_privateforce_b_hands/default.dbm",
+    "group": "common",
+    "size": 1291582,
+    "sha256": "2155d27e88a90d838d104ad82776c3be81e510edecf23d4c860ed1a5fff7142f"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_ringleader_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_ringleader_hands/default.dbm",
+    "group": "common",
+    "size": 1425630,
+    "sha256": "503bb8e753118abdfb8aa9f19d1e40635270b44d9bbaca5d21c1503d3bef8e56"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_scientist_civilian_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_scientist_civilian_hands/default.dbm",
+    "group": "common",
+    "size": 2220289,
+    "sha256": "1479df8fbe9d53dc2de2be3ed6067bda12e3d5caba072b51078a58afa60e7b8b"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_shortdress_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_shortdress_hands/default.dbm",
+    "group": "common",
+    "size": 2544518,
+    "sha256": "c8d3286d443de2a5f7194582cd0890a7ae9f76f96ea006821f8714d649bb943f"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_skeleton_xray_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_skeleton_xray_hands/default.dbm",
+    "group": "common",
+    "size": 771181,
+    "sha256": "4e9f8b520fbb6614517a5ddfb82b080f7417b114cf828334c81230ff868bf99c"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_trooper_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_trooper_hands/default.dbm",
+    "group": "common",
+    "size": 1751730,
+    "sha256": "d497bb4daa913e52ec4c2408701ff57a87ec5494a6e229edc6b7f5826089c72c"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonhands_vtroop_hands/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonhands_vtroop_hands/default.dbm",
+    "group": "common",
+    "size": 2399834,
+    "sha256": "282dc1be5cc68c87724deff87da8ab1a33a6745de5315c36c9ffdb0b3e025331"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_archaeologist_head1/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_archaeologist_head1/default.dbm",
+    "group": "common",
+    "size": 1761296,
+    "sha256": "47e47c2af9183ea8e181ef5ac9b612e748339528b1070689b096b608ace7983c"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_archaeologist_head2/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_archaeologist_head2/default.dbm",
+    "group": "common",
+    "size": 1569872,
+    "sha256": "de77de6265eaba799b4f90765c7190ec1e34881bc529c5b509d32b7baa5dd5ee"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_archaeologist_head3/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_archaeologist_head3/default.dbm",
+    "group": "common",
+    "size": 1598776,
+    "sha256": "df2bfd469fe372a0169b3f40ff7c7374ca70c53d81805e010b4c4d91a556e41c"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_biker_head1/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_biker_head1/default.dbm",
+    "group": "common",
+    "size": 1924970,
+    "sha256": "194fe6169d55e37ce712f2676b12ee824d565b91bdd2e823bfe76bde16705d24"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_biker_head2/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_biker_head2/default.dbm",
+    "group": "common",
+    "size": 1914788,
+    "sha256": "f4427a5c8fb2fc8100a19e998379b3c3e178721e01278e4a6203abce9c04e40c"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_biker_head3/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_biker_head3/default.dbm",
+    "group": "common",
+    "size": 1704324,
+    "sha256": "027a5ebe1b682dfb8ebd6babfb864742b108db3072044b382ee440c286c7b272"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_biker_head4/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_biker_head4/default.dbm",
+    "group": "common",
+    "size": 1682549,
+    "sha256": "758503cd45e18ac6ce013df9567a5108231736e79d5296286dcadcec205a91ec"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_biker_head5/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_biker_head5/default.dbm",
+    "group": "common",
+    "size": 1680951,
+    "sha256": "b254a71ea6f2c97c60296c1c3a1e9bac569c42baa992e34f60cf20e98f4fca3d"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_brotherclay_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_brotherclay_head/default.dbm",
+    "group": "common",
+    "size": 2188096,
+    "sha256": "f25e3798e3023e2d0144b3c92cdcfebf977524a3750b34eea3bb8f7c4406270c"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_brothervirgil_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_brothervirgil_head/default.dbm",
+    "group": "common",
+    "size": 2171631,
+    "sha256": "3bc7a7d57301677de87dcf8e71ebc0336c9eaefcb76d7a2576575eac4d668af6"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_chandra_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_chandra_head/default.dbm",
+    "group": "common",
+    "size": 1899940,
+    "sha256": "a0f585bef80c7215a445ddfa687d77eb0a116daea12b006241eb63f8dd167aed"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_daniel_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_daniel_head/default.dbm",
+    "group": "common",
+    "size": 1928202,
+    "sha256": "3dcf8cfa06cdcfc945e0153fb381ca57ce72fe0c96f2fb17b46474cbc8321c3f"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_drcarrol_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_drcarrol_head/default.dbm",
+    "group": "common",
+    "size": 2370263,
+    "sha256": "577668bfcb595d6a58b3b13e0693232f256230db3a0910522c09fa82a39d1b55"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_gangsterhead_1/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_gangsterhead_1/default.dbm",
+    "group": "common",
+    "size": 1722590,
+    "sha256": "bebd686bdf9cc48b9f1cf064139b18845dccdcef6939bb9b7b25256eae0ad4b0"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_gangsterhead_2/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_gangsterhead_2/default.dbm",
+    "group": "common",
+    "size": 1751026,
+    "sha256": "6ab37f5718b446f5cb154dd4c9e21fa297951efc1e678a0b62b900aa5054af0b"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_gangsterhead_3/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_gangsterhead_3/default.dbm",
+    "group": "common",
+    "size": 1717562,
+    "sha256": "c1a0354400fa209c73656a932e70a8ac8ef180f9a39553672cfc9caae83d536e"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_gangsterhead_4/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_gangsterhead_4/default.dbm",
+    "group": "common",
+    "size": 1744942,
+    "sha256": "87093450af6d4fabb2bff587152e6c6e3d7706a7f144a986d32086b1318b5356"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_gangsterhead_5/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_gangsterhead_5/default.dbm",
+    "group": "common",
+    "size": 1532892,
+    "sha256": "a3470a7bb0359a8cf2f312c65437126d7bd533442c3271dae7310c4a732331bd"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_gangsterhead_6/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_gangsterhead_6/default.dbm",
+    "group": "common",
+    "size": 1529792,
+    "sha256": "55d8ce8999d9521f2006be3cd914bcba6342612499577f99d265c06ccf3bf987"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_generic_soldier_head1/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_generic_soldier_head1/default.dbm",
+    "group": "common",
+    "size": 1722097,
+    "sha256": "c17c58d00099f5d8e00fdec9e5171c13ad3e19ead34f5fbf81a8e20218b1f520"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_generic_soldier_head2/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_generic_soldier_head2/default.dbm",
+    "group": "common",
+    "size": 1752620,
+    "sha256": "280ea00bb8d4ad126fa6962e9333befa654dc90994be9f47270a7a7445095105"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_generic_soldier_head3/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_generic_soldier_head3/default.dbm",
+    "group": "common",
+    "size": 1432137,
+    "sha256": "59826143a75e46f2ad67c2293144cafe1b2630ba719db66eed682d34f1e9ceba"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_generic_soldier_head4/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_generic_soldier_head4/default.dbm",
+    "group": "common",
+    "size": 2059082,
+    "sha256": "f4225b8a4221a241a16ff3c34cb98b96f83b80d6a32f8733d39e921165f9bbc6"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_generic_soldier_head5/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_generic_soldier_head5/default.dbm",
+    "group": "common",
+    "size": 1474957,
+    "sha256": "90a40f16958496e876095fb8f746c3a5fa51687757cfc41ce2df500dbd27c97e"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_generic_soldier_head6/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_generic_soldier_head6/default.dbm",
+    "group": "common",
+    "size": 1718920,
+    "sha256": "1f512d795372a0e1ed115ef0638c563f6652099785540fad634cfe7f1ff05865"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_gyjax_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_gyjax_head/default.dbm",
+    "group": "common",
+    "size": 2451355,
+    "sha256": "764972e8330bcecdb6d45e81f3b7d1e39d1201a2fac31abb7a38d490f16fbbe8"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_henchmanhead_1/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_henchmanhead_1/default.dbm",
+    "group": "common",
+    "size": 1786430,
+    "sha256": "6d3ceefd75dc26175da53106f29d01b4a67a861fa68a825717433193f45a5fed"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_henchmanhead_2/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_henchmanhead_2/default.dbm",
+    "group": "common",
+    "size": 1673140,
+    "sha256": "de391f7238f9f1e041cd4d96634d336ff1acc8e5514acd9b1410b8ff75df8730"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_henchmanhead_3/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_henchmanhead_3/default.dbm",
+    "group": "common",
+    "size": 1690258,
+    "sha256": "1c6b7beee040b6ed3a57abb1dd82e303146cd32a6bb7bc4a01e5631f3f8242e4"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_henchmanhead_4/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_henchmanhead_4/default.dbm",
+    "group": "common",
+    "size": 1850187,
+    "sha256": "9eb9bd5b3943f5ce55d8c82257d7d7deed43ef03a35536357ba39922ebf65c29"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_henchmanhead_5/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_henchmanhead_5/default.dbm",
+    "group": "common",
+    "size": 1867582,
+    "sha256": "23319937a07387ad1e68ae0c570f885cceaadd101047f05cad5dbd62729dffb3"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_henchmanhead_6/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_henchmanhead_6/default.dbm",
+    "group": "common",
+    "size": 1852906,
+    "sha256": "21a66ce02108fc36a59540ead598fa7cd5827cc678250a2921d62d8ab76932a1"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_hologram_daniel/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_hologram_daniel/default.dbm",
+    "group": "common",
+    "size": 5572933,
+    "sha256": "659290f6085e7e7f0c2e17ec863d717bb8bc8b3eb78c1099e25efb92b6fc2868"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_jackdark_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_jackdark_head/default.dbm",
+    "group": "common",
+    "size": 1606739,
+    "sha256": "37cfd7551d5b84ac0a6c1c04520b775dff88d8ae055d51914102eb4582271c4c"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_jo_shortdress_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_jo_shortdress_head/default.dbm",
+    "group": "common",
+    "size": 2482922,
+    "sha256": "5db2de0560d9682b8f79397074a9cbb5c7283bcfcaeeae429c03e8d2544354fa"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_jodark_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_jodark_head/default.dbm",
+    "group": "common",
+    "size": 2482922,
+    "sha256": "3a4a99b2d5e1f0c4a16d5c87da11c9a94141d46a0cbf14232fb83dbaf482a811"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_johnathon_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_johnathon_head/default.dbm",
+    "group": "common",
+    "size": 1687638,
+    "sha256": "cba5dd0aa22544e6f938821f4801b15ff5cb10818339d4aaa28b96823e9e591f"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_junglehead1/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_junglehead1/default.dbm",
+    "group": "common",
+    "size": 1335235,
+    "sha256": "5f4883d0a7ffd0a919d04ca0178745d5c912350ca8dea25f66c64638920d53e3"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_junglehead2/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_junglehead2/default.dbm",
+    "group": "common",
+    "size": 1436812,
+    "sha256": "5efe8fea59816cbb590b9534a67324cea4569c2e47637fe330091c15535ea495"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_junglehead3/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_junglehead3/default.dbm",
+    "group": "common",
+    "size": 1236099,
+    "sha256": "2c94d1c5dd2ffc7d0f208c0751cfbb361442b73c607151661f2c8d7a7c33e1da"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_junglehead4/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_junglehead4/default.dbm",
+    "group": "common",
+    "size": 1598376,
+    "sha256": "fea9eb5a202d9ae45c3df7c31857ca37e0d4a22e260b0efdf510635edab85ee3"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_junglehead5/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_junglehead5/default.dbm",
+    "group": "common",
+    "size": 1389789,
+    "sha256": "4e698ade37d93882940a8904b20b42c945d2aaeb75bfff665e128d887da22433"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_junglehead6/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_junglehead6/default.dbm",
+    "group": "common",
+    "size": 1235779,
+    "sha256": "9b7d8f415ed2bbe77b670cbeaf027b4763febacddc0d6d77c48d7060519d04f3"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_killian_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_killian_head/default.dbm",
+    "group": "common",
+    "size": 1808385,
+    "sha256": "5628b070a5da3148a4cb59835a49340389111db1273ed7a7ec146d8ddd067d18"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_labscientist_envsuit_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_labscientist_envsuit_head/default.dbm",
+    "group": "common",
+    "size": 1868255,
+    "sha256": "d98f942e448e1d91ab12077decfd8f6e37b48d8434f90c4cb96088ddc67a11af"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_maihem_burned_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_maihem_burned_head/default.dbm",
+    "group": "common",
+    "size": 4253765,
+    "sha256": "3f85325b10ee79276c8e7e02e11a833ab26ca9ff104db8fb45db09360bb0adbb"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_maihem_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_maihem_head/default.dbm",
+    "group": "common",
+    "size": 1873024,
+    "sha256": "4c40124a423659d379e2c163738b3aa442387b39276c408024caea67bd74c51a"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_male_generichead1/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_male_generichead1/default.dbm",
+    "group": "common",
+    "size": 1802908,
+    "sha256": "627094561feab96a933ef8f52247156107d7af2cf770171da3841195734cc077"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_partguestmask_female/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_partguestmask_female/default.dbm",
+    "group": "common",
+    "size": 899168,
+    "sha256": "77e46f25ece44f2b8014d540245e6454b65c7b63a070baadf0af3ecd1c11ea43"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_partyguestmask_male/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_partyguestmask_male/default.dbm",
+    "group": "common",
+    "size": 891330,
+    "sha256": "916c876b4317a04173dfad88b76dbc7c1be3dde031cc3eec729e393abef9cb93"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_platworkerhead1/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_platworkerhead1/default.dbm",
+    "group": "common",
+    "size": 1840300,
+    "sha256": "a4d740f772b199cd122a7845830dddd51c49eb31adeb9204e178609f027a3707"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_platworkerhead2/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_platworkerhead2/default.dbm",
+    "group": "common",
+    "size": 1730462,
+    "sha256": "eaffcaf3f54ddcf5b4a2a2022d69552669f2143defd9cb9feb467a5cab758c15"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_platworkerhead3/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_platworkerhead3/default.dbm",
+    "group": "common",
+    "size": 1722190,
+    "sha256": "22dbf1ad9a984ecd02786d7ad3cfcc23d415c410a55e6dc0d28f834565003a11"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_platworkerhead4/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_platworkerhead4/default.dbm",
+    "group": "common",
+    "size": 1838196,
+    "sha256": "edcdde2395a1bb03cfd01f3ac24921d8f21182de38535779091bd1dc9e6298aa"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_platworkerhead5/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_platworkerhead5/default.dbm",
+    "group": "common",
+    "size": 1603868,
+    "sha256": "b330c6bbbaaad139eea732b114bcdcb7fa7b63761bca5929f288efb47e1fa78e"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_platworkerhead6/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_platworkerhead6/default.dbm",
+    "group": "common",
+    "size": 1831153,
+    "sha256": "037660e786d3a3041b2039958bf490829f8e8c1d995ff323cc981b7a54a491ef"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_privateforce_a_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_privateforce_a_head/default.dbm",
+    "group": "common",
+    "size": 1520066,
+    "sha256": "f3beb2f0346c8b2cf258940d09205b1b196cf81d80394525d9badae1475f2930"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_privateforceb_head1/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_privateforceb_head1/default.dbm",
+    "group": "common",
+    "size": 1416329,
+    "sha256": "128b28139f88df3d1f815f78e62eeb1a03dbdb73f89c88ddaf6e2f938116960b"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_privateforceb_head2/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_privateforceb_head2/default.dbm",
+    "group": "common",
+    "size": 1375070,
+    "sha256": "9edcb94d76ba40a85a747d77024b2767226dd9299a768d6640598dbb160b6ce6"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_privateforceb_head3/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_privateforceb_head3/default.dbm",
+    "group": "common",
+    "size": 1387373,
+    "sha256": "46773949cf0b961fc055ec69d2ea1a70acc9bc0aa8a3fd3eea61baa21e579f9a"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_ringleader_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_ringleader_head/default.dbm",
+    "group": "common",
+    "size": 2020651,
+    "sha256": "2731dbd6e0b3a4de7e9ea01f552e3c6b6c43195b990b1a1b01283f756d0ca4e5"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_scientist_head1/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_scientist_head1/default.dbm",
+    "group": "common",
+    "size": 1826437,
+    "sha256": "829587f92b00d26909d628ddb1443e0794d07c72d7e563c253a37f03cd719295"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_scientist_head2/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_scientist_head2/default.dbm",
+    "group": "common",
+    "size": 1808299,
+    "sha256": "0ede61b6aad78e6f27c68d2320cd553db9eeda724e7eb0ebc7f88bc5e3bdb932"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_scientist_head3/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_scientist_head3/default.dbm",
+    "group": "common",
+    "size": 1846383,
+    "sha256": "e9503a9c8b1aae26582c1932088d6b60b89b3230ce66cb7a9e7cde1c89f3985e"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_securityforce_girl_head1/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_securityforce_girl_head1/default.dbm",
+    "group": "common",
+    "size": 1978773,
+    "sha256": "3ae0d8d5466699a8a4a98a531c657233011b3ac2eaa0ed6a37f807162cf409da"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_securityforce_girl_head2/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_securityforce_girl_head2/default.dbm",
+    "group": "common",
+    "size": 2010330,
+    "sha256": "754a4db57981959a9d4366808de73ce1669477257855a7f1b07e5955cb808d9d"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_securityforce_girl_head3/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_securityforce_girl_head3/default.dbm",
+    "group": "common",
+    "size": 1870678,
+    "sha256": "d7576ed08d7f5f280d5d9c7536d3bb67c4f7d1a7c03ad51b136b56fa2c70af81"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_shared_placeholder_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_shared_placeholder_head/default.dbm",
+    "group": "common",
+    "size": 951796,
+    "sha256": "8a7112075a6560bf7eed45b9cc527049ea841ea55c41dad0df49d36adf19f737"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_subwaygang_head_1/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_subwaygang_head_1/default.dbm",
+    "group": "common",
+    "size": 1873786,
+    "sha256": "97fe82328cabfeba3ea4fecff41290e365957b1fbdd43e7f523891d2ab0af2e8"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_wwhead_1/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_wwhead_1/default.dbm",
+    "group": "common",
+    "size": 1933703,
+    "sha256": "627524bf8fe30a6e900242f1df96a357346188337bbe692de3444ba2c48d3ae0"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_wwhead_2/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_wwhead_2/default.dbm",
+    "group": "common",
+    "size": 1512115,
+    "sha256": "0003b141d52e87c666680a6363815421e4c25045bd63fe8e9215a33dd95f42ed"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_wwhead_3/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_wwhead_3/default.dbm",
+    "group": "common",
+    "size": 1683951,
+    "sha256": "f9c61dcfae89200ba8f2c5a379ed0b9acd9e6f810149ebb6a559c1ef0eea72a2"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_wwhead_4/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_wwhead_4/default.dbm",
+    "group": "common",
+    "size": 1650207,
+    "sha256": "b23ade0683761ccbed874a5726015aa456ada6a4119e12bf457e4992aa70038a"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_wwhead_5/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_wwhead_5/default.dbm",
+    "group": "common",
+    "size": 1686250,
+    "sha256": "4b2ca73e3492414150d938e468c836d6e223d7faae58e99e147934604e114cd0"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_wwhead_6/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_wwhead_6/default.dbm",
+    "group": "common",
+    "size": 1541219,
+    "sha256": "a5175c94cfe0eb5451b41e4d6897592feae3caab98b6b898eeb41e03f8b8a610"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_xray_skeleton/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_xray_skeleton/default.dbm",
+    "group": "common",
+    "size": 917443,
+    "sha256": "6f1efc1f29398b19391d3285c38de59f402a41ccf36e70d651c21107e0184638"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_zhangli_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_zhangli_head/default.dbm",
+    "group": "common",
+    "size": 2115686,
+    "sha256": "cd0e35d42bbefcfb0e6cb147f4468a2b1d62ad5e5da1eb46affddf4629f58520"
+  },
+  {
+    "source": "payload/common/assets/pdz/aid_darkcharacter_xenonheads_zhangli_reborn_head/default.dbm",
+    "destination": "assets/pdz/aid_darkcharacter_xenonheads_zhangli_reborn_head/default.dbm",
+    "group": "common",
+    "size": 1461352,
+    "sha256": "fd1250709576c9136cf642ec77d05141d9797b0007037909193ac14dd35e3273"
+  },
+  {
+    "source": "payload/common/mod_assets/campaign/classic.png",
+    "destination": "mod_assets/campaign/classic.png",
+    "group": "common",
+    "size": 944216,
+    "sha256": "f0001d087bd7620c343f1fa9480e101f49e93227cb735725b73cfdc3851f8779"
+  },
+  {
+    "source": "payload/common/mod_assets/campaign/modern.png",
+    "destination": "mod_assets/campaign/modern.png",
+    "group": "common",
+    "size": 879939,
+    "sha256": "37ec939422a1cfc0472159a5889b50147a356b44a314bb8b1e5f245df0d9d180"
+  },
+  {
+    "source": "payload/common/mod_assets/campaign/original.png",
+    "destination": "mod_assets/campaign/original.png",
+    "group": "common",
+    "size": 762251,
+    "sha256": "1e69452a0a72cc12595d18d6f16473bb68795f7c4e37582c6c2d172dd0238843"
+  },
+  {
+    "source": "payload/common/mod_assets/cheats/unlock.wav",
+    "destination": "mod_assets/cheats/unlock.wav",
+    "group": "common",
+    "size": 600454,
+    "sha256": "ab923a380dbf45a9b6c2f5f41c527c0231ee3ec2e8562a43fc951f5d610e0a48"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/chandra_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/english/chandra_gen_s__0006.wav",
+    "group": "common",
+    "size": 426542,
+    "sha256": "d81a33c69cadbc4bf4bcd76e602c6fab48b5ae9608abc6b4ef1c1fa3e7121bf1"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/clay_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/english/clay_gen_s__0005.wav",
+    "group": "common",
+    "size": 88340,
+    "sha256": "8e04135a1495e3fdf68fad5164e8ebb8695fec24b81a725eb72bc9ceaa52b6c6"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/clay_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/english/clay_gen_s__0006.wav",
+    "group": "common",
+    "size": 265306,
+    "sha256": "7cb642ff7fc9351ad6d8ff9c195b0394601cf7f164923510193474a10bbaf9ae"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/drcarrol_gen_s__0025.wav",
+    "destination": "mod_assets/death-voices/english/drcarrol_gen_s__0025.wav",
+    "group": "common",
+    "size": 194254,
+    "sha256": "67d522ea04e7372ba5333b7fb024d8f1a2f72b8a2358a53229c4b81f5a941e00"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/drcarrol_gen_s__0027.wav",
+    "destination": "mod_assets/death-voices/english/drcarrol_gen_s__0027.wav",
+    "group": "common",
+    "size": 211750,
+    "sha256": "c5b64d4f55f8bf47f20a19cdc1ff04b8b72b2d019bfe16c22422d8be0c148dde"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/elite1_gen_s__0847.wav",
+    "destination": "mod_assets/death-voices/english/elite1_gen_s__0847.wav",
+    "group": "common",
+    "size": 410036,
+    "sha256": "5feeffd4bdd0a870f2ef53739a8be491f05d7486c2a4753bf4f7a6ffb431e691"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/elite1_gen_s__0849.wav",
+    "destination": "mod_assets/death-voices/english/elite1_gen_s__0849.wav",
+    "group": "common",
+    "size": 180404,
+    "sha256": "75aa22359916fa15a8cde4edb9f93d3fcdda7303f8d4876989ad4bac79f40393"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/elite2_gen_s__0846.wav",
+    "destination": "mod_assets/death-voices/english/elite2_gen_s__0846.wav",
+    "group": "common",
+    "size": 217492,
+    "sha256": "301464c8c7ba717239d33d757562cc25f4bdcc69c6a7c61ab2ddc44eb30bef5b"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/elite3_gen_s__0837.wav",
+    "destination": "mod_assets/death-voices/english/elite3_gen_s__0837.wav",
+    "group": "common",
+    "size": 862286,
+    "sha256": "7aea2cac602dea11926ab3376c881b53cab048ab78578cd4a40598f0613e12a7"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/elite3_gen_s__0839.wav",
+    "destination": "mod_assets/death-voices/english/elite3_gen_s__0839.wav",
+    "group": "common",
+    "size": 113018,
+    "sha256": "fa76484e4d928da0e4f7a74653468c5e35e2d3e65827d3d782f038b235e80b06"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/elite3_gen_s__0841.wav",
+    "destination": "mod_assets/death-voices/english/elite3_gen_s__0841.wav",
+    "group": "common",
+    "size": 51414,
+    "sha256": "4a0694f0542fbc1819dad87221ca322112ef6081e4515170f918e96184154fac"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/gangsta2_gen_s__0884.wav",
+    "destination": "mod_assets/death-voices/english/gangsta2_gen_s__0884.wav",
+    "group": "common",
+    "size": 116752,
+    "sha256": "4d855614299d51f9d5c94f588debf6c8fea698895c9f0368c1e8621245f55234"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/gangsta2_gen_s__0885.wav",
+    "destination": "mod_assets/death-voices/english/gangsta2_gen_s__0885.wav",
+    "group": "common",
+    "size": 292380,
+    "sha256": "4e99d2db7aefd58de76b5001684ae57e1ed6848e7ba00d486aaeebe6c428acf7"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/gangsta2_gen_s__0886.wav",
+    "destination": "mod_assets/death-voices/english/gangsta2_gen_s__0886.wav",
+    "group": "common",
+    "size": 42402,
+    "sha256": "9acac90b3f1304361fe238228973c4f4607a77ba830d5841d05ccfe8b83d7618"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/gangsta3_gen_s__0883.wav",
+    "destination": "mod_assets/death-voices/english/gangsta3_gen_s__0883.wav",
+    "group": "common",
+    "size": 243042,
+    "sha256": "c5b754ae86c7c1d351a14af273a3d679af606db7b99589db9b0f7a35d191a35a"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/gangsta3_gen_s__0884.wav",
+    "destination": "mod_assets/death-voices/english/gangsta3_gen_s__0884.wav",
+    "group": "common",
+    "size": 97622,
+    "sha256": "ccc14eebbc755312d8d6dd2628657a2342127f41303fbc611885f69f047e04f9"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/gangsta3_gen_s__0885.wav",
+    "destination": "mod_assets/death-voices/english/gangsta3_gen_s__0885.wav",
+    "group": "common",
+    "size": 582116,
+    "sha256": "cb36e3fe4a44ce07001272dd5f67674281a80719842b8b0b5715df4d2a8e1c73"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/jack_gen_s__0025.wav",
+    "destination": "mod_assets/death-voices/english/jack_gen_s__0025.wav",
+    "group": "common",
+    "size": 127916,
+    "sha256": "0525cdc06451ede2dd0d247706900d023a7afaf381e839e9498eaf90966a15e2"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/jo_gen_s__0017.wav",
+    "destination": "mod_assets/death-voices/english/jo_gen_s__0017.wav",
+    "group": "common",
+    "size": 426542,
+    "sha256": "d81a33c69cadbc4bf4bcd76e602c6fab48b5ae9608abc6b4ef1c1fa3e7121bf1"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/maihem_gen_s__0004.wav",
+    "destination": "mod_assets/death-voices/english/maihem_gen_s__0004.wav",
+    "group": "common",
+    "size": 224426,
+    "sha256": "333330104340e23be107bb8654024050f71d6910db2722e5b7a158f9e523f8c3"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/maihem_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/english/maihem_gen_s__0005.wav",
+    "group": "common",
+    "size": 183672,
+    "sha256": "3ad67cfb168c5634a9dae03eb810266b66bb2eb248be9e0c906bfada10f92b16"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/maihem_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/english/maihem_gen_s__0006.wav",
+    "group": "common",
+    "size": 90350,
+    "sha256": "04343372b9baf160abad04179d491c7496ba17a7db0c1c424b1825f675496daa"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/sci1_gen_s__0367.wav",
+    "destination": "mod_assets/death-voices/english/sci1_gen_s__0367.wav",
+    "group": "common",
+    "size": 194254,
+    "sha256": "67d522ea04e7372ba5333b7fb024d8f1a2f72b8a2358a53229c4b81f5a941e00"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/sci1_gen_s__0368.wav",
+    "destination": "mod_assets/death-voices/english/sci1_gen_s__0368.wav",
+    "group": "common",
+    "size": 103802,
+    "sha256": "0999d2a8ad2676de32f659724d585df71abd29714372c4ff0a90d18e25a39cb3"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/sci1_gen_s__0369.wav",
+    "destination": "mod_assets/death-voices/english/sci1_gen_s__0369.wav",
+    "group": "common",
+    "size": 211750,
+    "sha256": "c5b64d4f55f8bf47f20a19cdc1ff04b8b72b2d019bfe16c22422d8be0c148dde"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/trooper1_gen_s__1355.wav",
+    "destination": "mod_assets/death-voices/english/trooper1_gen_s__1355.wav",
+    "group": "common",
+    "size": 345030,
+    "sha256": "9c8382311a0304bcafea0e6b20e20b298f0c707e422fcb44c92fdc0daca90627"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/trooper1_gen_s__1356.wav",
+    "destination": "mod_assets/death-voices/english/trooper1_gen_s__1356.wav",
+    "group": "common",
+    "size": 323128,
+    "sha256": "f3b6cd11d22567b68f6ef44c618af6cafc09ff23f9bd77d147a4b5201989b03a"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/trooper1_gen_s__1358.wav",
+    "destination": "mod_assets/death-voices/english/trooper1_gen_s__1358.wav",
+    "group": "common",
+    "size": 203964,
+    "sha256": "c631b60c605a9ab663f8916a00dd73930a040539e96813c52a8d3b2ecc8e6ab2"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/trooper1_gen_s__1359.wav",
+    "destination": "mod_assets/death-voices/english/trooper1_gen_s__1359.wav",
+    "group": "common",
+    "size": 209894,
+    "sha256": "7fdedb302ea863f1122058a3e742a2bc9fe90e9f90867bb28c63ea56d847b323"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/virgil_gen_s__0004.wav",
+    "destination": "mod_assets/death-voices/english/virgil_gen_s__0004.wav",
+    "group": "common",
+    "size": 416920,
+    "sha256": "0d6f65bb1e9c39d8c99bd50c4e55474fb8468939c0f9b20cd8d072f0ff1744cf"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/virgil_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/english/virgil_gen_s__0005.wav",
+    "group": "common",
+    "size": 347500,
+    "sha256": "93fcba7ef16ee88df14a42774be0e231e2453dc196641e8e116b7519442eddb2"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/virgil_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/english/virgil_gen_s__0006.wav",
+    "group": "common",
+    "size": 485512,
+    "sha256": "e89a9328878aacd435c60c298a24e0ac4b00612882dda8ade1753f0b77549b66"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/woman2_gen_s__0247.wav",
+    "destination": "mod_assets/death-voices/english/woman2_gen_s__0247.wav",
+    "group": "common",
+    "size": 186490,
+    "sha256": "b31cc9594b33d6fd967e54503c4067de83caa235ae508eedba729def559ed6a8"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/english/woman2_gen_s__0249.wav",
+    "destination": "mod_assets/death-voices/english/woman2_gen_s__0249.wav",
+    "group": "common",
+    "size": 303672,
+    "sha256": "3c1dd4a72cf8057994054fd7a072bc359e073f33438cc30480b31f3346de36a8"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/chandra_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/french/chandra_gen_s__0006.wav",
+    "group": "common",
+    "size": 244180,
+    "sha256": "8ca30cd562495161e9f64f8ca4a3424ea4c113c5b6fa86708d7be159fb9041f9"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/clay_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/french/clay_gen_s__0005.wav",
+    "group": "common",
+    "size": 154384,
+    "sha256": "eeba39090d53013a8c06f376149e6835942f66f10683d2dfe7f13873b24a05ad"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/clay_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/french/clay_gen_s__0006.wav",
+    "group": "common",
+    "size": 93226,
+    "sha256": "a4771e3a5f14c52c8d4a71ad86583f77514b12006c30be65c85b9e174741fb91"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/drcarrol_gen_s__0025.wav",
+    "destination": "mod_assets/death-voices/french/drcarrol_gen_s__0025.wav",
+    "group": "common",
+    "size": 154274,
+    "sha256": "e2a37cfe6efc26b8640b6fad6adfa1f76a60dd1fc054ae012b76cd77d1687fe3"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/drcarrol_gen_s__0027.wav",
+    "destination": "mod_assets/death-voices/french/drcarrol_gen_s__0027.wav",
+    "group": "common",
+    "size": 130632,
+    "sha256": "c81e7ce77f6bf0c00fbe600e5c6eb28fc980a4c6bdef37324eb2ad4b6b022a63"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/elite1_gen_s__0847.wav",
+    "destination": "mod_assets/death-voices/french/elite1_gen_s__0847.wav",
+    "group": "common",
+    "size": 164874,
+    "sha256": "70c058d252b0515323d1051fd28006c556455687c79b94abb324a358731655d3"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/elite1_gen_s__0849.wav",
+    "destination": "mod_assets/death-voices/french/elite1_gen_s__0849.wav",
+    "group": "common",
+    "size": 281894,
+    "sha256": "688d5af6f0ada0274a0b2237b42d0bfa344118b2fcc30c31fd27757126d1a9ca"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/elite2_gen_s__0846.wav",
+    "destination": "mod_assets/death-voices/french/elite2_gen_s__0846.wav",
+    "group": "common",
+    "size": 236898,
+    "sha256": "692c57a79233d5153bad64f49b26dad17013d09bd4da8ecdd92895b0e88dfe25"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/elite3_gen_s__0837.wav",
+    "destination": "mod_assets/death-voices/french/elite3_gen_s__0837.wav",
+    "group": "common",
+    "size": 77920,
+    "sha256": "0c280ae8f988328796e36877b90ddb514e19ab2857d2fa174437be46ff60b812"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/elite3_gen_s__0839.wav",
+    "destination": "mod_assets/death-voices/french/elite3_gen_s__0839.wav",
+    "group": "common",
+    "size": 127242,
+    "sha256": "275a4c6600842b9395dd97981b14ab187d86c397460b354029930bff89123012"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/elite3_gen_s__0841.wav",
+    "destination": "mod_assets/death-voices/french/elite3_gen_s__0841.wav",
+    "group": "common",
+    "size": 132982,
+    "sha256": "19a102a7e9ab12855b8ffa7b5c79896487d0ef3523d2e2a47b481bd8a0f69048"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/gangsta2_gen_s__0884.wav",
+    "destination": "mod_assets/death-voices/french/gangsta2_gen_s__0884.wav",
+    "group": "common",
+    "size": 99170,
+    "sha256": "ece65bb853017addce97e7cae2e8a9c74261aee90bd6dce5edb2ef386123aca4"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/gangsta2_gen_s__0885.wav",
+    "destination": "mod_assets/death-voices/french/gangsta2_gen_s__0885.wav",
+    "group": "common",
+    "size": 152752,
+    "sha256": "428c318011e074ea029f1d848a0b9c911c80675fecea970ae7206896de6783d0"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/gangsta2_gen_s__0886.wav",
+    "destination": "mod_assets/death-voices/french/gangsta2_gen_s__0886.wav",
+    "group": "common",
+    "size": 186254,
+    "sha256": "ef8164f47a500a16e3c9a7040fd0bd37529356b1d67942988b11d10e153be2bc"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/gangsta3_gen_s__0883.wav",
+    "destination": "mod_assets/death-voices/french/gangsta3_gen_s__0883.wav",
+    "group": "common",
+    "size": 97818,
+    "sha256": "49f2e8ecca29e7320be54c12ccdf37af1a0132c778493ecb0d7e8d908176fd78"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/gangsta3_gen_s__0884.wav",
+    "destination": "mod_assets/death-voices/french/gangsta3_gen_s__0884.wav",
+    "group": "common",
+    "size": 120142,
+    "sha256": "1303880ea05080dea71bbefc04d38e31fb36677a819b7356a1972d1af4468d78"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/gangsta3_gen_s__0885.wav",
+    "destination": "mod_assets/death-voices/french/gangsta3_gen_s__0885.wav",
+    "group": "common",
+    "size": 144100,
+    "sha256": "282b4f27a30bde045317b3722fb54e1ee2065726c0655da5b4c1ded09a0f4556"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/jack_gen_s__0025.wav",
+    "destination": "mod_assets/death-voices/french/jack_gen_s__0025.wav",
+    "group": "common",
+    "size": 94738,
+    "sha256": "9d793db243248944c8dcc34b27175c0b8a737728abe941d60d15c50d61c6568c"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/jo_gen_s__0017.wav",
+    "destination": "mod_assets/death-voices/french/jo_gen_s__0017.wav",
+    "group": "common",
+    "size": 244180,
+    "sha256": "8ca30cd562495161e9f64f8ca4a3424ea4c113c5b6fa86708d7be159fb9041f9"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/maihem_gen_s__0004.wav",
+    "destination": "mod_assets/death-voices/french/maihem_gen_s__0004.wav",
+    "group": "common",
+    "size": 83066,
+    "sha256": "131aee7140a6427a3014d48ae80d5a5a4613ebbbf974f83c3b6334855be718cc"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/maihem_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/french/maihem_gen_s__0005.wav",
+    "group": "common",
+    "size": 125602,
+    "sha256": "0561d63b471fb74463c3a6ca0da7707b6062fe8555d1103091cff64e1f492d85"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/maihem_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/french/maihem_gen_s__0006.wav",
+    "group": "common",
+    "size": 154384,
+    "sha256": "bac1a16261b6c0cb3df9042cf53fc8a51425982453fe781fcf4741b4dc8c4d3c"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/sci1_gen_s__0367.wav",
+    "destination": "mod_assets/death-voices/french/sci1_gen_s__0367.wav",
+    "group": "common",
+    "size": 154274,
+    "sha256": "e2a37cfe6efc26b8640b6fad6adfa1f76a60dd1fc054ae012b76cd77d1687fe3"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/sci1_gen_s__0368.wav",
+    "destination": "mod_assets/death-voices/french/sci1_gen_s__0368.wav",
+    "group": "common",
+    "size": 129896,
+    "sha256": "cac7388cf313ba3decf693b6447ccf0c4ea6ac8270aec67e3a7a8cd246168ca3"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/sci1_gen_s__0369.wav",
+    "destination": "mod_assets/death-voices/french/sci1_gen_s__0369.wav",
+    "group": "common",
+    "size": 130632,
+    "sha256": "c81e7ce77f6bf0c00fbe600e5c6eb28fc980a4c6bdef37324eb2ad4b6b022a63"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/trooper1_gen_s__1355.wav",
+    "destination": "mod_assets/death-voices/french/trooper1_gen_s__1355.wav",
+    "group": "common",
+    "size": 97088,
+    "sha256": "c28b9ebe63ddf91a415ca229fd2b21c58a130f0208fdeb5c209d86744a6b761d"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/trooper1_gen_s__1356.wav",
+    "destination": "mod_assets/death-voices/french/trooper1_gen_s__1356.wav",
+    "group": "common",
+    "size": 121182,
+    "sha256": "cab209c6a9225c9641b9ac2fff5c700aff316fcc81063e4d02e348ad9efc2595"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/trooper1_gen_s__1358.wav",
+    "destination": "mod_assets/death-voices/french/trooper1_gen_s__1358.wav",
+    "group": "common",
+    "size": 87290,
+    "sha256": "32d43751d262a11a802e4e1459440435f67d46f5608175f3961cd34b40cddae9"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/trooper1_gen_s__1359.wav",
+    "destination": "mod_assets/death-voices/french/trooper1_gen_s__1359.wav",
+    "group": "common",
+    "size": 195128,
+    "sha256": "235e418569c2bedc844236610b5e35c41a262b20e4b46355c34168269e12dc6e"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/virgil_gen_s__0004.wav",
+    "destination": "mod_assets/death-voices/french/virgil_gen_s__0004.wav",
+    "group": "common",
+    "size": 112136,
+    "sha256": "38bc31c55fb30a348ce66ddbef385aa5684e69d2b63ad471dfc5ca26365b7788"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/virgil_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/french/virgil_gen_s__0005.wav",
+    "group": "common",
+    "size": 153508,
+    "sha256": "db713625de9508662fe819f46a5a25c2e28d568d4bdedfa2699721ee178647cf"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/virgil_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/french/virgil_gen_s__0006.wav",
+    "group": "common",
+    "size": 127210,
+    "sha256": "ef88f48378497e37202effe5d34827f72fd48638f7400070a579dadfbf1a6f9d"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/woman2_gen_s__0247.wav",
+    "destination": "mod_assets/death-voices/french/woman2_gen_s__0247.wav",
+    "group": "common",
+    "size": 54254,
+    "sha256": "ea30b078d04a8f331c9c3eaefbcbc67fd08fc779c69eafd5866b60b7872dfd78"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/french/woman2_gen_s__0249.wav",
+    "destination": "mod_assets/death-voices/french/woman2_gen_s__0249.wav",
+    "group": "common",
+    "size": 119216,
+    "sha256": "5c00b134de297aeeb5ced837ab3905d69bdbcfc28ad1e9068f16abf3e057f9fb"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/chandra_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/german/chandra_gen_s__0006.wav",
+    "group": "common",
+    "size": 286580,
+    "sha256": "eeb881e81ff5b7a3d5d5a83ea2e94f440f54b346993b518a5a378f7ae15777ba"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/clay_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/german/clay_gen_s__0005.wav",
+    "group": "common",
+    "size": 155700,
+    "sha256": "7f098a77f05f895f1fd7845f9e9a07c34f857a2616a9188baa6ab9c9ac2b376d"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/clay_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/german/clay_gen_s__0006.wav",
+    "group": "common",
+    "size": 149018,
+    "sha256": "1b699a165dfdd1e2a89d6a11de41715f7f0cb45b1de8850b2f74fc69d2484648"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/drcarrol_gen_s__0025.wav",
+    "destination": "mod_assets/death-voices/german/drcarrol_gen_s__0025.wav",
+    "group": "common",
+    "size": 148196,
+    "sha256": "a79306d770c1f69ac7df735f591db7d60999d5b21c80e93c986acd274d030afc"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/drcarrol_gen_s__0027.wav",
+    "destination": "mod_assets/death-voices/german/drcarrol_gen_s__0027.wav",
+    "group": "common",
+    "size": 165336,
+    "sha256": "820ee7c4747e5326e1485ceee79a625ef3282122b12dfe816bdb77dfde399019"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/elite1_gen_s__0847.wav",
+    "destination": "mod_assets/death-voices/german/elite1_gen_s__0847.wav",
+    "group": "common",
+    "size": 151414,
+    "sha256": "d606cdc1073b615680c3a75472ddf5b8c6a495b9aa403e29cfd4537c1e8b5912"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/elite1_gen_s__0849.wav",
+    "destination": "mod_assets/death-voices/german/elite1_gen_s__0849.wav",
+    "group": "common",
+    "size": 148712,
+    "sha256": "34e3bc82c39f4d80177ec665527f0ce873c4d0b017e2f8c3e34835c0d6f2ca18"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/elite2_gen_s__0846.wav",
+    "destination": "mod_assets/death-voices/german/elite2_gen_s__0846.wav",
+    "group": "common",
+    "size": 204416,
+    "sha256": "05f72b988b3005b4b67e12d6206addd0902d64ec47242da09bc68909d1eb94f9"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/elite3_gen_s__0837.wav",
+    "destination": "mod_assets/death-voices/german/elite3_gen_s__0837.wav",
+    "group": "common",
+    "size": 117606,
+    "sha256": "f818134dd6d7a4a655dd490685ce814ebca64393eeb45aaecffabd644c601845"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/elite3_gen_s__0839.wav",
+    "destination": "mod_assets/death-voices/german/elite3_gen_s__0839.wav",
+    "group": "common",
+    "size": 274760,
+    "sha256": "5ea2ca4c3ccddf44ef5bd27641cf31fcfd6792129e2007efe7eaf637ba75b4f1"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/elite3_gen_s__0841.wav",
+    "destination": "mod_assets/death-voices/german/elite3_gen_s__0841.wav",
+    "group": "common",
+    "size": 210368,
+    "sha256": "30dde045134df06e93efd952cefb503f2d7a15fbb4182b039d87333fe9af62fa"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/gangsta2_gen_s__0884.wav",
+    "destination": "mod_assets/death-voices/german/gangsta2_gen_s__0884.wav",
+    "group": "common",
+    "size": 97806,
+    "sha256": "a984753d5b287bc699c8b65b40bdd42d247d84641fad95401bac1084d8dad3cb"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/gangsta2_gen_s__0885.wav",
+    "destination": "mod_assets/death-voices/german/gangsta2_gen_s__0885.wav",
+    "group": "common",
+    "size": 245368,
+    "sha256": "9a083955095b38a3f4a4292e96ed55b0c457cda28017c418e48fb5e1fffe04e2"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/gangsta2_gen_s__0886.wav",
+    "destination": "mod_assets/death-voices/german/gangsta2_gen_s__0886.wav",
+    "group": "common",
+    "size": 154870,
+    "sha256": "6edaeb4349304498dc4487a482c815238dca1fce7d43c802e070738b11ae4463"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/gangsta3_gen_s__0883.wav",
+    "destination": "mod_assets/death-voices/german/gangsta3_gen_s__0883.wav",
+    "group": "common",
+    "size": 160792,
+    "sha256": "f2f80dea2e8770e3298757546e829f1c38d4834ae2c1456faf72d1e05b45682e"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/gangsta3_gen_s__0884.wav",
+    "destination": "mod_assets/death-voices/german/gangsta3_gen_s__0884.wav",
+    "group": "common",
+    "size": 193682,
+    "sha256": "3bfd04a1db458a6be7e5ecfb6df9cd408826d867dc14b6857dfcf705ae14e914"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/gangsta3_gen_s__0885.wav",
+    "destination": "mod_assets/death-voices/german/gangsta3_gen_s__0885.wav",
+    "group": "common",
+    "size": 72006,
+    "sha256": "8e8a1088e97fee4e6d6c1e78b78ceea81e9f3de66eb29278a3bd6833f0d1cc94"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/jack_gen_s__0025.wav",
+    "destination": "mod_assets/death-voices/german/jack_gen_s__0025.wav",
+    "group": "common",
+    "size": 52780,
+    "sha256": "0a9a56489581907a040dfbb853cb3fb090547e682e0e32ed0918973e62f1960d"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/jo_gen_s__0017.wav",
+    "destination": "mod_assets/death-voices/german/jo_gen_s__0017.wav",
+    "group": "common",
+    "size": 286580,
+    "sha256": "eeb881e81ff5b7a3d5d5a83ea2e94f440f54b346993b518a5a378f7ae15777ba"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/maihem_gen_s__0004.wav",
+    "destination": "mod_assets/death-voices/german/maihem_gen_s__0004.wav",
+    "group": "common",
+    "size": 176896,
+    "sha256": "0de1dadc11c0e281c2bd60480a99a9d294be4a416467f93f0e27ca646f1c2709"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/maihem_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/german/maihem_gen_s__0005.wav",
+    "group": "common",
+    "size": 152132,
+    "sha256": "185ec11469c33c735ab0bae4483951c4ed64acc335f2785e6f0432b2958ed07c"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/maihem_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/german/maihem_gen_s__0006.wav",
+    "group": "common",
+    "size": 229004,
+    "sha256": "be5aae7a3e5476cd2d5950dc7f9bba92cbebda32ef7b9ee1be408470c6841cb0"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/sci1_gen_s__0367.wav",
+    "destination": "mod_assets/death-voices/german/sci1_gen_s__0367.wav",
+    "group": "common",
+    "size": 148196,
+    "sha256": "a79306d770c1f69ac7df735f591db7d60999d5b21c80e93c986acd274d030afc"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/sci1_gen_s__0368.wav",
+    "destination": "mod_assets/death-voices/german/sci1_gen_s__0368.wav",
+    "group": "common",
+    "size": 99402,
+    "sha256": "fbe9b0162e11264c8e236d9ffcffdb3bd0a33f60cbe02a34dcc890250ab1e464"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/sci1_gen_s__0369.wav",
+    "destination": "mod_assets/death-voices/german/sci1_gen_s__0369.wav",
+    "group": "common",
+    "size": 165336,
+    "sha256": "820ee7c4747e5326e1485ceee79a625ef3282122b12dfe816bdb77dfde399019"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/trooper1_gen_s__1355.wav",
+    "destination": "mod_assets/death-voices/german/trooper1_gen_s__1355.wav",
+    "group": "common",
+    "size": 136614,
+    "sha256": "314f2dcf6bad4adb5b9f997b96aa0e8759732f5ced5f988a7648891f6dfcd5f6"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/trooper1_gen_s__1356.wav",
+    "destination": "mod_assets/death-voices/german/trooper1_gen_s__1356.wav",
+    "group": "common",
+    "size": 233970,
+    "sha256": "3ac37b15197f6de57f355dd65bcd9bd97575285e410697e7b88eb9aaa5bb9d94"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/trooper1_gen_s__1358.wav",
+    "destination": "mod_assets/death-voices/german/trooper1_gen_s__1358.wav",
+    "group": "common",
+    "size": 163386,
+    "sha256": "b97a05e7a4e0a129b808fef364a9dfa16a3532ab4e13b6e8e76769fede114b5b"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/trooper1_gen_s__1359.wav",
+    "destination": "mod_assets/death-voices/german/trooper1_gen_s__1359.wav",
+    "group": "common",
+    "size": 123904,
+    "sha256": "2d54f8a510b9cf896a4a140b18149326dc0d42d0d1558e1ed0ce6ca165a6fbc7"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/virgil_gen_s__0004.wav",
+    "destination": "mod_assets/death-voices/german/virgil_gen_s__0004.wav",
+    "group": "common",
+    "size": 128902,
+    "sha256": "3bc83d4d78364ced47024cd97d8b816f66f96341183fcd5ac7b2e70665f46e71"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/virgil_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/german/virgil_gen_s__0005.wav",
+    "group": "common",
+    "size": 179190,
+    "sha256": "ddca13288923b39731c2b06addc2a2b95feadfb7f617706d16b35be6c960fe40"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/virgil_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/german/virgil_gen_s__0006.wav",
+    "group": "common",
+    "size": 155666,
+    "sha256": "3a4fdb203c3041b990481ec9a05a9297543865249c36bae9f8186e67323f7967"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/woman2_gen_s__0247.wav",
+    "destination": "mod_assets/death-voices/german/woman2_gen_s__0247.wav",
+    "group": "common",
+    "size": 118740,
+    "sha256": "2f52e38f81ce8e4b99568ee0e125763e99ef9938281d521ad9f9c5d7cd85eba6"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/german/woman2_gen_s__0249.wav",
+    "destination": "mod_assets/death-voices/german/woman2_gen_s__0249.wav",
+    "group": "common",
+    "size": 76886,
+    "sha256": "112bc9c072cb90cfc389e5e14979985b838b871ef4ce6f5ea51b049d83e6c1a9"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/chandra_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/italian/chandra_gen_s__0006.wav",
+    "group": "common",
+    "size": 77902,
+    "sha256": "accc51feb39daf078e2d55263a9901c596d0a92a3d0ae0100cb5c6c8794d5ae4"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/clay_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/italian/clay_gen_s__0005.wav",
+    "group": "common",
+    "size": 90236,
+    "sha256": "7314afcc05b0e1922945e0aadb216a2ecd6d553ec88d65568bc5f2f6751415b3"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/clay_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/italian/clay_gen_s__0006.wav",
+    "group": "common",
+    "size": 170452,
+    "sha256": "1e6e43db401c72e2724bd377b2fa801af06712352e5ca5af4e8106972146ac66"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/drcarrol_gen_s__0025.wav",
+    "destination": "mod_assets/death-voices/italian/drcarrol_gen_s__0025.wav",
+    "group": "common",
+    "size": 187066,
+    "sha256": "19071412e4094eaa32ea1bd28df9b696fe61814435f4d46272f58a96854cc568"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/drcarrol_gen_s__0027.wav",
+    "destination": "mod_assets/death-voices/italian/drcarrol_gen_s__0027.wav",
+    "group": "common",
+    "size": 206764,
+    "sha256": "77ae52925a237eda0223319cfbc0e980089d91816d0f62e0f4c3a52ad0cb1dc2"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/elite1_gen_s__0847.wav",
+    "destination": "mod_assets/death-voices/italian/elite1_gen_s__0847.wav",
+    "group": "common",
+    "size": 206764,
+    "sha256": "f55f2d6bcd94cc05c696b28f1d183d9b33a9bd8b26d88db251f35e6502c15512"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/elite1_gen_s__0849.wav",
+    "destination": "mod_assets/death-voices/italian/elite1_gen_s__0849.wav",
+    "group": "common",
+    "size": 194606,
+    "sha256": "bebab995c3b1115eb1e0c70060c0a8a687390184bf59bf4cad77ade52c60e363"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/elite2_gen_s__0846.wav",
+    "destination": "mod_assets/death-voices/italian/elite2_gen_s__0846.wav",
+    "group": "common",
+    "size": 76510,
+    "sha256": "e91e6af6e46d95194d485ffae8c3b23b10c96b0c47b4cc92e7c212d5b65cdd29"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/elite3_gen_s__0837.wav",
+    "destination": "mod_assets/death-voices/italian/elite3_gen_s__0837.wav",
+    "group": "common",
+    "size": 168456,
+    "sha256": "f7eb72c52cd4344611a4cba784357e7ea5fb48d3feadfe02c6bed5daf4086ba2"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/elite3_gen_s__0839.wav",
+    "destination": "mod_assets/death-voices/italian/elite3_gen_s__0839.wav",
+    "group": "common",
+    "size": 224570,
+    "sha256": "b9fed8355c0d7fd83da131ae50820e68c64a34cd4db95256679f90317deb84b7"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/elite3_gen_s__0841.wav",
+    "destination": "mod_assets/death-voices/italian/elite3_gen_s__0841.wav",
+    "group": "common",
+    "size": 272670,
+    "sha256": "99b47c1f00b383506c632f7ef0acb6bcd5f9f193076037ca29d0dad165b26bef"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/gangsta2_gen_s__0884.wav",
+    "destination": "mod_assets/death-voices/italian/gangsta2_gen_s__0884.wav",
+    "group": "common",
+    "size": 146960,
+    "sha256": "e0d5886fa059009476ef0acee5bd1a4336e4119cbca814ded709e1555647e67a"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/gangsta2_gen_s__0885.wav",
+    "destination": "mod_assets/death-voices/italian/gangsta2_gen_s__0885.wav",
+    "group": "common",
+    "size": 236978,
+    "sha256": "c4943db69287724dfc1a251df625955763269a47533801af3542350bb16297f8"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/gangsta2_gen_s__0886.wav",
+    "destination": "mod_assets/death-voices/italian/gangsta2_gen_s__0886.wav",
+    "group": "common",
+    "size": 207006,
+    "sha256": "f9cb558fa3b00977d32bf7194896b97ec1a06f836f0d3a0630f0da82051e3d17"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/gangsta3_gen_s__0883.wav",
+    "destination": "mod_assets/death-voices/italian/gangsta3_gen_s__0883.wav",
+    "group": "common",
+    "size": 172390,
+    "sha256": "7d6a3d3e545800e72c997abb732fae57d309b69b32b64020ee1d4053fbf5b1ef"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/gangsta3_gen_s__0884.wav",
+    "destination": "mod_assets/death-voices/italian/gangsta3_gen_s__0884.wav",
+    "group": "common",
+    "size": 220556,
+    "sha256": "493c465e5953c535216f3be452339bce1f2b5758d2e7c5d049b04acd045746c3"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/gangsta3_gen_s__0885.wav",
+    "destination": "mod_assets/death-voices/italian/gangsta3_gen_s__0885.wav",
+    "group": "common",
+    "size": 326390,
+    "sha256": "f77c9a289362f26555aa2d8366dd142c59d00918f1fd2d55a79c56ae919dfd6d"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/jack_gen_s__0025.wav",
+    "destination": "mod_assets/death-voices/italian/jack_gen_s__0025.wav",
+    "group": "common",
+    "size": 208060,
+    "sha256": "5beec7772e6fdff9bfed0ed843a674f6e9b11ede89815a328eda01542a76475f"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/jo_gen_s__0017.wav",
+    "destination": "mod_assets/death-voices/italian/jo_gen_s__0017.wav",
+    "group": "common",
+    "size": 77902,
+    "sha256": "accc51feb39daf078e2d55263a9901c596d0a92a3d0ae0100cb5c6c8794d5ae4"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/maihem_gen_s__0004.wav",
+    "destination": "mod_assets/death-voices/italian/maihem_gen_s__0004.wav",
+    "group": "common",
+    "size": 89172,
+    "sha256": "09d68e953c8e5b260bcb2c31ececb28fe5851da6a6e475208d9cc61f5c705347"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/maihem_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/italian/maihem_gen_s__0005.wav",
+    "group": "common",
+    "size": 137704,
+    "sha256": "fd99c136dc17319275073a9082f0befc0ec642e5b10068cea665ee864fa1b055"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/maihem_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/italian/maihem_gen_s__0006.wav",
+    "group": "common",
+    "size": 100072,
+    "sha256": "19549a480cbb0b1de172afc9159190dcf46ff2793f89606398f96db69d2a1aff"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/sci1_gen_s__0367.wav",
+    "destination": "mod_assets/death-voices/italian/sci1_gen_s__0367.wav",
+    "group": "common",
+    "size": 187066,
+    "sha256": "19071412e4094eaa32ea1bd28df9b696fe61814435f4d46272f58a96854cc568"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/sci1_gen_s__0368.wav",
+    "destination": "mod_assets/death-voices/italian/sci1_gen_s__0368.wav",
+    "group": "common",
+    "size": 204870,
+    "sha256": "e18c7df48829aaa6f3d22e71cf8103616b5e8eafd614850ce48abcd4baee45ba"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/sci1_gen_s__0369.wav",
+    "destination": "mod_assets/death-voices/italian/sci1_gen_s__0369.wav",
+    "group": "common",
+    "size": 206764,
+    "sha256": "77ae52925a237eda0223319cfbc0e980089d91816d0f62e0f4c3a52ad0cb1dc2"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/trooper1_gen_s__1355.wav",
+    "destination": "mod_assets/death-voices/italian/trooper1_gen_s__1355.wav",
+    "group": "common",
+    "size": 182376,
+    "sha256": "d90f8c9c5b8e9bbce09897024b6cce0bce9d454028cbc24ee7e9a399ceb49d4a"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/trooper1_gen_s__1356.wav",
+    "destination": "mod_assets/death-voices/italian/trooper1_gen_s__1356.wav",
+    "group": "common",
+    "size": 132406,
+    "sha256": "e4d90f9b4cd6f1b2a780863c9b09f0e9686214e88d93b659c6712a9118bc71f8"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/trooper1_gen_s__1358.wav",
+    "destination": "mod_assets/death-voices/italian/trooper1_gen_s__1358.wav",
+    "group": "common",
+    "size": 123690,
+    "sha256": "49c5ed163061ecd4a52284d311b37886f873d36a3107ff741ab4cacbd8012900"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/trooper1_gen_s__1359.wav",
+    "destination": "mod_assets/death-voices/italian/trooper1_gen_s__1359.wav",
+    "group": "common",
+    "size": 97614,
+    "sha256": "ee9d5def38bf15491eaead9a374aca3350ccc7af892368a8127978ee0e3f48e9"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/virgil_gen_s__0004.wav",
+    "destination": "mod_assets/death-voices/italian/virgil_gen_s__0004.wav",
+    "group": "common",
+    "size": 188984,
+    "sha256": "3b5539d70d94a4a46219889ceb988edb67cea3984df9f79ddec5d899f5dbc9ff"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/virgil_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/italian/virgil_gen_s__0005.wav",
+    "group": "common",
+    "size": 175850,
+    "sha256": "2091b96b7fa964e180bdcb8a1bee9ec08f76071498c65a0835a77bea0f3f4de8"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/virgil_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/italian/virgil_gen_s__0006.wav",
+    "group": "common",
+    "size": 146166,
+    "sha256": "df5349ae730b6271e79d9c2136ebe078bff28b9b1d3d819593f8e233735f45d7"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/woman2_gen_s__0247.wav",
+    "destination": "mod_assets/death-voices/italian/woman2_gen_s__0247.wav",
+    "group": "common",
+    "size": 156416,
+    "sha256": "9bd2849917586898c85b448d9d0ba14606bedd6a2b54349517b8004f34123d83"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/italian/woman2_gen_s__0249.wav",
+    "destination": "mod_assets/death-voices/italian/woman2_gen_s__0249.wav",
+    "group": "common",
+    "size": 155994,
+    "sha256": "0abce7acaf42fee785a4508ae3eaa1feefc9c0aeb9b5f67f125e41f3c122d47a"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/chandra_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/japanese/chandra_gen_s__0006.wav",
+    "group": "common",
+    "size": 336884,
+    "sha256": "6edda4bf43eebc05168ce28898772baa79214c5ccc30012fbe5b2357a85449de"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/clay_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/japanese/clay_gen_s__0005.wav",
+    "group": "common",
+    "size": 317248,
+    "sha256": "e7fbc085b3d3a2d080fc2d369c9b7a63d35ef35156614a910d788815169bad67"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/clay_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/japanese/clay_gen_s__0006.wav",
+    "group": "common",
+    "size": 263922,
+    "sha256": "ae7cf2bcdd8b03e581dfec8fc92a4e38313109dfabbec1433ece5e851c6431ea"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/drcarrol_gen_s__0025.wav",
+    "destination": "mod_assets/death-voices/japanese/drcarrol_gen_s__0025.wav",
+    "group": "common",
+    "size": 188792,
+    "sha256": "13b0486e1e34aa3ccd6a84849a249ff6aa10661f15273992f80cfca9ebcec4b7"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/drcarrol_gen_s__0027.wav",
+    "destination": "mod_assets/death-voices/japanese/drcarrol_gen_s__0027.wav",
+    "group": "common",
+    "size": 168506,
+    "sha256": "b2c832220e53cbfc2eb4eebf17955fae8824db4f0d870539dd0b14c7d3d4e969"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/elite1_gen_s__0847.wav",
+    "destination": "mod_assets/death-voices/japanese/elite1_gen_s__0847.wav",
+    "group": "common",
+    "size": 329030,
+    "sha256": "6bffa287b74a74cddb3426c51120c294ff542585ed71c338e6e335c097d3bf4d"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/elite1_gen_s__0849.wav",
+    "destination": "mod_assets/death-voices/japanese/elite1_gen_s__0849.wav",
+    "group": "common",
+    "size": 225836,
+    "sha256": "9fcec1f7c5297549a3a9c96cbd587bc6faed103b3dc4f7dc27a4f4a246aae05e"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/elite2_gen_s__0846.wav",
+    "destination": "mod_assets/death-voices/japanese/elite2_gen_s__0846.wav",
+    "group": "common",
+    "size": 264644,
+    "sha256": "372c6b6bd0e27d41df958f79c3085cca7c7182abfb5f3588f73f508bd21bb3dd"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/elite3_gen_s__0837.wav",
+    "destination": "mod_assets/death-voices/japanese/elite3_gen_s__0837.wav",
+    "group": "common",
+    "size": 1104308,
+    "sha256": "9d2c7cdb44fbdc76a94a4d5e8f3a45fe0b41d21fe4c899f7cabe3d04d7983743"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/elite3_gen_s__0839.wav",
+    "destination": "mod_assets/death-voices/japanese/elite3_gen_s__0839.wav",
+    "group": "common",
+    "size": 46636,
+    "sha256": "631cf3ca0cc163d519529d7fabe0c385705b64ef8b67cd8866a6ce2ca35c7665"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/elite3_gen_s__0841.wav",
+    "destination": "mod_assets/death-voices/japanese/elite3_gen_s__0841.wav",
+    "group": "common",
+    "size": 58212,
+    "sha256": "8e5b34c32771149c395bef5230c6219225b5f0d7d4e57962addfb368c0629cab"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/gangsta2_gen_s__0884.wav",
+    "destination": "mod_assets/death-voices/japanese/gangsta2_gen_s__0884.wav",
+    "group": "common",
+    "size": 161450,
+    "sha256": "bcb08ce9403e3247571aa28f0b4a28a8423ea4b8c0343e1a13e10a0426b5bb62"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/gangsta2_gen_s__0885.wav",
+    "destination": "mod_assets/death-voices/japanese/gangsta2_gen_s__0885.wav",
+    "group": "common",
+    "size": 224072,
+    "sha256": "17a5b4681691c1ac3ddc841775c5d8c0004c1c60917f3c8eeeea091d40ac8c11"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/gangsta2_gen_s__0886.wav",
+    "destination": "mod_assets/death-voices/japanese/gangsta2_gen_s__0886.wav",
+    "group": "common",
+    "size": 288750,
+    "sha256": "2beed92b8b3d53cdb3bc732785c7ea940eb2d5f88cfb189bb610ce030334142e"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/gangsta3_gen_s__0883.wav",
+    "destination": "mod_assets/death-voices/japanese/gangsta3_gen_s__0883.wav",
+    "group": "common",
+    "size": 553586,
+    "sha256": "bff3703118a9a0cc121bf331d506558262d3c3efd072338a8725d90165ba5a4d"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/gangsta3_gen_s__0884.wav",
+    "destination": "mod_assets/death-voices/japanese/gangsta3_gen_s__0884.wav",
+    "group": "common",
+    "size": 705926,
+    "sha256": "8c8cb401f316f4766bb6bb7140c83452a0a2eaaee35d2be10d26b9bcc62002ed"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/gangsta3_gen_s__0885.wav",
+    "destination": "mod_assets/death-voices/japanese/gangsta3_gen_s__0885.wav",
+    "group": "common",
+    "size": 722830,
+    "sha256": "7d52f15628e49f96ca2564ac610d3559bc6204abd4424a9d06d2d5bc504f17fd"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/jack_gen_s__0025.wav",
+    "destination": "mod_assets/death-voices/japanese/jack_gen_s__0025.wav",
+    "group": "common",
+    "size": 135074,
+    "sha256": "20211812764eff13677ba0405084c303e91aa2999afd6db8351418504aebab7e"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/jo_gen_s__0017.wav",
+    "destination": "mod_assets/death-voices/japanese/jo_gen_s__0017.wav",
+    "group": "common",
+    "size": 336884,
+    "sha256": "6edda4bf43eebc05168ce28898772baa79214c5ccc30012fbe5b2357a85449de"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/maihem_gen_s__0004.wav",
+    "destination": "mod_assets/death-voices/japanese/maihem_gen_s__0004.wav",
+    "group": "common",
+    "size": 118012,
+    "sha256": "50dfdea9138dfa21d5434751ce0008d21a4fa891e966f92615f9430a865033e0"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/maihem_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/japanese/maihem_gen_s__0005.wav",
+    "group": "common",
+    "size": 85884,
+    "sha256": "b18eb683a098b133d0f96c03960c8667140877f951a9a49650cf2edf254ab485"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/maihem_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/japanese/maihem_gen_s__0006.wav",
+    "group": "common",
+    "size": 53570,
+    "sha256": "d365a32557cdc0933b52020e198bcdefef6555bc6da390ccad59f487b186ca6e"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/sci1_gen_s__0367.wav",
+    "destination": "mod_assets/death-voices/japanese/sci1_gen_s__0367.wav",
+    "group": "common",
+    "size": 188792,
+    "sha256": "13b0486e1e34aa3ccd6a84849a249ff6aa10661f15273992f80cfca9ebcec4b7"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/sci1_gen_s__0368.wav",
+    "destination": "mod_assets/death-voices/japanese/sci1_gen_s__0368.wav",
+    "group": "common",
+    "size": 116646,
+    "sha256": "d53c1bf9f8160629677a077275f667e7a20f7924ed075feac1bff796a320be0d"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/sci1_gen_s__0369.wav",
+    "destination": "mod_assets/death-voices/japanese/sci1_gen_s__0369.wav",
+    "group": "common",
+    "size": 168506,
+    "sha256": "b2c832220e53cbfc2eb4eebf17955fae8824db4f0d870539dd0b14c7d3d4e969"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/trooper1_gen_s__1355.wav",
+    "destination": "mod_assets/death-voices/japanese/trooper1_gen_s__1355.wav",
+    "group": "common",
+    "size": 90008,
+    "sha256": "06a73548df08e81eb1b30eb4833627ce4d5cbc9540f081ee3e5938306b5e4851"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/trooper1_gen_s__1356.wav",
+    "destination": "mod_assets/death-voices/japanese/trooper1_gen_s__1356.wav",
+    "group": "common",
+    "size": 107648,
+    "sha256": "e20a2e475347a5a7128529be1386aad46e14aee633499f7c30478bcd47316fde"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/trooper1_gen_s__1358.wav",
+    "destination": "mod_assets/death-voices/japanese/trooper1_gen_s__1358.wav",
+    "group": "common",
+    "size": 37970,
+    "sha256": "0450edd3626bc43b505ed6ab04b063b3c1d1d8b0da7176ebdebce6e8f96c2f28"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/trooper1_gen_s__1359.wav",
+    "destination": "mod_assets/death-voices/japanese/trooper1_gen_s__1359.wav",
+    "group": "common",
+    "size": 27698,
+    "sha256": "3f1ae7ca5574d6b317af65418a25073f9fda500e2ed7528edf59430d796c3197"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/virgil_gen_s__0004.wav",
+    "destination": "mod_assets/death-voices/japanese/virgil_gen_s__0004.wav",
+    "group": "common",
+    "size": 164096,
+    "sha256": "692502cfc6db3e9cbd546d24bd3dea465766ac0a3bfa8a9d8e0feefeeda718ee"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/virgil_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/japanese/virgil_gen_s__0005.wav",
+    "group": "common",
+    "size": 142712,
+    "sha256": "d78e3df0d6b93c0e398070644509ac7cef2e94cc34d94a08a1900a2311c91f51"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/virgil_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/japanese/virgil_gen_s__0006.wav",
+    "group": "common",
+    "size": 201540,
+    "sha256": "ae7413a5f609323a36748c003b1cdb936e6360fb205652d58d3f4024a54ce6c0"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/woman2_gen_s__0247.wav",
+    "destination": "mod_assets/death-voices/japanese/woman2_gen_s__0247.wav",
+    "group": "common",
+    "size": 94816,
+    "sha256": "db59cf82eb1b9e2f39c7f89974377b9a9f36e85b87da4add71e40e17dac6af07"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/japanese/woman2_gen_s__0249.wav",
+    "destination": "mod_assets/death-voices/japanese/woman2_gen_s__0249.wav",
+    "group": "common",
+    "size": 82590,
+    "sha256": "d2a77eb3ffabafd79e9660e92e496eb0f072002377840d9c63f876856976af01"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/chandra_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/latam/chandra_gen_s__0006.wav",
+    "group": "common",
+    "size": 501804,
+    "sha256": "830108d153025646ff90c375d04905d4168e2d271961700f94cded0060f84d05"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/clay_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/latam/clay_gen_s__0005.wav",
+    "group": "common",
+    "size": 164712,
+    "sha256": "3e1b805d531bca94ea00d3960e491b414895e83bc7cfb83ee31f33c9965919ca"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/clay_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/latam/clay_gen_s__0006.wav",
+    "group": "common",
+    "size": 145280,
+    "sha256": "01becc1636afbed4f19ecced5678726fee8cbdfb0c41c7882ee0259c1efb1d80"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/drcarrol_gen_s__0025.wav",
+    "destination": "mod_assets/death-voices/latam/drcarrol_gen_s__0025.wav",
+    "group": "common",
+    "size": 170028,
+    "sha256": "e73966efe4f9e831d837e9d4fc01499d8400f1d1488e3a7d3d8168381abd4708"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/drcarrol_gen_s__0027.wav",
+    "destination": "mod_assets/death-voices/latam/drcarrol_gen_s__0027.wav",
+    "group": "common",
+    "size": 248804,
+    "sha256": "20434de924adcfe96c8592fcdadcb9553d9357912f113067af3666e63ca3d3a8"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/elite1_gen_s__0847.wav",
+    "destination": "mod_assets/death-voices/latam/elite1_gen_s__0847.wav",
+    "group": "common",
+    "size": 62876,
+    "sha256": "e309f2ba8ba85c78d4a696cd29be73e9e58a49ca553a3e27238e50bc43b312a4"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/elite1_gen_s__0849.wav",
+    "destination": "mod_assets/death-voices/latam/elite1_gen_s__0849.wav",
+    "group": "common",
+    "size": 301760,
+    "sha256": "b40a7b1d8f671956507c6b7e90d566f1f2d202d687e96e16fed5502cf2e50eaf"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/elite2_gen_s__0846.wav",
+    "destination": "mod_assets/death-voices/latam/elite2_gen_s__0846.wav",
+    "group": "common",
+    "size": 161484,
+    "sha256": "b7b98daeb28144291bb6d8e5baa2b78c535b1401298635cdfd2612c49ef5677d"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/elite3_gen_s__0837.wav",
+    "destination": "mod_assets/death-voices/latam/elite3_gen_s__0837.wav",
+    "group": "common",
+    "size": 190016,
+    "sha256": "2f9cd0732f9ebc9999e3768e36a383ae6972e3515fb5e549f8f292c246f88ca3"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/elite3_gen_s__0839.wav",
+    "destination": "mod_assets/death-voices/latam/elite3_gen_s__0839.wav",
+    "group": "common",
+    "size": 173320,
+    "sha256": "5cda7cd12928ab90490691fa2d955e625a791dcfc94a6928c046f6d352ce9aaf"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/elite3_gen_s__0841.wav",
+    "destination": "mod_assets/death-voices/latam/elite3_gen_s__0841.wav",
+    "group": "common",
+    "size": 210640,
+    "sha256": "15d42a83bfd298b6392bf01ac9432356e95ea0a9a0f5e9544b7a37a756c5b487"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/gangsta2_gen_s__0884.wav",
+    "destination": "mod_assets/death-voices/latam/gangsta2_gen_s__0884.wav",
+    "group": "common",
+    "size": 44344,
+    "sha256": "866f7b4c1570f8b05fc54c390c7b95f318724fcef9a37ff435d58d40ebb6bd61"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/gangsta2_gen_s__0885.wav",
+    "destination": "mod_assets/death-voices/latam/gangsta2_gen_s__0885.wav",
+    "group": "common",
+    "size": 57670,
+    "sha256": "6b40feb8e728c221bbaa404b456b4c909da1dd96bfa15624f88445f44ca9d39b"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/gangsta2_gen_s__0886.wav",
+    "destination": "mod_assets/death-voices/latam/gangsta2_gen_s__0886.wav",
+    "group": "common",
+    "size": 61264,
+    "sha256": "22da83744777d7362ac839d6bdc288ec33354275f97c89c3432b0231896d270d"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/gangsta3_gen_s__0883.wav",
+    "destination": "mod_assets/death-voices/latam/gangsta3_gen_s__0883.wav",
+    "group": "common",
+    "size": 134348,
+    "sha256": "74bd61e19369f9725aefcd9485a32fb8f156353dc2db5dabd2f2f08074ed305f"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/gangsta3_gen_s__0884.wav",
+    "destination": "mod_assets/death-voices/latam/gangsta3_gen_s__0884.wav",
+    "group": "common",
+    "size": 154254,
+    "sha256": "924b558f114a975abfc3b6a7ab4b9abc130110a2ea9dff6e29df10e2bc9cf9ce"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/gangsta3_gen_s__0885.wav",
+    "destination": "mod_assets/death-voices/latam/gangsta3_gen_s__0885.wav",
+    "group": "common",
+    "size": 165580,
+    "sha256": "123c51e8075b73ddbd0a89be0df1f7e8e076618f7ab046a13b89bda08552985d"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/jack_gen_s__0025.wav",
+    "destination": "mod_assets/death-voices/latam/jack_gen_s__0025.wav",
+    "group": "common",
+    "size": 198700,
+    "sha256": "2e20cc404f37d261697111bf002564db182439770a66f087f37ce55c58e5cdcf"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/jo_gen_s__0017.wav",
+    "destination": "mod_assets/death-voices/latam/jo_gen_s__0017.wav",
+    "group": "common",
+    "size": 501804,
+    "sha256": "830108d153025646ff90c375d04905d4168e2d271961700f94cded0060f84d05"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/maihem_gen_s__0004.wav",
+    "destination": "mod_assets/death-voices/latam/maihem_gen_s__0004.wav",
+    "group": "common",
+    "size": 102648,
+    "sha256": "35c9865ccd3cf6639ae9c0a66a1cdf7f267eee331bd69857f697997dca004c8a"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/maihem_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/latam/maihem_gen_s__0005.wav",
+    "group": "common",
+    "size": 170032,
+    "sha256": "43e607443fc3cbe16697625cbdb50aab57a908ec8425a5e5b26ecfd40d5c66e2"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/maihem_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/latam/maihem_gen_s__0006.wav",
+    "group": "common",
+    "size": 112160,
+    "sha256": "d75c3baf3a90c2677766d0f8ef373baca540419b43725338619fcd0db444e74d"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/sci1_gen_s__0367.wav",
+    "destination": "mod_assets/death-voices/latam/sci1_gen_s__0367.wav",
+    "group": "common",
+    "size": 170028,
+    "sha256": "e73966efe4f9e831d837e9d4fc01499d8400f1d1488e3a7d3d8168381abd4708"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/sci1_gen_s__0368.wav",
+    "destination": "mod_assets/death-voices/latam/sci1_gen_s__0368.wav",
+    "group": "common",
+    "size": 164836,
+    "sha256": "28b663ac84fff149f5b755470843ef5c0c7efff4e5a9206374fbfd4a2b875a26"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/sci1_gen_s__0369.wav",
+    "destination": "mod_assets/death-voices/latam/sci1_gen_s__0369.wav",
+    "group": "common",
+    "size": 248804,
+    "sha256": "20434de924adcfe96c8592fcdadcb9553d9357912f113067af3666e63ca3d3a8"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/trooper1_gen_s__1355.wav",
+    "destination": "mod_assets/death-voices/latam/trooper1_gen_s__1355.wav",
+    "group": "common",
+    "size": 257880,
+    "sha256": "fb970680b28a224a2fd47aa3fff60e3b206248d5846d5924c4cf26590d70697f"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/trooper1_gen_s__1356.wav",
+    "destination": "mod_assets/death-voices/latam/trooper1_gen_s__1356.wav",
+    "group": "common",
+    "size": 184664,
+    "sha256": "8e3c8b582d0b5eb8dc6a09264895ad0ae1bfa63c89216364fa5b0bc7924fcac7"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/trooper1_gen_s__1358.wav",
+    "destination": "mod_assets/death-voices/latam/trooper1_gen_s__1358.wav",
+    "group": "common",
+    "size": 162210,
+    "sha256": "fe8e119dbc29caa36a2fb8702fd97f20d56cc9c067f95ad6a82bf79fae82f9c9"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/trooper1_gen_s__1359.wav",
+    "destination": "mod_assets/death-voices/latam/trooper1_gen_s__1359.wav",
+    "group": "common",
+    "size": 93530,
+    "sha256": "456f7c610e0e313d6e03e54fff1c07d5089bcfa49ea97ecfd36efd50a363552b"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/virgil_gen_s__0004.wav",
+    "destination": "mod_assets/death-voices/latam/virgil_gen_s__0004.wav",
+    "group": "common",
+    "size": 58944,
+    "sha256": "fae708dcb81304bbb82f8abf235b5848257f2e42f96ce23beda513d602022872"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/virgil_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/latam/virgil_gen_s__0005.wav",
+    "group": "common",
+    "size": 77376,
+    "sha256": "3bede2d05227aee6e7dadf4191c000ab0c4f1f93a0706794b3f9ef9c55573f47"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/virgil_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/latam/virgil_gen_s__0006.wav",
+    "group": "common",
+    "size": 93248,
+    "sha256": "4a9d869d9ad23237e0eff4c94b5a369172e3c9f5657db3d1b230f8b4dc354c43"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/woman2_gen_s__0247.wav",
+    "destination": "mod_assets/death-voices/latam/woman2_gen_s__0247.wav",
+    "group": "common",
+    "size": 106070,
+    "sha256": "3684d2e006d686f6e9ec290b0a58211b376d931cd52574937414e999fec81417"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/latam/woman2_gen_s__0249.wav",
+    "destination": "mod_assets/death-voices/latam/woman2_gen_s__0249.wav",
+    "group": "common",
+    "size": 98536,
+    "sha256": "70dae26db1e6c0e063820f8643ee5f5a476e235eff6e2b8f014a10a6263bdec3"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/manifest.json",
+    "destination": "mod_assets/death-voices/manifest.json",
+    "group": "common",
+    "size": 48510,
+    "sha256": "ff2cfae321bb0263a69dba991606bb9be5d31494af69b7e0cd5025928b14e6dc"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/chandra_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/spanish/chandra_gen_s__0006.wav",
+    "group": "common",
+    "size": 282344,
+    "sha256": "8430a7c80a4fa1b0edc0f6fd2088faa326b0b2726d59ff58979c0c77d29f6302"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/clay_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/spanish/clay_gen_s__0005.wav",
+    "group": "common",
+    "size": 244660,
+    "sha256": "c4ac0edf959104d7887063fb68a519bb87f35f9bb821c7c6bb8683517d78ed7d"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/clay_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/spanish/clay_gen_s__0006.wav",
+    "group": "common",
+    "size": 184224,
+    "sha256": "4c902c56584af65d7b0241cf6b3f6ed94b16eb41abf2bb3a48af9354ee9c9d41"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/drcarrol_gen_s__0025.wav",
+    "destination": "mod_assets/death-voices/spanish/drcarrol_gen_s__0025.wav",
+    "group": "common",
+    "size": 143592,
+    "sha256": "6f1d87fb43dbb680ec43e73f3b5518a3afce33b7f383bc4475d99322f1512654"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/drcarrol_gen_s__0027.wav",
+    "destination": "mod_assets/death-voices/spanish/drcarrol_gen_s__0027.wav",
+    "group": "common",
+    "size": 185018,
+    "sha256": "6077b3f4192c5ca8204dcbfff357d255b70c2b2d62bfced84c6d2a306583a3e9"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/elite1_gen_s__0847.wav",
+    "destination": "mod_assets/death-voices/spanish/elite1_gen_s__0847.wav",
+    "group": "common",
+    "size": 119056,
+    "sha256": "a0123123ff399c352b327f129ba7dd4c1508f3ae53d0dbd4868bf53de3e80222"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/elite1_gen_s__0849.wav",
+    "destination": "mod_assets/death-voices/spanish/elite1_gen_s__0849.wav",
+    "group": "common",
+    "size": 182030,
+    "sha256": "29a602bda781fcbd1830003c958c9f804ed3a88ac52a225e33187ebeba0066d9"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/elite2_gen_s__0846.wav",
+    "destination": "mod_assets/death-voices/spanish/elite2_gen_s__0846.wav",
+    "group": "common",
+    "size": 266662,
+    "sha256": "0de21006f378957585e1826cd3aa6de583faca2a9382efc4dc728d328a1aa538"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/elite3_gen_s__0837.wav",
+    "destination": "mod_assets/death-voices/spanish/elite3_gen_s__0837.wav",
+    "group": "common",
+    "size": 129362,
+    "sha256": "c62a6bfc8eb1da196eaf7ffeeb99916b676a19afccd0dc946abb6e8e19f7f654"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/elite3_gen_s__0839.wav",
+    "destination": "mod_assets/death-voices/spanish/elite3_gen_s__0839.wav",
+    "group": "common",
+    "size": 63428,
+    "sha256": "7a41a0e6acd8e446be57750c3476fd571137a93d4d6b8991ea264247b93a1ca0"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/elite3_gen_s__0841.wav",
+    "destination": "mod_assets/death-voices/spanish/elite3_gen_s__0841.wav",
+    "group": "common",
+    "size": 53618,
+    "sha256": "76cd1f18fb75fc224ab6b4c19a7f8edbbe18ee6d7640bb088e04beae31c0e8ed"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/gangsta2_gen_s__0884.wav",
+    "destination": "mod_assets/death-voices/spanish/gangsta2_gen_s__0884.wav",
+    "group": "common",
+    "size": 159326,
+    "sha256": "445f2fc92bff32ebbd891ed52db81623117910f23795b2475a5ade0742f69332"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/gangsta2_gen_s__0885.wav",
+    "destination": "mod_assets/death-voices/spanish/gangsta2_gen_s__0885.wav",
+    "group": "common",
+    "size": 123224,
+    "sha256": "3faa59384c3ba6902842ebe2e4f295e64f1fe832fa6d7d6fa96471156c90bee1"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/gangsta2_gen_s__0886.wav",
+    "destination": "mod_assets/death-voices/spanish/gangsta2_gen_s__0886.wav",
+    "group": "common",
+    "size": 179240,
+    "sha256": "189aef1d6035eeb31e627b676dcae829f05f08a7e279e27a98e555784e9bd85b"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/gangsta3_gen_s__0883.wav",
+    "destination": "mod_assets/death-voices/spanish/gangsta3_gen_s__0883.wav",
+    "group": "common",
+    "size": 93582,
+    "sha256": "1fb9e9fa8f7d40824cf4318f024a11647fb075a036c84c3c7c943764f0e2bdf1"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/gangsta3_gen_s__0884.wav",
+    "destination": "mod_assets/death-voices/spanish/gangsta3_gen_s__0884.wav",
+    "group": "common",
+    "size": 65588,
+    "sha256": "f957723dcafe0f4cd3e3ad94606eb8e5e7d756f36c18589cc6ce3fed37f09fd5"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/gangsta3_gen_s__0885.wav",
+    "destination": "mod_assets/death-voices/spanish/gangsta3_gen_s__0885.wav",
+    "group": "common",
+    "size": 89218,
+    "sha256": "fa8bd04aaa51d3c9d7e18cb38733df2c007532865af69225564bee1c9c0a2500"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/jack_gen_s__0025.wav",
+    "destination": "mod_assets/death-voices/spanish/jack_gen_s__0025.wav",
+    "group": "common",
+    "size": 131616,
+    "sha256": "be367f71be1d31930781024c942637b98a933f4e81fb7fea24caaf35bf8ddb1b"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/jo_gen_s__0017.wav",
+    "destination": "mod_assets/death-voices/spanish/jo_gen_s__0017.wav",
+    "group": "common",
+    "size": 282344,
+    "sha256": "8430a7c80a4fa1b0edc0f6fd2088faa326b0b2726d59ff58979c0c77d29f6302"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/maihem_gen_s__0004.wav",
+    "destination": "mod_assets/death-voices/spanish/maihem_gen_s__0004.wav",
+    "group": "common",
+    "size": 147494,
+    "sha256": "3999e18947ab4adf89bdebf11943135748992d0396e819f9e57a411f321cb46e"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/maihem_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/spanish/maihem_gen_s__0005.wav",
+    "group": "common",
+    "size": 334454,
+    "sha256": "a8af899635569652aeb42a844d0c8e5b0c3743c422ae877a9f5fdc3f7b96a812"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/maihem_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/spanish/maihem_gen_s__0006.wav",
+    "group": "common",
+    "size": 380182,
+    "sha256": "8c2cb8d4369ea682c4b2b6db817407644ba5e7ab51719db0a2215ad86ef8a062"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/sci1_gen_s__0367.wav",
+    "destination": "mod_assets/death-voices/spanish/sci1_gen_s__0367.wav",
+    "group": "common",
+    "size": 143592,
+    "sha256": "6f1d87fb43dbb680ec43e73f3b5518a3afce33b7f383bc4475d99322f1512654"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/sci1_gen_s__0368.wav",
+    "destination": "mod_assets/death-voices/spanish/sci1_gen_s__0368.wav",
+    "group": "common",
+    "size": 179690,
+    "sha256": "f126daaa51a62055b88855995ba00e8e8169858b32109d8741d1fee5389bd6ac"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/sci1_gen_s__0369.wav",
+    "destination": "mod_assets/death-voices/spanish/sci1_gen_s__0369.wav",
+    "group": "common",
+    "size": 185018,
+    "sha256": "6077b3f4192c5ca8204dcbfff357d255b70c2b2d62bfced84c6d2a306583a3e9"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/trooper1_gen_s__1355.wav",
+    "destination": "mod_assets/death-voices/spanish/trooper1_gen_s__1355.wav",
+    "group": "common",
+    "size": 152828,
+    "sha256": "d968587cde4a0106689c270c1cb3276296e100b76b5f4823a4cbef60cde77933"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/trooper1_gen_s__1356.wav",
+    "destination": "mod_assets/death-voices/spanish/trooper1_gen_s__1356.wav",
+    "group": "common",
+    "size": 133634,
+    "sha256": "ce5565f234cb60e8b467b888fdf844b7693fd77c6ceec7df9d31632c02df2e2c"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/trooper1_gen_s__1358.wav",
+    "destination": "mod_assets/death-voices/spanish/trooper1_gen_s__1358.wav",
+    "group": "common",
+    "size": 255072,
+    "sha256": "92333550d27eb1affc0c892ec6c97013633d383aec6859ff90b0ca9caffa1ff3"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/trooper1_gen_s__1359.wav",
+    "destination": "mod_assets/death-voices/spanish/trooper1_gen_s__1359.wav",
+    "group": "common",
+    "size": 116316,
+    "sha256": "eeece3731c584da639de96b3868fe3ec94093f504c720b47ea1156d2ca191053"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/virgil_gen_s__0004.wav",
+    "destination": "mod_assets/death-voices/spanish/virgil_gen_s__0004.wav",
+    "group": "common",
+    "size": 230710,
+    "sha256": "4af03ff8a7874b11f0557ebfea90d2026a6c54117c5d4e923d787d521447bd13"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/virgil_gen_s__0005.wav",
+    "destination": "mod_assets/death-voices/spanish/virgil_gen_s__0005.wav",
+    "group": "common",
+    "size": 291836,
+    "sha256": "928a3bfed715e6494f67b30156636626dabbd44db5883df46db670e65649e542"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/virgil_gen_s__0006.wav",
+    "destination": "mod_assets/death-voices/spanish/virgil_gen_s__0006.wav",
+    "group": "common",
+    "size": 273288,
+    "sha256": "b518584c914589c4ec77b35a21eec06516e4ccc397eb5df947881369600b9958"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/woman2_gen_s__0247.wav",
+    "destination": "mod_assets/death-voices/spanish/woman2_gen_s__0247.wav",
+    "group": "common",
+    "size": 133766,
+    "sha256": "887c8ce95920ac8f383ccc1baeab66e83118a3243f4e8edcdf0cac2f47e959dd"
+  },
+  {
+    "source": "payload/common/mod_assets/death-voices/spanish/woman2_gen_s__0249.wav",
+    "destination": "mod_assets/death-voices/spanish/woman2_gen_s__0249.wav",
+    "group": "common",
+    "size": 219488,
+    "sha256": "dfb840e6bb39d7603021efffd14f7cf235595623b85ada4a8a4dbd70ac1899ef"
+  },
+  {
+    "source": "payload/common/mod_assets/footsteps/concrete-heel-0.wav",
+    "destination": "mod_assets/footsteps/concrete-heel-0.wav",
+    "group": "common",
+    "size": 37484,
+    "sha256": "f6f49ac3af5ecae723ec12005b32bfb72ac8972002ea62e647e6ab317e0e0f26"
+  },
+  {
+    "source": "payload/common/mod_assets/footsteps/concrete-heel-1.wav",
+    "destination": "mod_assets/footsteps/concrete-heel-1.wav",
+    "group": "common",
+    "size": 37484,
+    "sha256": "673dc1db42257926351c7c1e7b6250c61c2b8fca5750acb0326027f569ffba6c"
+  },
+  {
+    "source": "payload/common/mod_assets/footsteps/concrete-heel-2.wav",
+    "destination": "mod_assets/footsteps/concrete-heel-2.wav",
+    "group": "common",
+    "size": 37484,
+    "sha256": "21b4b12e93dd8438f3bb6e297490ebf6dc9ea62ec186f776a6e74fefc91316ad"
+  },
+  {
+    "source": "payload/common/mod_assets/footsteps/concrete-heel-3.wav",
+    "destination": "mod_assets/footsteps/concrete-heel-3.wav",
+    "group": "common",
+    "size": 37484,
+    "sha256": "4c1cd8efe93f892cc8318e4ef7cbb85ac57fafbff9923e00aadf292d8a3eb028"
+  },
+  {
+    "source": "payload/common/mod_assets/footsteps/concrete-heel-4.wav",
+    "destination": "mod_assets/footsteps/concrete-heel-4.wav",
+    "group": "common",
+    "size": 37484,
+    "sha256": "1b2eca55c6af1dbe113620a8e7dd7ec211c375f6ffe3fbf6cdfb3ad48996fd59"
+  },
+  {
+    "source": "payload/common/mod_assets/footsteps/concrete-heel-5.wav",
+    "destination": "mod_assets/footsteps/concrete-heel-5.wav",
+    "group": "common",
+    "size": 37484,
+    "sha256": "06989b3cc1d53973b7b538323bd683d265baa1474b0aaa237394c14db041e55d"
+  },
+  {
+    "source": "payload/common/mod_assets/footsteps/concrete-heel-6.wav",
+    "destination": "mod_assets/footsteps/concrete-heel-6.wav",
+    "group": "common",
+    "size": 37484,
+    "sha256": "8b328fb05e2aa2449239b62b770c58bcd11b02faa275160c405ea1170b7b4232"
+  },
+  {
+    "source": "payload/common/mod_assets/footsteps/concrete-heel-7.wav",
+    "destination": "mod_assets/footsteps/concrete-heel-7.wav",
+    "group": "common",
+    "size": 37484,
+    "sha256": "963008cba25b21e481a8c180443439608cc7ce97164027c01026147b34e0af9e"
+  },
+  {
+    "source": "payload/common/mod_assets/footsteps/CREDITS.txt",
+    "destination": "mod_assets/footsteps/CREDITS.txt",
+    "group": "common",
+    "size": 363,
+    "sha256": "563a1c404b33f42af20d8c966ae4b242f6a5075b7a297ace268dddeae232304e"
+  },
+  {
+    "source": "payload/common/mod_assets/footsteps/heel-0.wav",
+    "destination": "mod_assets/footsteps/heel-0.wav",
+    "group": "common",
+    "size": 35084,
+    "sha256": "bb6b36cf86d117eaeadf9551587be50ee4b3c27b6e2c6cc1715b00830b0b2488"
+  },
+  {
+    "source": "payload/common/mod_assets/footsteps/heel-1.wav",
+    "destination": "mod_assets/footsteps/heel-1.wav",
+    "group": "common",
+    "size": 35084,
+    "sha256": "55b9e71f488b70f997b058ca0008236b97458c5409b8910a317f23166b1b2f7c"
+  },
+  {
+    "source": "payload/common/mod_assets/footsteps/heel-2.wav",
+    "destination": "mod_assets/footsteps/heel-2.wav",
+    "group": "common",
+    "size": 35084,
+    "sha256": "7d899bdffb2e3231523b48cdf97e9a7ee87b68b65b586acdb22df4cae9c5891e"
+  },
+  {
+    "source": "payload/common/mod_assets/footsteps/heel-3.wav",
+    "destination": "mod_assets/footsteps/heel-3.wav",
+    "group": "common",
+    "size": 35084,
+    "sha256": "92124895392a56572dac5ab06a430e763bb2876cfcc41b0613e3837bf8b7a532"
+  },
+  {
+    "source": "payload/common/mod_assets/footsteps/heel-4.wav",
+    "destination": "mod_assets/footsteps/heel-4.wav",
+    "group": "common",
+    "size": 35084,
+    "sha256": "68f07d381c851cadb1fc9af54e5038281fbfcef01f7ff80aa079580aa31ebba4"
+  },
+  {
+    "source": "payload/common/mod_assets/footsteps/heel-5.wav",
+    "destination": "mod_assets/footsteps/heel-5.wav",
+    "group": "common",
+    "size": 35084,
+    "sha256": "4c6587d380c2afce714b70fc869ea3eb386ed78bcfd6c718303e37fb31dac117"
+  },
+  {
+    "source": "payload/common/mod_assets/footsteps/heel-6.wav",
+    "destination": "mod_assets/footsteps/heel-6.wav",
+    "group": "common",
+    "size": 35084,
+    "sha256": "ae157e0ca16e2b530cf26f70b60888a846162ac3e243460852aa50ed95818ab9"
+  },
+  {
+    "source": "payload/common/mod_assets/footsteps/heel-7.wav",
+    "destination": "mod_assets/footsteps/heel-7.wav",
+    "group": "common",
+    "size": 35084,
+    "sha256": "958b4f32f1e377569ab2bb685b4cbb37f67ec9140c1e191355ab51b5758be7d0"
+  },
+  {
+    "source": "payload/common/mod_assets/mission0/scientist-elevator.wav",
+    "destination": "mod_assets/mission0/scientist-elevator.wav",
+    "group": "common",
+    "size": 132344,
+    "sha256": "ed5396479e59416fcbc62480fcdc5139bb38a971d332555e12d8c70c5275e039"
+  },
+  {
+    "source": "payload/common/mod_assets/models/aid_darkcharacter_guns_klobb_fp_klobb/default.dbm",
+    "destination": "mod_assets/models/aid_darkcharacter_guns_klobb_fp_klobb/default.dbm",
+    "group": "common",
+    "size": 1298609,
+    "sha256": "3ea4ee8f2d4b2a1c54ffa9416a7ce44a3aaa3c91a725b9e172239680be35e46f"
+  },
+  {
+    "source": "payload/common/mod_assets/nightclub/disco-loop.wav",
+    "destination": "mod_assets/nightclub/disco-loop.wav",
+    "group": "common",
+    "size": 48301612,
+    "sha256": "6d16270be58853a83c95b50af78cbb85c70a76644e9c251d27e6acb9a77e7950"
+  },
+  {
+    "source": "payload/common/mod_assets/nightclub/greetings/woman1_gen_s__0092.wav",
+    "destination": "mod_assets/nightclub/greetings/woman1_gen_s__0092.wav",
+    "group": "common",
+    "size": 64746,
+    "sha256": "423352b7cdaad8659081e024319828cadb4888c72800a2ff64f22e04a444c9f2"
+  },
+  {
+    "source": "payload/common/mod_assets/nightclub/greetings/woman1_gen_s__0094.wav",
+    "destination": "mod_assets/nightclub/greetings/woman1_gen_s__0094.wav",
+    "group": "common",
+    "size": 88850,
+    "sha256": "be98f4a2fc97dfd1a14ad4a8edcccd2262a890ce7b0f81ee3282cdb47dda7f69"
+  },
+  {
+    "source": "payload/common/mod_assets/nightclub/greetings/woman1_gen_s__0095.wav",
+    "destination": "mod_assets/nightclub/greetings/woman1_gen_s__0095.wav",
+    "group": "common",
+    "size": 85760,
+    "sha256": "4cec194595c3bb5bbf1d77e19130c5af3b1d78d209bee2a163a128db5aab6cc5"
+  },
+  {
+    "source": "payload/common/mod_assets/nightclub/greetings/woman1_gen_s__0104.wav",
+    "destination": "mod_assets/nightclub/greetings/woman1_gen_s__0104.wav",
+    "group": "common",
+    "size": 73824,
+    "sha256": "809d1bb9f0b0a8d60ff64f32501bba42a4397ec502d420f1a729123eb00c165c"
+  },
+  {
+    "source": "payload/common/mod_assets/nightclub/greetings/woman1_gen_s__0105.wav",
+    "destination": "mod_assets/nightclub/greetings/woman1_gen_s__0105.wav",
+    "group": "common",
+    "size": 65222,
+    "sha256": "9db737948b005848710c1f1b08e816e901ee99e40dc93b5fb16a598e9aa8405f"
+  },
+  {
+    "source": "payload/common/mod_assets/nightclub/greetings/woman2_gen_s__0132.wav",
+    "destination": "mod_assets/nightclub/greetings/woman2_gen_s__0132.wav",
+    "group": "common",
+    "size": 39368,
+    "sha256": "f4cf85812b9bd57f63213caa62c60a09203d51bc09c4fd956224a15027e53a98"
+  },
+  {
+    "source": "payload/common/mod_assets/pd-menu/handelgothiclg.bin",
+    "destination": "mod_assets/pd-menu/handelgothiclg.bin",
+    "group": "common",
+    "size": 13504,
+    "sha256": "97d4eba39e38f3727865bdaf4bb74cf0653de1c2cb651213bddcec2473afae59"
+  },
+  {
+    "source": "payload/common/mod_assets/pd-menu/handelgothicmd.bin",
+    "destination": "mod_assets/pd-menu/handelgothicmd.bin",
+    "group": "common",
+    "size": 11104,
+    "sha256": "8a61f7ad6537b2277f0998d0ac2f1729cc9e1b9b33a070297c3576075403e462"
+  },
+  {
+    "source": "payload/common/mod_assets/pd-menu/handelgothicsm.bin",
+    "destination": "mod_assets/pd-menu/handelgothicsm.bin",
+    "group": "common",
+    "size": 8832,
+    "sha256": "09aab6ca7d8b22684d997bff9a96e045c24ef28aa6a5fbc7f95798e5779a3fef"
+  },
+  {
+    "source": "payload/common/mod_assets/pd-menu/handelgothicxs.bin",
+    "destination": "mod_assets/pd-menu/handelgothicxs.bin",
+    "group": "common",
+    "size": 7632,
+    "sha256": "b73fdbd4b4c7852c2db10b01e93f33b81abd045813e169cad72d0d230cef9e16"
+  },
+  {
+    "source": "payload/common/mod_assets/pd-menu/xbla-handel-menu.rgba",
+    "destination": "mod_assets/pd-menu/xbla-handel-menu.rgba",
+    "group": "common",
+    "size": 18874368,
+    "sha256": "a0172dd0e3e3980c128517192b57fdb7fbefba179a5b0691800b97f2e9a5d0dc"
+  },
+  {
+    "source": "payload/common/mod_assets/surface/cabin-floor.rgba",
+    "destination": "mod_assets/surface/cabin-floor.rgba",
+    "group": "common",
+    "size": 262144,
+    "sha256": "a7573a2e4c4c12d3381e87b07e4898faf84572808358dd14cc285fb0795de8cc"
+  },
+  {
+    "source": "payload/common/mod_assets/surface/cabin-wall.rgba",
+    "destination": "mod_assets/surface/cabin-wall.rgba",
+    "group": "common",
+    "size": 262144,
+    "sha256": "9c632533bae5cda40484bcadc4d0a2231f9325119bf7a446a646c5fdc04d7e39"
+  },
+  {
+    "source": "payload/common/mod_assets/surface/klobb-body.rgba",
+    "destination": "mod_assets/surface/klobb-body.rgba",
+    "group": "common",
+    "size": 1048576,
+    "sha256": "28eb9369bce62d35f40302a60b14ac7bba7a6c9bb46683f71708d4a1283e4891"
+  },
+  {
+    "source": "payload/common/mod_assets/surface/klobb-reload.wav",
+    "destination": "mod_assets/surface/klobb-reload.wav",
+    "group": "common",
+    "size": 55116,
+    "sha256": "c3fd83991cd5681aa878cdff559df1794a798040eab4e945de97b423a245b9c8"
+  },
+  {
+    "source": "payload/common/mod_assets/surface/mission-placeholder.jpg",
+    "destination": "mod_assets/surface/mission-placeholder.jpg",
+    "group": "common",
+    "size": 789753,
+    "sha256": "8f53b63b14e85234199bbebbac95bb61c9e0a3b37134cc81d514a6c5fabcec0b"
+  },
+  {
+    "source": "payload/common/mod_assets/surface/mission-placeholder.png",
+    "destination": "mod_assets/surface/mission-placeholder.png",
+    "group": "common",
+    "size": 2357908,
+    "sha256": "2f1f96525d7dced7f67ef39c654fa8b47a85f8474862593d975759e84b5b799a"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/crate1.wav",
+    "destination": "mod_assets/weather/audio/crate1.wav",
+    "group": "common",
+    "size": 21198,
+    "sha256": "7469444673cbddb8e283c4887b79a530150a67bb7c033a851b973a9a7f59f29d"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/crate2.wav",
+    "destination": "mod_assets/weather/audio/crate2.wav",
+    "group": "common",
+    "size": 21198,
+    "sha256": "9c933ba7c1d272640e2f507adcef1d324af78d27ee9d7d3b4341478bf03437c1"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/crate3.wav",
+    "destination": "mod_assets/weather/audio/crate3.wav",
+    "group": "common",
+    "size": 21198,
+    "sha256": "a2eaa37044d481d2da42285919186751b57d4159a4fa453069a886bfc1235115"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/crate4.wav",
+    "destination": "mod_assets/weather/audio/crate4.wav",
+    "group": "common",
+    "size": 21198,
+    "sha256": "1781c9ef7e26027250b4bbef27ac6fd99a072eca21742dff59530e766e0b14eb"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/crate5.wav",
+    "destination": "mod_assets/weather/audio/crate5.wav",
+    "group": "common",
+    "size": 21198,
+    "sha256": "db305c8dc88cb74232f5cb710b7778183b70b61265bf77288f347b49d3084663"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/crate6.wav",
+    "destination": "mod_assets/weather/audio/crate6.wav",
+    "group": "common",
+    "size": 21198,
+    "sha256": "4e824f458bb18652ae19889240ba3fbf7c86b7ca81d34bb982906ab2a469e7ed"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/crate7.wav",
+    "destination": "mod_assets/weather/audio/crate7.wav",
+    "group": "common",
+    "size": 21198,
+    "sha256": "6d9a3c4c49b9142f50eef8760ebe2790dc33f7053d40d61fe9ee9718084dbaff"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/crate8.wav",
+    "destination": "mod_assets/weather/audio/crate8.wav",
+    "group": "common",
+    "size": 21198,
+    "sha256": "8eba27aece3a082b3885fa062df1a5f45b784445a904c659c893fb95192703ce"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/crate9.wav",
+    "destination": "mod_assets/weather/audio/crate9.wav",
+    "group": "common",
+    "size": 21198,
+    "sha256": "67fd3595a6a70c5f4b961cd3d0766c3db9d7db6060c47e9461fcb06883948235"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/drip.wav",
+    "destination": "mod_assets/weather/audio/drip.wav",
+    "group": "common",
+    "size": 194942,
+    "sha256": "1b25f00f5e88b0b6118bd60df9d6982d470a28fbf651ae92061b7739c83fdb41"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/drip1.wav",
+    "destination": "mod_assets/weather/audio/drip1.wav",
+    "group": "common",
+    "size": 89342,
+    "sha256": "f8bb231a0a86a36acf6d9e64a34ebd16c4acf51717ca5124c6e207d95131077f"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/drip2.wav",
+    "destination": "mod_assets/weather/audio/drip2.wav",
+    "group": "common",
+    "size": 68820,
+    "sha256": "f737ec9063e0c16de06d0f4fe29c525c2f83a8e3815946246ae3c3b22c50eaa0"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/drip3.wav",
+    "destination": "mod_assets/weather/audio/drip3.wav",
+    "group": "common",
+    "size": 81256,
+    "sha256": "65ed8a949b5b56d5ce31b9ae2648295f0401eb401e037ca0b4f38e906c76d359"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/drip4.wav",
+    "destination": "mod_assets/weather/audio/drip4.wav",
+    "group": "common",
+    "size": 113242,
+    "sha256": "af913ef36635f9688735b0593a8936a8479ff7d0527b3fd5765ab15396c26c68"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/drip5.wav",
+    "destination": "mod_assets/weather/audio/drip5.wav",
+    "group": "common",
+    "size": 30860,
+    "sha256": "64574ebf75c7e23e370a79b0cb70ddcc53e59b3b9c544b59609ea6fa5050beab"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/drip6.wav",
+    "destination": "mod_assets/weather/audio/drip6.wav",
+    "group": "common",
+    "size": 67268,
+    "sha256": "6a1f60ddcce50f8bec306233a4ac8f4556b378054f04e0e080dedb53c1faf531"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/drip7.wav",
+    "destination": "mod_assets/weather/audio/drip7.wav",
+    "group": "common",
+    "size": 103908,
+    "sha256": "eca7063b470283ea08c42cf166091307637b110fdbc378fcdfbcb37082d31368"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/drip8.wav",
+    "destination": "mod_assets/weather/audio/drip8.wav",
+    "group": "common",
+    "size": 80332,
+    "sha256": "4331266c31f7a26adf6f9312fcfda48d2805553b8af920d637dd09924a4a19cb"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/drip9.wav",
+    "destination": "mod_assets/weather/audio/drip9.wav",
+    "group": "common",
+    "size": 47110,
+    "sha256": "b32f12e52db1f7a9bc914ddbf2b5c187933c07b45f7607e5903f8d8ced6db01d"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/flow.wav",
+    "destination": "mod_assets/weather/audio/flow.wav",
+    "group": "common",
+    "size": 995774,
+    "sha256": "0ccd3356b28b4ef5a0d83a047527f6f454d37ddec1ff6b780d6d09d70ae3889d"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/ground1.wav",
+    "destination": "mod_assets/weather/audio/ground1.wav",
+    "group": "common",
+    "size": 15438,
+    "sha256": "901fa1a1c92a1a71314af8cf2caa0deddd8c502defcc5c5b4bbe739befcd3d04"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/ground2.wav",
+    "destination": "mod_assets/weather/audio/ground2.wav",
+    "group": "common",
+    "size": 15438,
+    "sha256": "04e41997aa81c3f89b99978e44cbc6b805df089ce98c2850b5968dcd890ec148"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/ground3.wav",
+    "destination": "mod_assets/weather/audio/ground3.wav",
+    "group": "common",
+    "size": 15438,
+    "sha256": "e627316f0c88dbe3f5c00907eadaf2fef9108a22bdeb8b70ff72e626d8b200cb"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/ground4.wav",
+    "destination": "mod_assets/weather/audio/ground4.wav",
+    "group": "common",
+    "size": 15438,
+    "sha256": "9f35afa38be8cf07131a466ae6d358e1569af284152ace976cd88fcf6ae1d132"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/ground5.wav",
+    "destination": "mod_assets/weather/audio/ground5.wav",
+    "group": "common",
+    "size": 15438,
+    "sha256": "3f8a9f3f11ccf4d24fb439be40ac63e5af881f6ea366ff59854fce42b74843b8"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/ground6.wav",
+    "destination": "mod_assets/weather/audio/ground6.wav",
+    "group": "common",
+    "size": 15438,
+    "sha256": "eb09b9574e8d06b0308c0b3a05b2583c46221a70bd972a662cd2d13becb822e6"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/ground7.wav",
+    "destination": "mod_assets/weather/audio/ground7.wav",
+    "group": "common",
+    "size": 15438,
+    "sha256": "c764d99107ecaef864c3c86e49871a6ceeb796debc41349b2de745e2bc9cdaa9"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/ground8.wav",
+    "destination": "mod_assets/weather/audio/ground8.wav",
+    "group": "common",
+    "size": 15438,
+    "sha256": "365a3e7d5ad68093b3b6c0b808b16e31540f7ffbb9bf0273547458c6dd844817"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/ground9.wav",
+    "destination": "mod_assets/weather/audio/ground9.wav",
+    "group": "common",
+    "size": 15438,
+    "sha256": "d538fb7fb2620b4350e0e5983c6ad5828a30be66f68c660791fcfa0cd01c6fad"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/gutter.wav",
+    "destination": "mod_assets/weather/audio/gutter.wav",
+    "group": "common",
+    "size": 362288,
+    "sha256": "0463cee94a5738cf5d05b19dff3dbb08328f5bb98a1241f806e32af24c77a72a"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/metal1.wav",
+    "destination": "mod_assets/weather/audio/metal1.wav",
+    "group": "common",
+    "size": 26958,
+    "sha256": "f39ef9a8e2f7823ab504dafbb624376994c9b902faa9cd640b70885d5cb8f9dc"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/metal2.wav",
+    "destination": "mod_assets/weather/audio/metal2.wav",
+    "group": "common",
+    "size": 26958,
+    "sha256": "23842f2a5d54c9741b1172b52cb17ae23eb7277352adbc2dc5556d2535235da3"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/metal3.wav",
+    "destination": "mod_assets/weather/audio/metal3.wav",
+    "group": "common",
+    "size": 26958,
+    "sha256": "853e5a9991422870ea165bda8fce961e1ac234db1f6fe26bbc47bf0e3a344c30"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/metal4.wav",
+    "destination": "mod_assets/weather/audio/metal4.wav",
+    "group": "common",
+    "size": 26958,
+    "sha256": "4b6e430c927fb092365cf9918b1c37e4142bcbf6497030ef34a5435d9a0cb748"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/metal5.wav",
+    "destination": "mod_assets/weather/audio/metal5.wav",
+    "group": "common",
+    "size": 26958,
+    "sha256": "e529a187aa9d99e3c3f21912b4f38b950b37050277125a9084e839c13c4272cf"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/metal6.wav",
+    "destination": "mod_assets/weather/audio/metal6.wav",
+    "group": "common",
+    "size": 26958,
+    "sha256": "88113f3bf0af72f4db93f1030d4dca53ff190544f53c0dc718617c6f3aaa2574"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/metal7.wav",
+    "destination": "mod_assets/weather/audio/metal7.wav",
+    "group": "common",
+    "size": 26958,
+    "sha256": "4bcd5d20ec5d8f9fdf228751006215af0d2f8c81ce485c675cf37823495910d1"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/metal8.wav",
+    "destination": "mod_assets/weather/audio/metal8.wav",
+    "group": "common",
+    "size": 26958,
+    "sha256": "a6938684521f836ab3dbbe38fd3bb14ea2c1f2f806999cd08e78aac982e239f3"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/metal9.wav",
+    "destination": "mod_assets/weather/audio/metal9.wav",
+    "group": "common",
+    "size": 26958,
+    "sha256": "258f443218bd9d972bdf890092d61fd2597d416e8976535cb05422d904c4aea0"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/rain-ground.wav",
+    "destination": "mod_assets/weather/audio/rain-ground.wav",
+    "group": "common",
+    "size": 2880044,
+    "sha256": "f514af2bbda72f4c3a17ee1985715024b3359de828de70c8bf79c3ba13c47a01"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/rain-gutter.wav",
+    "destination": "mod_assets/weather/audio/rain-gutter.wav",
+    "group": "common",
+    "size": 2880044,
+    "sha256": "88c0f73e6e7ef923e0d6b12000ca8f33f5251d63c104ab59536769f68bdfcd5f"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/rain-metal.wav",
+    "destination": "mod_assets/weather/audio/rain-metal.wav",
+    "group": "common",
+    "size": 950444,
+    "sha256": "b48f5e63680e7ab934f7bc60eb89ac4dbbf86f5a9ba59cf79c03e4a138a84137"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/rain-vehicle.wav",
+    "destination": "mod_assets/weather/audio/rain-vehicle.wav",
+    "group": "common",
+    "size": 2880044,
+    "sha256": "af13782d7e019792e0275c5a4b11f84ae12fc733c07b93d1189a232c9536e2d9"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/rain-water.wav",
+    "destination": "mod_assets/weather/audio/rain-water.wav",
+    "group": "common",
+    "size": 2880044,
+    "sha256": "774dac0d7f95377cb517284524aaddbdd306b16b4986a29cec53c6379d98489d"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/rain-wood.wav",
+    "destination": "mod_assets/weather/audio/rain-wood.wav",
+    "group": "common",
+    "size": 2880044,
+    "sha256": "dbd2c75a3c80c634c770159070ec1e8c1497aac6060e412cb342f198aa986b6d"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/RAIN_AUDIO_CREDITS.txt",
+    "destination": "mod_assets/weather/audio/RAIN_AUDIO_CREDITS.txt",
+    "group": "common",
+    "size": 1110,
+    "sha256": "16c5d637e945da89898c30d98db0172010c901aa0454432b27d4f9a545173d88"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/stream.wav",
+    "destination": "mod_assets/weather/audio/stream.wav",
+    "group": "common",
+    "size": 1129930,
+    "sha256": "8b5b0502279e9c438ca4fd31b8dadc708bc8deaa6840c7c9294180ba422c3d60"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/vehicle1.wav",
+    "destination": "mod_assets/weather/audio/vehicle1.wav",
+    "group": "common",
+    "size": 23118,
+    "sha256": "90477379a491a4b02e55e5e04d4f03309c14fc56abae144d0d0e08032769a9be"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/vehicle2.wav",
+    "destination": "mod_assets/weather/audio/vehicle2.wav",
+    "group": "common",
+    "size": 23118,
+    "sha256": "b0027d228e70183b7053abff8e9f33ba3c75024b7797fa0662e00c0fab16875f"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/vehicle3.wav",
+    "destination": "mod_assets/weather/audio/vehicle3.wav",
+    "group": "common",
+    "size": 23118,
+    "sha256": "816a4710b9ed78e47d9ba8c88e32148fb685208d2ee55e6409effd9f81d802b7"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/vehicle4.wav",
+    "destination": "mod_assets/weather/audio/vehicle4.wav",
+    "group": "common",
+    "size": 23118,
+    "sha256": "7992c46888147d21cc7ec6e3929e358dc01865e981e3b2fe96ea860bd97efc56"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/vehicle5.wav",
+    "destination": "mod_assets/weather/audio/vehicle5.wav",
+    "group": "common",
+    "size": 23118,
+    "sha256": "8d6791cae7b10bb83f0b95c93294402db57d8690033c95595d00a80740c0ddde"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/vehicle6.wav",
+    "destination": "mod_assets/weather/audio/vehicle6.wav",
+    "group": "common",
+    "size": 23118,
+    "sha256": "4ea2e89d4629a6e8894c6fdc00fa798b373257fd6c5c8144fd0ae12ef503181a"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/vehicle7.wav",
+    "destination": "mod_assets/weather/audio/vehicle7.wav",
+    "group": "common",
+    "size": 23118,
+    "sha256": "f1cf0c7b0a00036fc7d04fd5ef3a1910dd5b57070fcf475ba7180fc194068260"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/vehicle8.wav",
+    "destination": "mod_assets/weather/audio/vehicle8.wav",
+    "group": "common",
+    "size": 23118,
+    "sha256": "545bae9881c8201d12f16f657d1813bc9e4489e0ebf9a54cf4f23cdea4d496c7"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/audio/vehicle9.wav",
+    "destination": "mod_assets/weather/audio/vehicle9.wav",
+    "group": "common",
+    "size": 23118,
+    "sha256": "3cee22148c4ac0b762b92037339fd9a2228f729141e596542dad414ea96f167c"
+  },
+  {
+    "source": "payload/common/mod_assets/weather/snowflakes.png",
+    "destination": "mod_assets/weather/snowflakes.png",
+    "group": "common",
+    "size": 983635,
+    "sha256": "f23dd478d96156d1caadae02e3702425662622b3799a0e4a1008527a7090894d"
+  },
+  {
+    "source": "payload/common/mod_assets/surface/terrain.pdzsurf",
+    "destination": "mod_assets/surface/terrain.pdzsurf",
+    "group": "common",
+    "size": 2857477,
+    "sha256": "a6b7aa09e0b6472c2459d3a5fc8718d80d9e34fcea035b3bb0d9f4f82058d605"
+  },
+  {
+    "source": "payload/common/mod_assets/surface/mission-music.wav",
+    "destination": "mod_assets/surface/mission-music.wav",
+    "group": "common",
+    "size": 69017644,
+    "sha256": "d020b1a3128f3878ed28e5c27b922167eb5be7157ea8bef9f1f661fc99948d3d"
+  },
+  {
+    "source": "payload/common/assets/pdz/ASSETS/PackageData/832751055.pkg",
+    "destination": "assets/pdz/ASSETS/PackageData/832751055.pkg",
+    "group": "common",
+    "size": 702942,
+    "sha256": "5c47b4d73ff92dfe551f3a29709c6ed71ecc0894c6f4c827e6cf2d2947dd560a"
+  },
+  {
+    "source": "payload/tu3/nvngx_dlss.dll",
+    "destination": "nvngx_dlss.dll",
+    "group": "tu3",
+    "size": 58956912,
+    "sha256": "d00b5b0ab29c3ca101b70c3a5ecb3a01b7ef33766a3383a28a18623083e6123e"
+  },
+  {
+    "source": "payload/tu3/nvngx_dlssg.dll",
+    "destination": "nvngx_dlssg.dll",
+    "group": "tu3",
+    "size": 7506544,
+    "sha256": "8d59d49b36410dd6b62fef2503a5871d347415bd85d943fa0848563a95dd50c7"
+  },
+  {
+    "source": "payload/common/mod_assets/mission0/english/scientist-elevator.wav",
+    "destination": "mod_assets/mission0/english/scientist-elevator.wav",
+    "group": "common",
+    "size": 132344,
+    "sha256": "ed5396479e59416fcbc62480fcdc5139bb38a971d332555e12d8c70c5275e039"
+  },
+  {
+    "source": "payload/common/mod_assets/mission0/german/scientist-elevator.wav",
+    "destination": "mod_assets/mission0/german/scientist-elevator.wav",
+    "group": "common",
+    "size": 121680,
+    "sha256": "93e3ca16ab8c5194030ab9eaf4d6c8de83beccf85c18e8f31effb4b4967a7aa4"
+  },
+  {
+    "source": "payload/common/mod_assets/mission0/japanese/scientist-elevator.wav",
+    "destination": "mod_assets/mission0/japanese/scientist-elevator.wav",
+    "group": "common",
+    "size": 73236,
+    "sha256": "1f62ec2ae636fb5acaed9b3ca801de349092c1953e9107dc3f0901f9a034082b"
+  },
+  {
+    "source": "payload/common/mod_assets/mission0/latam/scientist-elevator.wav",
+    "destination": "mod_assets/mission0/latam/scientist-elevator.wav",
+    "group": "common",
+    "size": 159716,
+    "sha256": "f403f5065eea0bbb90c65ac0bec4cc56bcf1da71ea9e8df4122bc91e68003ffe"
+  },
+  {
+    "source": "payload/common/mod_assets/mission0/spanish/scientist-elevator.wav",
+    "destination": "mod_assets/mission0/spanish/scientist-elevator.wav",
+    "group": "common",
+    "size": 96602,
+    "sha256": "c49cbfd5dab28e36929454734e10e1e4eaa2fde082bc613a3fada34c4018ee16"
+  },
+  {
+    "source": "payload/common/mod_assets/mission0/french/scientist-elevator.wav",
+    "destination": "mod_assets/mission0/french/scientist-elevator.wav",
+    "group": "common",
+    "size": 99198,
+    "sha256": "c62656095fd8fb8a43cd63008045f0d8768f403fcfc9e950ace3f34d6153ac4c"
+  },
+  {
+    "source": "payload/common/mod_assets/mission0/italian/scientist-elevator.wav",
+    "destination": "mod_assets/mission0/italian/scientist-elevator.wav",
+    "group": "common",
+    "size": 88762,
+    "sha256": "501e1ec546b429bd8a6ff5b33915fb86d42b67c45fef0c2b0d67b134b5daf6a4"
+  },
+  {
+    "source": "payload/common/mod_assets/mission0/spiderbot-detonation.wav",
+    "destination": "mod_assets/mission0/spiderbot-detonation.wav",
+    "group": "common",
+    "size": 330796,
+    "sha256": "16e983f12e0d1e4229b131cea33ffa049ac2a9d5f1e0ed59de37e693ce4b9861"
+  }
+]
