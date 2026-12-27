@@ -1,8 +1,14 @@
 # Perfect Dark Zero Reinstated
 
-## [Download the latest installer — 2.8 / v147](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller)
+<a href="https://recomplauncher.com/game/perfect-dark-zero-reinstated"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
-**[Download installer ZIP](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/Perfect.Dark.Zero.Reinstated.v147.zip)** · [Release notes and verification](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) · [SHA-256 checksums](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/SHA256SUMS-v147.txt) · [TU3 source archive](reinstated-tu3)
+**[Download the RecompLauncher edition for Windows x64](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/recomplauncher-v148.1)** · [Easy Setup](RecompLauncher.md) · [Build notes](recomplauncher/BUILD.md)
+
+This tag adds portable launcher support to v148. Use RecompLauncher for this edition. The installer and in-game update instructions below apply to standalone installations.
+
+## [Download the latest installer — 2.8 / v148](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller)
+
+**[Download installer ZIP](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/Perfect.Dark.Zero.Reinstated.v148.zip)** · [Release notes and verification](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/tag/PDZInstaller) · [SHA-256 checksums](https://github.com/2023PerfectDark/Perfect-Dark-Zero-Reinstated/releases/download/PDZInstaller/SHA256SUMS-v148.txt) · [TU3 source archive](reinstated-tu3)
 
 > **Already have Reinstated TU3?** Open **Check for Updates → Download update** on the main menu, then restart when prompted. The in-game update preserves your settings, key bindings, saves and progress.
 
