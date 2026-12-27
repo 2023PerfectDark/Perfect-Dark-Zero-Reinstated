@@ -1,0 +1,327 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Perfect Dark Zero Reinstated",
+  "repo": "2023PerfectDark/Perfect-Dark-Zero-Reinstated",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Perfect Dark Zero (USA)",
+      "help": "Choose a US original or Rev 1 ISO, or a folder containing default.xex. For an installed copy, choose its assets folder. Rev 1 includes the update and maps.",
+      "check": { "ids": ["4D5307D3"] },
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "iso"
+          ]
+        },
+        {
+          "type": "folder"
+        }
+      ]
+    },
+    {
+      "id": "update",
+      "role": "update",
+      "optional": true,
+      "label": "Title Update 3 (US original only)",
+      "help": "Required for an original disc unless the game folder already includes TU3. Choose your update package, ZIP or extracted update folder. Leave blank for Rev 1.",
+      "formats": [
+        {
+          "type": "file"
+        },
+        {
+          "type": "folder"
+        }
+      ]
+    },
+    {
+      "id": "dlc1",
+      "role": "dlc",
+      "label": "Map pack 1 (US original only)",
+      "help": "Select your DLC package or ZIP. Leave blank for Rev 1.",
+      "optional": true,
+      "formats": [
+        {
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "id": "dlc2",
+      "role": "dlc",
+      "label": "Map pack 2 (US original only)",
+      "help": "Select your DLC package or ZIP. Leave blank for Rev 1.",
+      "optional": true,
+      "formats": [
+        {
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "id": "extras",
+      "role": "other",
+      "optional": true,
+      "label": "Reinstated v148 extras",
+      "help": "Use the v148 ZIP, PDZ Setup.exe or a v148 game folder for additional models, voices, menu artwork and DLSS. Setup only reads the files.",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "zip",
+            "exe"
+          ]
+        },
+        {
+          "type": "folder"
+        }
+      ]
+    }
+  ],
+  "prepare": {
+    "program": [
+      "PDZPrepare.exe"
+    ],
+    "label": "Prepare Perfect Dark Zero",
+    "args": [
+      "--game={input:game}",
+      "--update={input:update}",
+      "--dlc1={input:dlc1}",
+      "--dlc2={input:dlc2}",
+      "--extras={input:extras}"
+    ],
+    "done": [
+      "{install}/pdz-prepared-v1.done",
+      "{install}/assets/default.xex"
+    ],
+    "keeps_copy": true
+  },
+  "start": {
+    "program": [
+      "PDZReinstatedTU3.exe"
+    ],
+    "opens": "game",
+    "args": [
+      "--game_data_root={install}/assets",
+      "--user_data_root={install}/user",
+      "--update_data_root={install}/update",
+      "--cache_root={data}/cache",
+      "--allow_game_relative_writes=false"
+    ]
+  },
+  "saves": [
+    "{install}/user"
+  ],
+  "folders": {
+    "game": [
+      {
+        "path": "{install}/assets"
+      }
+    ],
+    "logs": [
+      {
+        "path": "{install}/logs"
+      }
+    ]
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "toml",
+      "file": [{ "path": "{install}/settings/hardware.toml" }]
+    }
+  ],
+  "settings": [
+    {
+      "id": "resolution",
+      "label": "Output resolution",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Auto",
+          "set": {
+            "resolution": "\"\""
+          }
+        },
+        {
+          "label": "426x240",
+          "set": {
+            "resolution": "\"426x240\""
+          }
+        },
+        {
+          "label": "640x360",
+          "set": {
+            "resolution": "\"640x360\""
+          }
+        },
+        {
+          "label": "854x480",
+          "set": {
+            "resolution": "\"854x480\""
+          }
+        },
+        {
+          "label": "1280x720",
+          "set": {
+            "resolution": "\"1280x720\""
+          }
+        },
+        {
+          "label": "1600x900",
+          "set": {
+            "resolution": "\"1600x900\""
+          }
+        },
+        {
+          "label": "1920x1080",
+          "set": {
+            "resolution": "\"1920x1080\""
+          }
+        },
+        {
+          "label": "2560x1440",
+          "set": {
+            "resolution": "\"2560x1440\""
+          }
+        },
+        {
+          "label": "3840x2160",
+          "set": {
+            "resolution": "\"3840x2160\""
+          }
+        }
+      ],
+      "defaults": {
+        "resolution": "\"\""
+      }
+    },
+    {
+      "id": "fullscreen",
+      "label": "Fullscreen",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "fullscreen": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "fullscreen": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "fullscreen": "true"
+      }
+    },
+    {
+      "id": "frame-limit",
+      "label": "Campaign frame limit",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Unrestricted",
+          "set": {
+            "pdz_campaign_fps_limit": "0"
+          }
+        },
+        {
+          "label": "30 FPS",
+          "set": {
+            "pdz_campaign_fps_limit": "30"
+          }
+        },
+        {
+          "label": "60 FPS",
+          "set": {
+            "pdz_campaign_fps_limit": "60"
+          }
+        },
+        {
+          "label": "100 FPS",
+          "set": {
+            "pdz_campaign_fps_limit": "100"
+          }
+        },
+        {
+          "label": "120 FPS",
+          "set": {
+            "pdz_campaign_fps_limit": "120"
+          }
+        },
+        {
+          "label": "144 FPS",
+          "set": {
+            "pdz_campaign_fps_limit": "144"
+          }
+        },
+        {
+          "label": "240 FPS",
+          "set": {
+            "pdz_campaign_fps_limit": "240"
+          }
+        },
+        {
+          "label": "Adaptive 120/60",
+          "set": {
+            "pdz_campaign_fps_limit": "-1"
+          }
+        }
+      ],
+      "defaults": {
+        "pdz_campaign_fps_limit": "0"
+      }
+    },
+    {
+      "id": "fps",
+      "label": "Detailed FPS counter",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "pdz_detailed_fps": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "pdz_detailed_fps": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "pdz_detailed_fps": "true"
+      }
+    },
+    {
+      "id": "skip-intro",
+      "label": "Skip intro",
+      "group": "Startup",
+      "choices": [
+        {
+          "label": "On",
+          "set": {
+            "pdz_skip_intro": "true"
+          }
+        },
+        {
+          "label": "Off",
+          "set": {
+            "pdz_skip_intro": "false"
+          }
+        }
+      ],
+      "defaults": {
+        "pdz_skip_intro": "true"
+      }
+    }
+  ]
+}
